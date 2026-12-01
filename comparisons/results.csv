@@ -1,0 +1,14 @@
+comparison,category,records,published_native_count
+snapshot diff,added,2537,2537
+snapshot diff,removed,1084,1084
+snapshot diff,changed,1019,1019
+snapshot diff,stable,30,30
+oversight frame,ambiguous / declared no,41,
+oversight frame,ambiguous / declared unknown,48,
+oversight frame,ambiguous / declared yes,12,
+oversight frame,linked / declared no,787,
+oversight frame,linked / declared unknown,77,
+oversight frame,linked / declared yes,185,
+oversight frame,unmatched / declared no,1888,
+oversight frame,unmatched / declared unknown,301,
+oversight frame,unmatched / declared yes,247,
