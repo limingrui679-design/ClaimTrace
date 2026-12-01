@@ -1,0 +1,20 @@
+2024_disclosure,2025_disclosure,matched_cases
+(blank),Not High-impact,1
+Both,High-impact,107
+Both,Not High-impact,9
+Case-by-case assessment,"Presumed High-Impact, but Not High-impact",1
+Neither,(blank),77
+Neither,High-impact,8
+Neither,Not High-impact,718
+Neither,"Presumed High-Impact, but Not High-impact",34
+"No, use case is too new to fully assess impacts; will be reassessed before end of acquisition and development stage.",Not High-impact,3
+"No, use case is too new to fully assess impacts; will be reassessed before end of initiation stage.",High-impact,3
+"No, use case is too new to fully assess impacts; will be reassessed before end of initiation stage.",Not High-impact,1
+Rights-Impacting,High-impact,58
+Rights-Impacting,Not High-impact,6
+Rights-Impacting,"Presumed High-Impact, but Not High-impact",11
+Safety-Impacting,High-impact,1
+Safety-Impacting,Not High-impact,1
+Safety-Impacting,"Presumed High-Impact, but Not High-impact",1
+Safety-impacting,High-impact,8
+Safety-impacting,Not High-impact,1
