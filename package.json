@@ -70,7 +70,7 @@
   "type": "module",
   "overrides": {
     "test-exclude": {
-      "glob": "14.0.2",
+      "glob": "14.0.7",
       "minimatch": "11.0.9"
     }
   }
