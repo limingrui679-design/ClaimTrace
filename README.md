@@ -40,6 +40,8 @@ The CDC PLACES case lets you follow a revision in county-level estimates of adul
 
 The public demo opens the ten bundled cases. To compare your own files, run the local workspace using the quick start below.
 
+**Federal AI oversight.** Compare 100 ranked reviews with a mixed design. In the archived 2025 disclosures, reserving 25 random slots gives all 3,586 eligible cases a chance of review while retaining 22.73 of the ranked queue’s 24 expected declared high-impact cases. [Oversight decision and case data](docs/federal-oversight.md)
+
 <details>
 <summary><strong>Table of contents</strong></summary>
 

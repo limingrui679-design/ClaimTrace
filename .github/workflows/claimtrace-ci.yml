@@ -88,6 +88,9 @@ jobs:
       - name: Verify the observed Treasury history with an independent decimal calculation
         run: python3 tools/verify-treasury-history.py
 
+      - name: Reproduce the federal inventory comparison and sampling design
+        run: npm run audit:federal && python3 tools/federal_inventory/verify.py
+
       - name: Build and run the full test suite
         run: npm test && npm run test:browser
 

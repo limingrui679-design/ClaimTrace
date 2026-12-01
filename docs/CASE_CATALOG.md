@@ -2,6 +2,8 @@
 
 ClaimTrace ships ten executable cases with two distinct evidence roles. Four deterministic synthetic fixtures isolate failure modes under controlled conditions. Six public-data cases exercise pinned-source provenance and source-specific cleaning. Neither role is presented as real-user impact or external validation.
 
+The standalone [Federal AI oversight study](federal-oversight.md) reuses the core version comparator and adds a sampling design with known review probabilities.
+
 ## At a glance
 
 | Case | Evidence role | Primary key | Executed method | Demonstrated capability | Case pack |

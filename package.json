@@ -19,6 +19,7 @@
     "preview": "vite preview",
     "release:checksum": "node tools/write-release-checksum.mjs",
     "verify:bundle": "node --import tsx tools/verify-audit-bundle.ts bundle",
+    "audit:federal": "node --import tsx tools/audit-federal-inventory.ts",
     "audit:history": "node --import tsx tools/audit-tolerance-history.ts",
     "verify:chain": "node --import tsx tools/verify-audit-bundle.ts chain",
     "demo:generate": "node --import tsx tools/generate-demo-data.mjs",
@@ -69,7 +70,7 @@
   "type": "module",
   "overrides": {
     "test-exclude": {
-      "glob": "14.0.2",
+      "glob": "14.0.7",
       "minimatch": "11.0.9"
     }
   }

@@ -1,0 +1,10 @@
+{
+  "agency_count": 41,
+  "frame": 3586,
+  "outcomes": {
+    "no": 2716,
+    "unknown": 426,
+    "yes": 444
+  },
+  "policy_cells": 18
+}

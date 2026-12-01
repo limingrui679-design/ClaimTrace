@@ -1,0 +1,19 @@
+{
+  "2024": {
+    "duplicate_title_rows": 116,
+    "eligible": 2133,
+    "excluded": 0,
+    "source_rows": 2133
+  },
+  "2025": {
+    "duplicate_title_rows": 97,
+    "eligible": 3586,
+    "excluded": 25,
+    "source_rows": 3611
+  },
+  "crosswalk": {
+    "ambiguous": 101,
+    "linked": 1049,
+    "unmatched": 2436
+  }
+}
