@@ -24,4 +24,7 @@ Rebuild the [published results](unknown-sensitivity.csv) from the repository roo
 
 ```sh
 python tools/federal_inventory/unknown_sensitivity.py
+python tools/federal_inventory/tipping_counts.py
 ```
+
+The [exact tipping ranges](tipping-counts.csv) cover every number of high-impact declarations among 426 unknowns. They compress adjacent counts with the same policy ordering into intervals.

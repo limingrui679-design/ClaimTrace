@@ -1,0 +1,16 @@
+budget,exploration_share,unknown_records,min_unknown_positives,max_unknown_positives,expected_yield_order
+50,0.25,426,0,426,rank strictly higher
+50,0.5,426,0,426,rank strictly higher
+50,0.75,426,0,426,rank strictly higher
+100,0.25,426,0,141,rank strictly higher
+100,0.25,426,142,183,assignment dependent or tie
+100,0.25,426,184,426,hybrid strictly higher
+100,0.5,426,0,426,rank strictly higher
+100,0.75,426,0,426,rank strictly higher
+200,0.25,426,0,426,rank strictly higher
+200,0.5,426,0,201,rank strictly higher
+200,0.5,426,202,288,assignment dependent or tie
+200,0.5,426,289,426,hybrid strictly higher
+200,0.75,426,0,263,rank strictly higher
+200,0.75,426,264,343,assignment dependent or tie
+200,0.75,426,344,426,hybrid strictly higher
