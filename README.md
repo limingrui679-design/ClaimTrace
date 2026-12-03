@@ -65,6 +65,12 @@ Open a sum or mean stability claim to see the fewest record updates that could m
 
 Open the Treasury case to see when the curve crossed its stability band and download the full daily audit. Run `npm run audit:history` to reproduce it. On the nine selected U.S. Treasury maturities, both ends of October 2025 met the existing 10% stability tolerance. The mean crossed the band on 10 of the 22 published October dates. The [daily audit and field definitions](docs/EVALUATION.md#dated-tolerance-history) show when each crossing began, when the curve returned, and which dates remained comparable.
 
+## How much can missing federal declarations change the ranking?
+
+For the federal AI inventory, the same unresolved high-impact status must apply under every review policy. The sensitivity analysis uses the difference between a case’s two selection probabilities to bound the expected yield gap. For a specified number of positive declarations among the unknowns, sorting the probability differences gives attainable endpoints.
+
+Of the 3,586 eligible records, 426 have unknown status. With 100 reviews, allocating 50 to score ranking and 50 to stratified exploration yields 0.28–7.06 fewer expected high-impact cases than pure score ranking across all possible binary assignments to the unknown declarations. The [oversight study](docs/federal-oversight.md) also measures the agency coverage gained by exploration. [Paired sensitivity results](comparisons/unknown-sensitivity.csv) · [Calculation](tools/federal_inventory/unknown_sensitivity.py)
+
 ## Why ClaimTrace
 
 Most diff tools answer **what changed in the data**. ClaimTrace continues the chain:
