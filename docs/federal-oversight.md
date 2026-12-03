@@ -30,3 +30,5 @@ python3 tools/federal_inventory/prepare.py --raw /tmp/omb-inventory --fetch --ou
 ```
 
 The normal workflow compares the two compressed public projections with the repository's own CSV parser and keyed diff engine. A separate Python implementation reconstructs the finite-population allocation and compares its exact inclusion probabilities and expected yields with 1,000 seeded samples per 100-slot design. [Pinned federal sources](../public/research/federal-oversight/sources.json) · [Sampling checks](../public/research/federal-oversight/sampling-check.csv)
+
+[Matched sensitivity to 426 missing declarations](../comparisons/unknown-sensitivity.csv). At 100 reviews with half assigned to exploration, pure ranking has a higher expected high-impact yield throughout the feasible range. The agency coverage and inclusion probabilities above quantify the complementary benefit of exploration.

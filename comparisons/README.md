@@ -17,3 +17,11 @@ These totals describe changes between released inventories under the stated matc
 Install the reference environment with `python -m pip install -r comparisons/requirements.txt`. From the repository root, run `python -m comparisons.check`. The command recomputes every row of the public comparison.
 
 [Upstream project](https://github.com/pandas-dev/pandas) · [Upstream source snapshot inspected](https://github.com/pandas-dev/pandas/tree/86df64e50951eb6b7b5814254c2a0d43c02c929b)
+
+### How much can missing federal declarations change the ranking?
+
+Rebuild the [published results](unknown-sensitivity.csv) from the repository root.
+
+```sh
+python tools/federal_inventory/unknown_sensitivity.py
+```
