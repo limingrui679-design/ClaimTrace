@@ -10,3 +10,4 @@ artifacts/
 node_modules/
 coverage/
 *.tsbuildinfo
+__pycache__/
