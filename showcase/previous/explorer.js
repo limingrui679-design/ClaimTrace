@@ -1,0 +1,1 @@
+const chooser=document.getElementById('scenario');const panels=[...document.querySelectorAll('.panel')];function selectCase(){panels.forEach((panel,i)=>{panel.hidden=i!==chooser.selectedIndex});document.getElementById('announce').textContent=chooser.options[chooser.selectedIndex].text+' displayed';}chooser.addEventListener('change',selectCase);selectCase();

@@ -1,9 +1,91 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Federal AI Inventory Oversight · Results explorer</title><meta name="description" content="Compare a risk-ranked review queue with designs that reserve slots for random exploration. Track expected findings, agency coverage and each record’s chance of review."><link rel="stylesheet" href="style.css"></head><body>
-<a class="skip" href="#main">Skip to results</a><header><div><span class="brand">Federal AI Inventory Oversight</span><a class="top" href="https://github.com/limingrui679-design/ClaimTrace">GitHub repository</a></div></header>
-<main id="main"><section class="hero" aria-labelledby="project"><div><p class="domain">Technology policy</p><h1 id="project">Which federal AI use cases should be reviewed?</h1><p class="intro">Compare a risk-ranked review queue with designs that reserve slots for random exploration. Track expected findings, agency coverage and each record’s chance of review.</p>
-<dl class="numbers"><div><dt>3,586</dt><dd>eligible current records</dd></div><div><dt>41</dt><dd>federal agencies</dd></div></dl></div>
-<figure><a href="figure.webp" aria-label="View full-size figure"><img src="figure.webp" width="1110" height="660" alt="Expected high-impact declarations and inclusion coverage under alternative review policies"></a><figcaption>Expected high-impact declarations and inclusion coverage under alternative review policies.</figcaption></figure></section>
-<section class="details" aria-labelledby="compare"><div class="controls"><h2 id="compare">Change the review budget</h2><label class="visually" for="scenario">Change the review budget</label><select id="scenario"><option value="0">100 review slots</option><option value="1">50 review slots</option><option value="2">200 review slots</option></select></div>
-<p class="hint">Results count agency-declared high-impact uses. Hybrid policies reserve random review slots across agencies and expose records omitted by pure ranking.</p><span class="visually" aria-live="polite" id="announce"></span><section class="panel" aria-labelledby="case-0"><h3 id="case-0">100 review slots</h3><div class="tablewrap"><table><caption class="visually">100 review slots</caption><thead><tr><th scope="col">Selection policy</th><th scope="col">Expected declared high</th><th scope="col">Cases with a chance</th><th scope="col">Expected agencies</th></tr></thead><tbody><tr><td>Random sample</td><td>12.38</td><td>3,586</td><td>21.98</td></tr><tr><td>Hybrid · 100% random</td><td>12.46</td><td>3,586</td><td>22.09</td></tr><tr><td>Rank only</td><td>24.00</td><td>100</td><td>15.00</td></tr><tr><td>Hybrid · 25% random</td><td>22.73</td><td>3,586</td><td>21.02</td></tr><tr><td>Hybrid · 50% random</td><td>17.92</td><td>3,586</td><td>21.00</td></tr><tr><td>Hybrid · 75% random</td><td>13.30</td><td>3,586</td><td>20.72</td></tr></tbody></table></div></section><section class="panel" aria-labelledby="case-1"><h3 id="case-1">50 review slots</h3><div class="tablewrap"><table><caption class="visually">50 review slots</caption><thead><tr><th scope="col">Selection policy</th><th scope="col">Expected declared high</th><th scope="col">Cases with a chance</th><th scope="col">Expected agencies</th></tr></thead><tbody><tr><td>Random sample</td><td>6.19</td><td>3,586</td><td>17.18</td></tr><tr><td>Hybrid · 100% random</td><td>5.93</td><td>3,586</td><td>17.43</td></tr><tr><td>Rank only</td><td>12.00</td><td>50</td><td>11.00</td></tr><tr><td>Hybrid · 25% random</td><td>7.39</td><td>3,586</td><td>14.02</td></tr><tr><td>Hybrid · 50% random</td><td>6.76</td><td>3,586</td><td>15.07</td></tr><tr><td>Hybrid · 75% random</td><td>6.59</td><td>3,586</td><td>16.00</td></tr></tbody></table></div></section><section class="panel" aria-labelledby="case-2"><h3 id="case-2">200 review slots</h3><div class="tablewrap"><table><caption class="visually">200 review slots</caption><thead><tr><th scope="col">Selection policy</th><th scope="col">Expected declared high</th><th scope="col">Cases with a chance</th><th scope="col">Expected agencies</th></tr></thead><tbody><tr><td>Random sample</td><td>24.76</td><td>3,586</td><td>26.84</td></tr><tr><td>Hybrid · 100% random</td><td>24.61</td><td>3,586</td><td>26.91</td></tr><tr><td>Rank only</td><td>42.00</td><td>200</td><td>22.00</td></tr><tr><td>Hybrid · 25% random</td><td>33.01</td><td>3,586</td><td>25.07</td></tr><tr><td>Hybrid · 50% random</td><td>36.26</td><td>3,586</td><td>25.80</td></tr><tr><td>Hybrid · 75% random</td><td>30.28</td><td>3,586</td><td>26.62</td></tr></tbody></table></div></section></section><nav class="linkbar" aria-label="Evidence and methods"><a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/docs/federal-oversight.md">Read the oversight study</a><a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/docs/federal-oversight-protocol.md">Study design</a><a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/public/research/federal-oversight/frontier.csv">Source table</a><a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/comparisons/README.md">Reference comparison</a><a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/comparisons/benchmark.py">Reproduce</a></nav></main><footer>Federal AI Inventory Oversight · Project evidence and reproducibility</footer><script src="explorer.js" defer></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Prioritise follow-up on a federal AI inventory by how much each resolved declaration narrows the difference between two oversight rules."
+    />
+    <link rel="icon" href="data:," />
+    <title>
+      Which missing declarations should reviewers check first? · ClaimTrace
+    </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>ClaimTrace</strong
+      ><a href="https://claimtrace-audit.limingrui2.chatgpt.site/"
+        >Open the audit studio</a
+      >
+    </header>
+    <main>
+      <h1>Which missing declarations should reviewers check first?</h1>
+      <p class="intro">
+        Prioritise follow-up on a federal AI inventory by how much each resolved
+        declaration narrows the difference between two oversight rules.
+      </p>
+      <section class="board">
+        <div class="controls">
+          <label
+            >Oversight review slots<select data-field="review_slots">
+              <option value="50">50</option>
+              <option value="100" selected>100</option>
+              <option value="200">200</option>
+            </select></label
+          ><label
+            >Exploration share<select data-field="exploration_share">
+              <option value="0.25">25%</option>
+              <option value="0.5" selected>50%</option>
+              <option value="0.75">75%</option>
+            </select></label
+          >
+        </div>
+        <h2 id="plot-title">Uncertainty remaining after label checks</h2>
+        <p class="units">
+          Width in expected high-impact cases, hybrid minus ranked review
+        </p>
+        <div class="legend">
+          <span>Priority checks</span><span>Uniform checks (mean)</span>
+        </div>
+        <div class="chart" id="plot">
+          <img
+            src="comparison.png"
+            alt="Uncertainty remaining after label checks; 100 oversight slots · 50% exploration"
+          />
+        </div>
+        <p id="take" class="take" aria-live="polite"></p>
+        <details>
+          <summary>Show the chart values</summary>
+          <div class="tablebox" id="numbers"></div>
+        </details>
+      </section>
+      <section class="note">
+        <h2>Method</h2>
+        <p>
+          An unknown binary declaration contributes the absolute difference
+          between the two policies’ inclusion probabilities to the interval
+          width. Resolve the largest differences first to minimise the remaining
+          worst-case width. The uniform comparator averages over equally likely
+          samples of the same size.
+        </p>
+        <div class="data-links">
+          <a href="verification-priority.csv">All results (CSV)</a
+          ><a
+            href="https://github.com/limingrui679-design/ClaimTrace/blob/main/tools/federal_inventory"
+            >Source and definitions</a
+          ><a href="previous/">Oversight policy comparisons</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/limingrui679-design/ClaimTrace"
+        >GitHub repository</a
+      ><a href="https://claimtrace-audit.limingrui2.chatgpt.site/"
+        >Open the audit studio</a
+      >
+    </footer>
+    <script src="explorer.js" defer></script>
+  </body>
+</html>

@@ -20,3 +20,9 @@ jobs:
           diff -u comparisons/unknown-sensitivity.csv "$RUNNER_TEMP/comparison.csv"
           python tools/federal_inventory/tipping_counts.py > "$RUNNER_TEMP/tipping.csv"
           diff -u comparisons/tipping-counts.csv "$RUNNER_TEMP/tipping.csv"
+      - name: Verify optimal missing-declaration follow-up
+        run: |
+          python -m unittest discover -s tools/federal_inventory -p 'test_verification_priority.py'
+          python tools/federal_inventory/verification_priority.py > "$RUNNER_TEMP/verification-priority.csv"
+          diff -u comparisons/verification-priority.csv "$RUNNER_TEMP/verification-priority.csv"
+          cmp comparisons/verification-priority.csv showcase/verification-priority.csv
