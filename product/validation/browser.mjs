@@ -28,6 +28,17 @@ export default async function studyCheck(p, details = false, extra = async () =>
       ),
     );
     await extra(d, v, idx);
+    const box = d.locator("input[type=number]");
+    const direct = Number(
+      (v.goal + (v.goal < +(await slider.getAttribute("max")) ? v.step : -v.step)).toFixed(6),
+    );
+    await box.fill(String(direct));
+    await box.press("Tab");
+    A.equal(await slider.inputValue(), String(direct));
+    A.equal(new URL(p.url()).searchParams.get("target"), String(direct));
+    await box.fill(String(Number(await slider.getAttribute("max")) + 100));
+    await box.press("Tab");
+    A.equal(await box.inputValue(), String(direct));
     await slider.focus();
     await slider.press("Home");
     const first = Number(await slider.inputValue());

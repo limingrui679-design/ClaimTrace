@@ -68,9 +68,13 @@ function domain(view) {
     max = Math.max(...vals);
   const step = view.step,
     length = max - min || step;
+  // A range uses its minimum as the step base. Keep decimal ticks exact
+  // in the control, the share link and both downloaded reports.
+  const places = String(step).split(".")[1]?.length ?? 0;
+  const tick = (i) => Number((i * step).toFixed(places));
   return [
-    Math.floor((min < 0 ? min - 0.06 * length : 0) / step) * step,
-    Math.ceil((max > 0 ? max + 0.06 * length : 0) / step) * step,
+    tick(Math.floor((min < 0 ? min - 0.06 * length : 0) / step)),
+    tick(Math.ceil((max > 0 ? max + 0.06 * length : 0) / step)),
   ];
 }
 function scale(view, x, left, width) {
