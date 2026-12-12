@@ -38,7 +38,8 @@
     "test": "npm run build && npm run test:unit && npm run test:built-artifact",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern coverage && npm run test:docs",
     "typecheck": "tsc --noEmit",
-    "ci": "npm run lint && npm run typecheck && npm run demo:generate && npm run cases:generate && npm run benchmark && npm test && npm run test:browser && npm run test:coverage"
+    "ci": "npm run lint && npm run typecheck && npm run demo:generate && npm run cases:generate && npm run benchmark && npm test && npm run test:browser && npm run test:coverage",
+    "build:public": "VITE_PUBLIC_READ_ONLY=true vite build"
   },
   "dependencies": {
     "react": "19.3.1",

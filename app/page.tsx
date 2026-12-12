@@ -3,6 +3,8 @@
 import {
   type ChangeEvent,
   type FormEvent,
+  useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
@@ -79,7 +81,7 @@ function downloadFile(name: string, content: string, type: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function Home() {
+export default function Home({treasury = false}: {treasury?:boolean}) {
   const [activeView, setActiveView] = useState<View>("overview");
   const [dataset, setDataset] = useState<DatasetVersion>(DEMO_DATASET);
   const [claims, setClaims] = useState<Claim[]>(DEMO_CLAIMS);
@@ -208,6 +210,9 @@ export default function Home() {
     resetImport();
     showToast("Reproducible synthetic demonstration restored");
   }
+
+  const openTreasury = useEffectEvent(()=>{ void loadCase("us-treasury-yield-curve"); });
+  useEffect(()=>{ if(treasury) openTreasury(); }, [treasury]);
 
   async function loadCase(caseId: string) {
     const datasetIntent = beginDatasetIntent();
@@ -558,7 +563,7 @@ export default function Home() {
           <span><b>ClaimTrace</b><small>Versioned claim auditor</small></span>
         </button>
         <nav className="main-nav" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => <button key={item.id} aria-label={item.label} className={activeView === item.id ? "active" : ""} onClick={() => setActiveView(item.id)}><span className="nav-glyph">{item.short}</span><span className="nav-label"><span className="nav-label-desktop">{item.label}</span><span className="nav-label-mobile">{item.mobileLabel}</span></span>{item.id === "claims" && counts.REVERSED > 0 ? <em>{counts.REVERSED}</em> : null}</button>)}
+          {NAV_ITEMS.map((item) => <button key={item.id} aria-label={item.label} className={activeView === item.id ? "active" : ""} onClick={() => {setActiveView(item.id);window.scrollTo(0,0);}}><span className="nav-glyph">{item.short}</span><span className="nav-label"><span className="nav-label-desktop">{item.label}</span><span className="nav-label-mobile">{item.mobileLabel}</span></span>{item.id === "claims" && counts.REVERSED > 0 ? <em>{counts.REVERSED}</em> : null}</button>)}
         </nav>
         <div className="sidebar-project">
           <span className="eyebrow">CURRENT PROJECT</span>
@@ -589,6 +594,7 @@ export default function Home() {
         </header>
 
         <div className="content">
+          {READ_ONLY_DEMO && <a className="ct-return" href="#inventory">Federal inventory study</a>}
           {activeView === "overview" ? <Overview dataset={dataset} claims={claims} selectedClaim={selectedClaim} counts={counts} healthScore={healthScore} completenessChecksPassed={completenessChecksPassed} completenessChecksTotal={completenessChecksTotal} changedRows={changedRows} displayLabel={displayLabel} lastAuditAt={lastAuditAt} sourceTraceability={sourceTraceability} calculationReproducibility={calculationReproducibility} snapshotVerification={snapshotVerification} auditFreshness={auditFreshness} activeCaseId={activeCaseId} caseLoadingId={caseLoadingId} operationBusy={operationBusy} onLoadCase={loadCase} onSelectClaim={(id) => { setSelectedClaimId(id); setActiveView("claims"); }} onImport={openImportDialog} onOpenClaims={() => setActiveView("claims")} onExport={exportReport} /> : null}
           {activeView === "claims" ? <ClaimsView claims={filteredClaims} selectedClaim={selectedClaim} dataset={dataset} filter={filter} search={search} counts={counts} operationBusy={operationBusy} onFilter={setFilter} onSearch={setSearch} onSelect={setSelectedClaimId} onAdd={openAddClaim} onExport={exportReport} /> : null}
           {activeView === "data" ? <DataView dataset={dataset} changedRows={changedRows} revisionVisible={revisionVisible} onToggleRevision={() => setRevisionVisible((value) => !value)} onImport={() => revisionInputRef.current?.click()} onNewProject={openImportDialog} /> : null}

@@ -1,0 +1,59 @@
+# Federal AI oversight
+
+[**Live Demo**](https://claimtrace-audit.limingrui2.chatgpt.site/) · [Desktop](screens/desktop.png) · [Mobile](screens/mobile.png) · [Verification workflow](../.github/workflows/product.yml)
+
+### Which follow-ups reduce uncertainty?
+
+1. Start from the 2025 inventory of **3,586** eligible cases across 41 agencies. The high-impact field is unresolved for **426** cases. The comparison asks how different two review policies could be as those declarations become known.
+2. Set **50 verifications**, a **five-check ceiling** and **50% exploration**. Only **35** checks fit across nine agencies. With the ceiling removed, all 50 fit across three agencies. The remaining interval width falls from **5.32022** to **5.10494**. Download the order to trace each selection.
+3. In **Verification order**, choose 100 oversight slots and 50% exploration. With ten checks, targeting the most informative declarations leaves a width of **5.670**, versus **6.624** on average under random ordering. At 426 checks both widths reach zero.
+4. Enter the [audit workspace](https://claimtrace-audit.limingrui2.chatgpt.site/#workspace) or the [Treasury comparison](https://claimtrace-audit.limingrui2.chatgpt.site/#treasury) and export a bundle. Run `npm run verify:bundle -- path/to/bundle.json` in the repository to verify the exported evidence locally.
+
+Each unresolved label contributes the absolute gap between its inclusion probabilities under the two policies. Resolving it removes that much uncertainty regardless of its eventual value. These are policy comparisons on public records. The modeled ceilings describe hypothetical review capacity.
+
+## From evidence to the screen
+
+```mermaid
+flowchart TD
+    A["Federal inventory with unresolved labels"] --> B["Policy inclusion probabilities"]
+    B --> C["Absolute probability gaps"]
+    C --> D["Agency caps and ranked queue"]
+    C --> E["Targeted and uniform follow-up"]
+    D --> F["Interactive study and CSV"]
+    E --> F
+    G["Versioned public cases"] --> H["Audit workspace and bundle verifier"]
+```
+
+[Sampling and allocation code](../tools/federal_inventory/) · [Study data](../public/research/federal-oversight/) · [Inventory controls](../app/federal.tsx)
+
+The numerical check rebuilds 72 comparisons, 36 capacity scenarios and 1,374 ordered selections. An independent allocation check takes the highest weights within each agency and merges the allowed lists. The browser verifies slot counts, series values, ten case entries, Treasury history and two exported bundles with the repository CLI.
+
+The hosted application and `npm run build:public` use read-only mode. The regular local workflow keeps its writable workspace. The existing tests cover both modes. When Vite serves a CSV archive with HTTP gzip encoding, the browser check verifies the decoded CSV and the manifest separately authenticates the stored archive.
+
+## Reproduce the public build
+
+Run from the repository root with Python 3.12, Node.js 22, Bash and Google Chrome. The research checks use the committed public data and run offline.
+
+```sh
+python3 -B product/rebuild.py
+python3 -B product/manifest.py
+npm ci --prefix product --ignore-scripts
+npm ci
+npm run build:public
+bash product/check.sh
+```
+
+The browser runs at 320, 390, 768, 1024 and 1440 pixels. The mobile and desktop runs exercise every decision control in the main study. Screenshots and the JSON report stay under `product/.artifacts/`.
+
+Compare an existing release with the current checkout using `PRODUCT_URL=https://claimtrace-audit.limingrui2.chatgpt.site node product/browser.mjs`. The test fetches each public file and compares its bytes against the local copy. The [release manifest](https://claimtrace-audit.limingrui2.chatgpt.site/studies/release.json) identifies the study revision and gives SHA-256 digests for the runtime inputs and public data. The manifest excludes itself.
+
+After an intentional study refresh, run `python3 product/rebuild.py --write`, review the changes, refresh digests with `python3 product/manifest.py --record` and repeat the checks. The default commands leave published inputs untouched.
+
+<details>
+<summary>Desktop and phone previews</summary>
+
+[![Verification budgets, agency ceilings and the resulting review queue](screens/desktop.png)](https://claimtrace-audit.limingrui2.chatgpt.site/)
+
+<img src="screens/mobile.png" alt="Federal AI oversight on a phone" width="310">
+
+</details>

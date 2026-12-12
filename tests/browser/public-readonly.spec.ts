@@ -1,3 +1,4 @@
+import { verifyEvidencePackage } from "../../src/core";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -26,6 +27,10 @@ test("public build renders no import, claim, review, or sign-off controls", asyn
   page.on("requestfailed", (request) => failedRequests.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText ?? "unknown failure"}`));
 
   await page.goto("/");
+  await expect(page.getByRole("heading", {level:1, name:"Which AI cases should reviewers check first?"})).toBeVisible();
+  await expect(page.locator('[data-value="used"]')).toContainText("35");
+  await page.getByRole("link", {name:"Audit workspace", exact:true}).click();
+  await expect(page).toHaveURL(/#workspace$/);
   await expect(page.getByText("Read-only portfolio mode · controls disabled")).toBeVisible();
   await expect(page.getByTestId("build-receipt")).toContainText(`v${packageMetadata.version}`);
   await expect(page.getByTestId("build-receipt")).toContainText("commit readonl · read-only");
@@ -109,4 +114,23 @@ test("public build renders no import, claim, review, or sign-off controls", asyn
 
   expect(pageErrors).toEqual([]);
   expect(failedRequests).toEqual([]);
+});
+
+test("a phone can inspect Treasury history and download a verified audit", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Inspect Treasury yields" }).click();
+  const history = page.getByRole("region", { name: "Daily Treasury stability history" });
+  await expect(history).toContainText("37 of 249 published dates");
+  await expectNoMutationControls(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Export AuditBundle" }).click(),
+  ]);
+  const bundle = JSON.parse(await readFile((await download.path())!, "utf8"));
+  expect(bundle.integrity.payloadHash).toMatch(/^[a-f0-9]{64}$/);
+  expect((await verifyEvidencePackage(bundle)).valid).toBe(true);
+  await page.getByRole("link", { name: "Federal inventory study" }).click();
+  await expect(page.locator('[data-value="used"]')).toBeVisible();
 });

@@ -2,7 +2,11 @@
 
 Follow a published claim from the source data to a decision, then rerun it when the source changes. ClaimTrace compares versioned CSVs, records the assumptions and exports an AuditBundle for independent reproduction.
 
-[Open the audit studio](https://claimtrace-audit.limingrui2.chatgpt.site/) · [Explore federal inventory checks](https://limingrui679-design.github.io/ClaimTrace/) · [Run locally](HANDBOOK.md#quick-start)
+[**Live Demo**](https://claimtrace-audit.limingrui2.chatgpt.site/) · [Architecture and checks](product/) · [Mobile view](product/screens/mobile.png) · [Explore federal inventory checks](https://limingrui679-design.github.io/ClaimTrace/) · [Run locally](HANDBOOK.md#quick-start)
+
+**Federal AI oversight.** Try a five-check agency limit. See why only 35 of 50 checks can be assigned, then inspect the underlying records.
+
+[![Verification budgets, agency ceilings and the resulting review queue](product/screens/desktop.png)](https://claimtrace-audit.limingrui2.chatgpt.site/)
 
 ![Targeted versus uniform follow-up for unresolved federal AI use-case declarations](showcase/comparison.png)
 

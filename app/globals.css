@@ -690,7 +690,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .topbar { height: 60px; padding: 0 18px; }
   .mobile-brand { display: block; font-weight: 800; }
   .breadcrumb, .build-receipt, .topbar-context .readonly-badge { display: none; }
-  .topbar .button.ghost { display: none; }
+  .topbar .button.ghost { display: inline-flex; }
+  .workspace .topbar { height: auto; min-height: 60px; flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+  .topbar-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .topbar-actions .readonly-badge { margin: 0; }
   .content { padding: 28px 20px 60px; }
   .page-intro { display: block; }
   .page-actions { margin-top: 18px; align-items: center; }
@@ -714,7 +717,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 @media (max-width: 600px) {
-  .topbar-actions .version-switch { display: none; }
+  .workspace .topbar-context { width: 100%; justify-content: space-between; }
+  .workspace .topbar-context .readonly-badge { display: inline-flex; max-width: 57%; margin: 0; font-size: 10px; }
+  .workspace .topbar-actions { width: 100%; display: grid; grid-template-columns: 1.38fr 1fr; gap: 7px; }
+  .workspace .topbar-actions .button { min-width: 0; padding: 6px; min-height: 44px; }
+  .workspace .topbar-actions .version-switch, .workspace .topbar-actions .readonly-badge { grid-column: 1 / -1; justify-content: center; min-height: 38px; }
+  .workspace .topbar-actions .version-switch:disabled { display: none; }
   .content { padding: 22px 13px 48px; }
   .page-intro { padding-left: 14px; }
   .page-intro h1 { font-size: 27px; letter-spacing: -1px; }
