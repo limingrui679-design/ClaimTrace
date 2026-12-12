@@ -1,3 +1,4 @@
+import { ValidationStudy } from "./validation-study";
 import { useState } from "react";
 import plans from "./capacity.json";
 import trials from "./priorities.json";
@@ -71,6 +72,7 @@ export function FederalStudy() {
             ClaimTrace
           </a>
           <div>
+            <button type="button" className="study-trigger" data-study-open="head" aria-haspopup="dialog" aria-label="Open study · What should a review queue optimize?"><svg viewBox="0 0 22 18" aria-hidden="true" width="19" height="18"><path d="M2 4h17M4 9h11M8 14h12" stroke="currentColor" strokeWidth="1.6"/><path d="M12 1v6M7 6v6M17 11v6" stroke="currentColor" strokeWidth="3"/></svg>Study</button>
             <a href="#allocation">Agency limits</a>
             <a href="#priority">Verification order</a>
             <a href="#sources">Data</a>
@@ -333,6 +335,7 @@ export function FederalStudy() {
             </div>
           </div>
         </section>
+        <ValidationStudy />
         <section className="ct-wrap ct-block" id="priority">
           <div className="ct-title">
             <div>

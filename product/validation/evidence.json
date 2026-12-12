@@ -1,0 +1,165 @@
+{
+  "name": "ClaimTrace",
+  "key": "claim",
+  "ink": "#005561",
+  "pale": "#e4f3f1",
+  "bg": "#0d2d40",
+  "accent": "#67e2d0",
+  "headline": "What should 50 checks find?",
+  "context": "US federal AI inventory  /  masked labels",
+  "cap": "Mean discoveries under agency masking",
+  "nav": "Masking test",
+  "repo": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation",
+  "tag": "Federal AI inventory · Masked declarations",
+  "title": "What should a review queue optimize?",
+  "lead": "With 50 checks, the influence rule leaves the narrowest interval in the agency stress test. The original score uncovers more high-impact declarations. The two goals lead to different queues.",
+  "source": "US federal AI inventory · 3,160 known declarations · 200 masks per design",
+  "method": "Hide 426 known labels in each repetition. Compare the same three rules at equal budgets. Influence measures how strongly a label can change the contrast between two oversight policies. Restore the hidden labels only to evaluate the decisions.",
+  "scope": "Of 426 genuinely unknown labels, 425 are at eight agencies with no declared outcomes. The masking test measures performance where truth is available. The actual unknown labels remain unknown.",
+  "views": [
+    {
+      "id": "uncertainty",
+      "label": "Uncertainty",
+      "axis": "Mean residual interval width",
+      "unit": "expected cases",
+      "note": "Agency-clustered masks · 50 checks. Smaller widths give a tighter policy comparison.",
+      "question": "What does the extra precision buy?",
+      "read": "Influence targets cases able to change the comparison. A narrower interval can be useful even if the reviewed cases include fewer high-impact declarations.",
+      "rows": [
+        [
+          "Influence",
+          5.224898,
+          null,
+          null,
+          "2.4 agencies reached on average · 5.08 positive declarations"
+        ],
+        [
+          "Original score",
+          5.331099,
+          null,
+          null,
+          "3.7 agencies reached on average · 8.30 positive declarations"
+        ],
+        [
+          "Random",
+          10.589489,
+          null,
+          null,
+          "4.2 agencies reached on average · 7.28 positive declarations"
+        ]
+      ],
+      "goal": 5.5,
+      "step": 0.1,
+      "precision": 3,
+      "direction": "le"
+    },
+    {
+      "id": "discoveries",
+      "label": "Discoveries",
+      "axis": "Mean high-impact declarations found",
+      "unit": "positive declarations",
+      "note": "Same agency masks and 50 checks. Here, higher counts are better.",
+      "question": "Would the same queue find more cases?",
+      "read": "Under an objective of finding declared high-impact cases, the original score wins on average. The ranking changes with the objective.",
+      "rows": [
+        [
+          "Influence",
+          5.08,
+          null,
+          null,
+          "2.4 agencies reached on average · 5.08 positive declarations"
+        ],
+        [
+          "Original score",
+          8.305,
+          null,
+          null,
+          "3.7 agencies reached on average · 8.30 positive declarations"
+        ],
+        [
+          "Random",
+          7.275,
+          null,
+          null,
+          "4.2 agencies reached on average · 7.28 positive declarations"
+        ]
+      ],
+      "goal": 7,
+      "step": 0.5,
+      "precision": 3,
+      "direction": "ge"
+    },
+    {
+      "id": "clustered-labels",
+      "label": "Clustered labels",
+      "axis": "Mean absolute estimation error",
+      "unit": "expected cases",
+      "note": "Agency-clustered masks. Estimate the unresolved contrast using the unmasked rate.",
+      "question": "Does precision translate into accuracy?",
+      "read": "Influence beats random review on this error in only 107 of 200 clustered masks. An interval and a point estimate answer different questions.",
+      "rows": [
+        [
+          "Influence",
+          0.731883,
+          null,
+          null,
+          "2.4 agencies reached on average · 5.08 positive declarations"
+        ],
+        [
+          "Original score",
+          0.739226,
+          null,
+          null,
+          "3.7 agencies reached on average · 8.30 positive declarations"
+        ],
+        [
+          "Random",
+          1.105731,
+          null,
+          null,
+          "4.2 agencies reached on average · 7.28 positive declarations"
+        ]
+      ],
+      "goal": 0.8,
+      "step": 0.05,
+      "precision": 3,
+      "direction": "le"
+    },
+    {
+      "id": "random-labels",
+      "label": "Random labels",
+      "axis": "Mean absolute estimation error",
+      "unit": "expected cases",
+      "note": "Uniform masks with 50 checks. Compare with the clustered-label view.",
+      "question": "What if missing records are scattered?",
+      "read": "Influence beats random review in 191 of 200 uniformly masked repetitions. Concentrated missingness makes this result much less transferable.",
+      "rows": [
+        [
+          "Influence",
+          0.086396,
+          null,
+          null,
+          "5.5 agencies reached on average · 2.22 positive declarations"
+        ],
+        [
+          "Original score",
+          0.098645,
+          null,
+          null,
+          "13.1 agencies reached on average · 11.54 positive declarations"
+        ],
+        [
+          "Random",
+          0.92998,
+          null,
+          null,
+          "14.8 agencies reached on average · 7.24 positive declarations"
+        ]
+      ],
+      "goal": 0.1,
+      "step": 0.02,
+      "precision": 3,
+      "direction": "le"
+    }
+  ]
+}

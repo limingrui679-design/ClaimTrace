@@ -61,3 +61,9 @@ After an intentional study refresh, run `python3 product/rebuild.py --write`, re
 <img src="screens/mobile.png" alt="Federal AI oversight on a phone" width="310">
 
 </details>
+
+## What should a review queue optimize?
+
+With 50 checks, the influence rule leaves the narrowest interval in the agency stress test. The original score uncovers more high-impact declarations. The two goals lead to different queues.
+
+[Open the comparison](https://claimtrace-audit.limingrui2.chatgpt.site/?study=uncertainty) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
