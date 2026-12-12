@@ -26,3 +26,7 @@ jobs:
           python tools/federal_inventory/verification_priority.py > "$RUNNER_TEMP/verification-priority.csv"
           diff -u comparisons/verification-priority.csv "$RUNNER_TEMP/verification-priority.csv"
           cmp comparisons/verification-priority.csv showcase/verification-priority.csv
+      - name: Rebuild the public decision comparison
+        run: |
+          python tools/federal_inventory/agency_capacity.py > "$RUNNER_TEMP/decision-audit.csv"
+          diff -u showcase/decision-audit.csv "$RUNNER_TEMP/decision-audit.csv"

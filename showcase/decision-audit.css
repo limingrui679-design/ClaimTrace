@@ -1,0 +1,17 @@
+.audit-jump {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:1.4rem 0 1.5rem;padding:.7rem 0;border-block:1px solid #c6d1ce;font:600 .9rem/1.45 system-ui}
+.audit-jump a,.audit-links a {color:inherit;text-underline-offset:.2em}
+#decision-audit {margin:clamp(2rem,5vw,4rem) 0 1rem;padding:clamp(15px,3.2vw,36px);background:#f7faf8;border:1px solid #bdcdc7;border-radius:10px;color:#153c38;scroll-margin-top:2rem;font:1rem/1.5 system-ui;min-width:0}
+#decision-audit h2 {font:600 clamp(1.55rem,3.2vw,2.3rem)/1.15 Georgia,serif;letter-spacing:-.025em;margin:0 0 .75rem;color:inherit;max-width:36ch}
+#decision-audit p {color:#3f5550;max-width:82ch}
+.audit-filters {display:flex;flex-wrap:wrap;gap:12px;margin:1.3rem 0}
+.audit-filters label {display:grid;gap:.25rem;min-width:min(100%,8rem);margin:0;text-transform:none;letter-spacing:0;color:inherit;font:600 .8rem/1.3 system-ui}
+.audit-filters select {width:100%;font:500 .95rem system-ui;color:#163f38;background:white;border:1px solid #8ba59c;border-radius:4px;min-height:40px;padding:.4rem}
+#decision-audit h3 {font:600 1.07rem system-ui;color:inherit;letter-spacing:0;margin:.9rem 0}
+.audit-detail {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(12px,3vw,32px)}
+.audit-bar {margin:0 0 .75rem}.audit-bar>div:first-child {display:flex;justify-content:space-between;gap:10px;font-size:.88rem}
+.audit-track {position:relative;height:.52rem;background:#dce6e1;border-radius:2px;margin-top:.23rem}
+.audit-track i {position:absolute;height:100%;background:#287363}.audit-track .audit-zero {width:1px;background:#6d8981}
+#decision-audit dl {margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:5px 12px;align-content:start}
+#decision-audit dl div {border-top:1px solid #c3d3cd;padding:5px 0}
+#decision-audit dt {font-size:.76rem;color:#405e55}#decision-audit dd {margin:0;font:600 .97rem/1.4 system-ui;overflow-wrap:anywhere}
+.audit-links {margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.45rem 1rem;font:600 .85rem system-ui}

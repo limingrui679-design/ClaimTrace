@@ -137,7 +137,7 @@ function refresh() {
   if (!all) return;
   render(
     all.filter((row) =>
-      [...document.querySelectorAll("select")].every(
+      [...document.querySelectorAll("select[data-field]")].every(
         (sel) => row[sel.dataset.field] === sel.value,
       ),
     ),
@@ -150,7 +150,7 @@ async function start() {
     all = parse(await response.text());
     refresh();
     document
-      .querySelectorAll("select")
+      .querySelectorAll("select[data-field]")
       .forEach((s) => s.addEventListener("change", refresh));
     let width = $("plot").clientWidth;
     new ResizeObserver(() => {

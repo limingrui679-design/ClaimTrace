@@ -14,6 +14,10 @@ With 100 review slots and 50% reserved for exploration, the initial range for th
 
 [72 verification scenarios](comparisons/verification-priority.csv) · [Ranking and comparison code](tools/federal_inventory/verification_priority.py) · [Federal inventory protocol](docs/federal-oversight-protocol.md) · [Oversight policy explorer](https://limingrui679-design.github.io/ClaimTrace/previous/)
 
+## Can the agencies actually fill the verification queue?
+
+With 50 checks and 50% exploration, a five-check agency limit fills 35 slots across nine agencies. The modelled uncertainty width falls from 6.78305 to 5.32022 expected cases. Removing that cap fills all 50 and leaves a width of 5.10494. [Inspect the comparison](https://limingrui679-design.github.io/ClaimTrace/#decision-audit) · [Reproduce](tools/federal_inventory/agency_capacity.py)
+
 ## Reproduce
 
 ```sh

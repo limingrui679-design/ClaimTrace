@@ -12,7 +12,8 @@
       Which missing declarations should reviewers check first? · ClaimTrace
     </title>
     <link rel="stylesheet" href="style.css" />
-  </head>
+  <link rel="stylesheet" href="decision-audit.css" />
+</head>
   <body>
     <header>
       <strong>ClaimTrace</strong
@@ -26,7 +27,9 @@
         Prioritise follow-up on a federal AI inventory by how much each resolved
         declaration narrows the difference between two oversight rules.
       </p>
-      <section class="board">
+      <nav class="audit-jump" aria-label="Choose a question"><a href="#existing-comparison">Compare the scenarios</a><a href="#decision-audit">Apply agency capacity limits ↓</a></nav>
+<div id="existing-comparison"></div>
+<section class="board">
         <div class="controls">
           <label
             >Oversight review slots<select data-field="review_slots">
@@ -78,7 +81,21 @@
           ><a href="previous/">Oversight policy comparisons</a>
         </div>
       </section>
-    </main>
+    <section id="decision-audit" aria-labelledby="audit-title">
+      <h2 id="audit-title">Can the agencies actually fill the verification queue?</h2>
+      <p>Fix 100 oversight slots. Rank unresolved agency declarations by the absolute difference in their inclusion probabilities under ranked and hybrid review. Accept each highest-value record still within its agency cap. Each verification removes that record&#x27;s exact contribution to interval width regardless of its eventual label. These are capacity scenarios on the published inventory.</p>
+      <div class="audit-filters"><label>Oversight exploration<select data-audit-filter></select></label><label>Verification budget<select data-audit-filter></select></label><label>Checks per agency<select data-audit-filter></select></label></div>
+      <h3 data-audit-live aria-live="polite">50% exploration / 50 checks / cap 5</h3>
+      <p data-audit-interpretation></p>
+      <div class="audit-detail"><div><p>width in expected high-impact cases</p><div data-audit-chart></div></div><dl></dl></div>
+      <nav class="audit-links" aria-label="Evidence for this comparison">
+        <a href="decision-audit.csv">All 36 results (CSV)</a>
+        <a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/public/research/federal-oversight/frame.csv.gz">Agency declarations and source references</a>
+        <a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/tools/federal_inventory/agency_capacity.py">Reproduce the calculation</a>
+      </nav>
+      <script type="application/json">{"default": "50% exploration / 50 checks / cap 5", "bars": ["original_width|Before verification", "unrestricted_width|Without agency cap", "capped_width|With agency cap"], "record": ["completed_slots|Feasible checks", "unfilled|Slots left unfilled", "agencies|Agencies used", "first_agency|First selected agency", "first_record|First source reference", "first_record_key|Inventory record key"]}</script>
+    </section>
+</main>
     <footer>
       <a href="https://github.com/limingrui679-design/ClaimTrace"
         >GitHub repository</a
@@ -87,5 +104,6 @@
       >
     </footer>
     <script src="explorer.js" defer></script>
-  </body>
+  <script src="decision-audit.js" defer></script>
+</body>
 </html>
