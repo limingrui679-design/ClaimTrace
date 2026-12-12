@@ -98,6 +98,18 @@ const spec = {
     },
   ],
 };
+const guide = {
+  label: "Where does the ranking flip?",
+  actions: [
+    [1, 1, "25 checks"],
+    [0, 1, "50 checks"],
+    [2, 1, "100 checks"],
+    [4, 1, "Similar · 25"],
+    [3, 1, "Similar · 50"],
+  ],
+  data: null,
+  groups: [],
+};
 const host = document.querySelector("#follow-up");
 const enc = (s) =>
   String(s).replace(
@@ -211,14 +223,29 @@ function mount(origin, idx = 0, ref = 0) {
   document.body.append(d);
   const options = (labels) =>
     labels.map((v, i) => `<option value="${i}">${enc(v)}</option>`).join("");
+  const viewOptions = guide.groups.length
+    ? guide.groups
+        .map(
+          ([label, from, to]) =>
+            `<optgroup label="${enc(label)}">${spec.views
+              .slice(from, to)
+              .map((v, n) => `<option value="${n + from}">${enc(v.name)}</option>`)
+              .join("")}</optgroup>`,
+        )
+        .join("")
+    : options(spec.views.map((v) => v.name));
   d.innerHTML = `<div class="rp-head"><span>${enc(spec.tag)}</span><button type="button" data-rp="close" autofocus>Close <span aria-hidden="true">×</span></button></div>
  <div class="rp-body">
  <h2 id="replica-title">${enc(spec.title)}</h2><p class="rp-find">${enc(spec.answer)}</p>
+ <div class="rp-jumps" role="group" aria-label="${enc(guide.label)}">
+ <strong>${enc(guide.label)}</strong>
+ ${guide.actions.map(([, , name], i) => `<button type="button" data-jump="${i}">${enc(name)}</button>`).join("")}</div>
  <div class="rp-tools">
- <label ${spec.views.length < 2 ? "hidden" : ""}>${enc(spec.filter)}<select data-rp="slice">${options(spec.views.map((v) => v.name))}</select></label>
+ <label ${spec.views.length < 2 ? "hidden" : ""}>${enc(spec.filter)}<select data-rp="slice">${viewOptions}</select></label>
  <label>Compare against<select data-rp="ref"></select></label>
  <button data-rp="reset" type="button">Reset comparison</button>
  </div>
+ <div class="rp-cue" role="status" aria-atomic="true"><strong></strong><span></span></div>
  <div class="rp-results">
  <section aria-labelledby="rp-caption"><h3 id="rp-caption">${enc(spec.metric)}</h3>
  <p class="rp-key"></p>
@@ -244,6 +271,32 @@ function mount(origin, idx = 0, ref = 0) {
   const draw = () => {
     if (plot.clientWidth > 0) plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name);
   };
+  const fmt = (x, n) => (x > 0 ? "+" : "") + num(x, n);
+  function describePair() {
+    const pair = idx < 3 ? 0 : 3;
+    const gap = (j) => {
+      const r = spec.views[j + pair].rows;
+      return fmt(r[3][1] - r[1][1], 2);
+    };
+    return [
+      pair ? "Similar-sized agencies · protected minus score" : "All sets · protected minus score",
+      "Extra high-impact declarations found on average at 25 checks " +
+        gap(1) +
+        ", at 50 checks " +
+        gap(0) +
+        ", at 100 checks " +
+        gap(2) +
+        ". These compare two rules. See all six below to check the overall ranking.",
+    ];
+  }
+  const jumps = [...d.querySelectorAll("[data-jump]")];
+  jumps.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        const [slice, base] = guide.actions[i];
+        update(slice, base);
+      }),
+  );
   function update(index, choice) {
     idx = index;
     cur = spec.views[idx];
@@ -263,6 +316,13 @@ function mount(origin, idx = 0, ref = 0) {
     pick.innerHTML = options(rows.map((r) => r[0]));
     pick.value = String(ref);
     const [label, base] = rows[ref];
+    const [headline, reading] = describePair();
+    dom(d, ".rp-cue strong").textContent = headline;
+    dom(d, ".rp-cue span").textContent = reading;
+    jumps.forEach((b, i) => {
+      const [slice, base] = guide.actions[i];
+      b.setAttribute("aria-pressed", String(idx === slice && ref === base));
+    });
     el("base").textContent = label;
     el("list").innerHTML = rows
       .map(
@@ -306,7 +366,7 @@ function mount(origin, idx = 0, ref = 0) {
         ci?.[1],
         rows[ref][0],
         +(v - rows[ref][1]).toFixed(9),
-        spec.unit === "%" ? "pp" : spec.unit,
+        unit === "%" ? "pp" : unit.trim(),
         detail,
         spec.sourceUrl,
       ]),

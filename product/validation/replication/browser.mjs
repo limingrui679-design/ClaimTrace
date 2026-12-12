@@ -38,6 +38,13 @@ export default async function verifyReplication(page) {
   await d.locator('[data-rp="reset"]').click();
   assert.equal(await pick.inputValue(), "0");
   assert.equal(await menu.inputValue(), "0");
+  const jumps = d.locator("[data-jump]");
+  assert((await jumps.count()) >= 4);
+  await jumps.last().focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await jumps.last().getAttribute("aria-pressed"), "true");
+  assert((await d.locator(".rp-cue span").innerText()).length > 24);
+  assert(await d.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
   await page.keyboard.press("Escape");
   await d.waitFor({ state: "detached" });
   assert(!new URL(page.url()).searchParams.has("replica"));
