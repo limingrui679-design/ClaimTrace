@@ -159,7 +159,7 @@ async function start() {
         refresh();
       }
     }).observe($("plot"));
-  } catch (e) {
+  } catch {
     $("take").textContent =
       "The interactive output could not load. Open the source table below to inspect all scenarios.";
   }
