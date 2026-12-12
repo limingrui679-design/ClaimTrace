@@ -104,3 +104,38 @@ export default async function studyCheck(p, details = false, extra = async () =>
   await d.waitFor({ state: "detached" });
   return audits;
 }
+
+// Hold the module until activation so the test does not depend on network timing.
+export async function coldStart(browser, base) {
+  const p = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  let release;
+  const gate = new Promise((done) => {
+    release = done;
+  });
+  try {
+    await p.route("**/study.js", async (route) => {
+      await gate;
+      if (!p.isClosed()) await route.continue();
+    });
+    await p.goto(base + "/", { waitUntil: "commit" });
+    const trigger = p.locator("[data-study-open=head]");
+    const pending = p.locator("#study-pending");
+    await trigger.focus();
+    await p.keyboard.press("Enter");
+    await pending.waitFor({ state: "visible" });
+    await p.keyboard.press("Escape");
+    await pending.waitFor({ state: "hidden" });
+    await trigger.click();
+    await pending.waitFor({ state: "visible" });
+    release();
+    await p.locator("#validation-study").waitFor({ state: "visible" });
+    A.equal(await pending.isVisible(), false);
+    await p.keyboard.press("Escape");
+    await p.locator("#validation-study").waitFor({ state: "detached" });
+    A(await trigger.evaluate((e) => e === document.activeElement));
+    return true;
+  } finally {
+    release();
+    await p.close();
+  }
+}

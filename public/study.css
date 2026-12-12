@@ -684,3 +684,34 @@ button[data-study-open]:focus-visible {
     justify-content: flex-end;
   }
 }
+
+#study-pending {
+  display: none;
+  background: white;
+  border: 1px solid #a9bdbe;
+  padding: 1.1rem 1.25rem;
+  max-width: calc(100vw - 28px);
+  margin: auto;
+  inset: 0;
+  border-radius: 12px;
+  color: #163236;
+  font:
+    600 1rem/1.5 system-ui,
+    sans-serif;
+  box-shadow: 0 14px 54px #06233620;
+}
+#study-pending:popover-open {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+}
+#study-pending::backdrop {
+  background: rgb(14 42 50 / 26%);
+}
+#study-pending a {
+  color: #00514b;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  padding: 0.5rem 0;
+}

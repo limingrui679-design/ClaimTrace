@@ -228,11 +228,17 @@ function selectView(id, cut) {
 async function show(origin) {
   if (opened || loading) return;
   loading = true;
+  // A native popover records activation even while the module is in flight.
+  // Dismissing it cancels the pending open, including during the data request.
+  const pending = by("#study-pending");
+  const waiting = !report && typeof pending?.showPopover === "function";
+  if (waiting && !pending.matches(":popover-open")) pending.showPopover();
   try {
     if (!report) {
       const resp = await fetch(dataUrl);
       if (!resp.ok) throw Error("Study unavailable");
       report = await resp.json();
+      if (waiting && !pending.matches(":popover-open")) return;
     }
   } catch {
     if (origin) {
@@ -241,6 +247,7 @@ async function show(origin) {
     }
     return;
   } finally {
+    if (waiting && pending.matches(":popover-open")) pending.hidePopover();
     loading = false;
   }
   focusOrigin = origin || by("[data-study-open]");
@@ -307,7 +314,10 @@ document.addEventListener("click", (ev) => {
     show(trigger);
   }
 });
-if (url().searchParams.has(flag)) {
+const early = by("#study-pending");
+if (typeof early?.showPopover === "function" && early.matches(":popover-open")) {
+  show(document.activeElement?.closest("[data-study-open]") || by("[data-study-open]"));
+} else if (url().searchParams.has(flag)) {
   if (document.readyState === "complete") show();
   else window.addEventListener("load", () => show(), { once: true });
 }

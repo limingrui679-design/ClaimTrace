@@ -13,6 +13,10 @@ export function ValidationStudy() {
     <>
       {" "}
       <link rel="stylesheet" href="/study.css" />{" "}
+      <div id="study-pending" popover="auto">
+        <span role="status">Opening study…</span>
+        <a href="?study=uncertainty">Reload study</a>
+      </div>
       <section className="study-shelf" aria-labelledby="study-entry">
         <img
           loading="lazy"
@@ -29,7 +33,13 @@ export function ValidationStudy() {
             test. The original score uncovers more high-impact declarations. The two goals lead to
             different queues.
           </p>
-          <button type="button" data-study-open="entry" aria-haspopup="dialog">
+          <button
+            type="button"
+            data-study-open="entry"
+            popoverTarget="study-pending"
+            popoverTargetAction="show"
+            aria-haspopup="dialog"
+          >
             Explore the evidence
           </button>
         </div>
