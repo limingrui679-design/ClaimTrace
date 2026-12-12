@@ -44,6 +44,12 @@ export function FederalStudy() {
     (x) => x.budget === budget && x.share === share && x.cap === (limit || budget),
   )!;
   const free = budget - sample.used;
+  const alternatives = plans
+    .filter((p) => p.share === share && p.budget === budget)
+    .sort((a, b) => a.cap - b.cap);
+  const next = alternatives.find((p) => p.cap > sample.cap);
+  const labelCap = (n: number) => (n === budget ? "No cap" : String(n));
+  const gain = next ? sample.after - next.after : 0;
   const org = sample.groups.find((g) => g.name === selected) ?? sample.groups[0];
   const scale = Math.max(...sample.groups.map((x) => x.count));
   const points = trials.filter((x) => x.total === review && x.share === policy);
@@ -51,6 +57,9 @@ export function FederalStudy() {
   const saved = sample.before - sample.after;
   return (
     <div className="ct-study">
+      <a className="ct-skip" href="#allocation">
+        Skip to the capacity test
+      </a>
       <header className="ct-banner">
         <nav className="ct-wrap" aria-label="Study navigation">
           <a className="ct-brand" href="#inventory">
@@ -71,7 +80,7 @@ export function FederalStudy() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub ↗
+              GitHub
             </a>
           </div>
           <a className="ct-launch" href="#workspace">
@@ -219,6 +228,71 @@ export function FederalStudy() {
               </div>
             </div>
           </div>
+          <section className="ct-frontier" aria-labelledby="limit-h">
+            <div>
+              <p className="ct-label">Compare ceilings</p>
+              <h3 id="limit-h">What would a looser cap buy?</h3>
+              <p>
+                Keep the same {budget} verification slots and {share}% exploration share. Read
+                across each row to see how many agencies receive work and how much uncertainty
+                remains.
+              </p>
+              <p className="ct-observation" aria-live="polite">
+                {next ? (
+                  <>
+                    Changing the cap to{" "}
+                    <strong>{next.cap === budget ? "unlimited" : next.cap}</strong> would fill{" "}
+                    <strong>{next.used - sample.used}</strong> more slots and narrow the range by{" "}
+                    <strong>{decimals(gain)}</strong> expected cases.
+                  </>
+                ) : (
+                  <>
+                    Without a cap, <strong>{sample.agencies}</strong> agencies receive all{" "}
+                    {sample.used} checks. Try a lower cap to see how the queue spreads across
+                    agencies.
+                  </>
+                )}
+              </p>
+            </div>
+            <div className="ct-fit">
+              <table>
+                <caption>Remaining range in expected high-impact cases</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Cap</th>
+                    <th scope="col">Filled</th>
+                    <th scope="col">Agencies</th>
+                    <th scope="col">Width</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {alternatives.map((r) => (
+                    <tr
+                      key={r.cap}
+                      data-ceiling={r.cap}
+                      className={r.cap === sample.cap ? "ct-now" : ""}
+                    >
+                      <th scope="row">
+                        <button
+                          aria-pressed={r.cap === sample.cap}
+                          onClick={() => setLimit(r.cap === budget ? 0 : r.cap)}
+                        >
+                          {labelCap(r.cap)}
+                        </button>
+                      </th>
+                      <td>{r.used}</td>
+                      <td>{r.agencies}</td>
+                      <td>{decimals(r.after)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>
+                Select a cap to update the agency list below. Widths use the five-decimal scenario
+                estimates.
+              </p>
+            </div>
+          </section>
           <div className="ct-breakdown">
             <div>
               <h3>Inspect the allocation</h3>
@@ -288,7 +362,7 @@ export function FederalStudy() {
           </div>
           <div className="ct-ribbon">
             <b>Remaining range width</b>
-            <span>Expected high-impact cases · lower is better</span>
+            <span>Remaining range width · expected high-impact cases</span>
           </div>
           <div className="ct-headings">
             <span>Checks</span>

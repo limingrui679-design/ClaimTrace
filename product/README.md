@@ -11,6 +11,10 @@
 
 Each unresolved label contributes the absolute gap between its inclusion probabilities under the two policies. Resolving it removes that much uncertainty regardless of its eventual value. These are policy comparisons on public records. The modeled ceilings describe hypothetical review capacity.
 
+## Cost of an agency ceiling
+
+Hold the budget and exploration share fixed. Each row gives checks assigned, agencies reached and residual uncertainty. The comparison shows when relaxing a ceiling changes who gets reviewed even after the queue fills. The reference is the same uncapped policy. All 36 choices are derived from the versioned queue records.
+
 ## From evidence to the screen
 
 ```mermaid

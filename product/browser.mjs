@@ -83,6 +83,23 @@ async function claim(p, w, m) {
     );
     assert.equal(await p.locator(".ct-organizations button").count(), row.groups.length);
     assert.equal(await p.locator(".ct-slots i.used").count(), row.used);
+    const frontier = rows
+      .filter((d) => d.budget === row.budget && d.share === row.share)
+      .sort((a, b) => a.cap - b.cap);
+    const actual = await p
+      .locator("[data-ceiling]")
+      .evaluateAll((rs) =>
+        rs.map((r) => [
+          Number(r.dataset.ceiling),
+          ...Array.from(r.querySelectorAll("td"), (t) => t.textContent),
+        ]),
+      );
+    assert.deepEqual(
+      actual,
+      frontier.map((d) => [d.cap, String(d.used), String(d.agencies), d.after.toFixed(5)]),
+    );
+    assert.equal(await p.locator(".ct-now").getAttribute("data-ceiling"), String(row.cap));
+    m.ceilingRows = (m.ceilingRows || 0) + actual.length;
   }
   m.capacity = rows.length;
   await p.locator(".ct-organizations button").last().click();
