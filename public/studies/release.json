@@ -8,7 +8,7 @@
     "app/claimtrace-core.ts": "bebcc7f16c38e428089388e4fef3f4efe9b1cc2d128e52cec81b571df3d16a27",
     "app/demo-case.generated.ts": "c55bac9b0db3144e9dd8a9b68928dc9054fed4d1ca77b57f3f57ff7021b59a6b",
     "app/federal.css": "0da5267942be99a11d5a07d5fe335f3f7a1e74e04c24ea2c556cde2c2250b5e6",
-    "app/federal.tsx": "cc1b09f7229d6eb56489e688bc0eb26344986ec1daf4520bf7468e50e00fcd3a",
+    "app/federal.tsx": "aee8f32da3b649c33a0fb8cba561daa28468169e4be010b806b5ea37b2ca16c0",
     "app/globals.css": "da5afc9b12e6c854b86f857c0f1b605ed76386eb6a7e829b34557dc2f6106767",
     "app/import-policy.ts": "189011ee394ab4b6fafa671415e86a128542e90a1613e982002cf823051f2eb3",
     "app/page.tsx": "49680d194bf348a647f6cef5c93662a597c0e23746e8bbc5e22af5d2152efd98",
@@ -193,6 +193,8 @@
     "public/evidence.json": "9decb80dcb8d23b859221541bda55c38e9d35bda1cdcd84057bb272e4942004f",
     "public/favicon.svg": "e6d2e59b7b5bbb0342e0fb496dfc262decbfe4426bbb7b047aec8d467d1dc6f7",
     "public/og.png": "b0a11c6efee75d3409137507a73422b2e707fe5ad39675005148dd6e2b1d223e",
+    "public/replication.js": "78eeb01c638a096cccb9107d12f158ffb5dc5ce8edc0f932094c3c1c04f3d64f",
+    "public/replication.json": "cf43fcfa409b911222f40f305e5d152a4d32142b92efd2f32f044c251d4225f9",
     "public/research/federal-oversight/agencies.csv": "e3aa88a6b2686cb5b2ade004e5be7744cc0d8235acdce8c5a7bb4bed422e9b70",
     "public/research/federal-oversight/classification-crosswalk.csv": "2bae5828b4a64f8db66b93f8e6b7dde209440d3a49cc93792a4b25993d3c5ace",
     "public/research/federal-oversight/coverage.json": "98d5d6c68432186da8c9272d6ddfd00aa85ddeb6ad4473437c5d56063ee2643c",
@@ -208,7 +210,7 @@
     "public/studies/capacity.csv": "50b27a8f8da8d49289915454dd5fe519ee3ca6bce3ff2be1113903f9c69ac2c4",
     "public/studies/orders.csv": "64207313f09552b171ff8c015ffdbee96c5cd6a32618ee6814fb6133205ee40b",
     "public/studies/verification-priority.csv": "72aa7579762484cf6d6f6e877c79bc01650da91b5232729f254f91fb8ee76b74",
-    "public/study.css": "109dd1428d284df4459f3ddc34bc16a9486617cab33f57b11683856fb96cfc0a",
-    "public/study.js": "3991b35c3aa643d55eeda0ef7d673fa9d8854a7bccf6f032fe2e06882046febe"
+    "public/study.css": "5563504384f88e87f747873dd84ff57e02faccbe1d4f97f50d0f208bf2fc0983",
+    "public/study.js": "8b174cafc76d12d24946fd64208e1d59649fc075769ef84c2a7592f6e01d6c67"
   }
 }

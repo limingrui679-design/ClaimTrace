@@ -1,3 +1,4 @@
+import checkReplication from "./replication/browser.mjs";
 import A from "node:assert/strict";
 import fs from "node:fs";
 const report = JSON.parse(fs.readFileSync(new URL("./evidence.json", import.meta.url), "utf8"));
@@ -102,6 +103,7 @@ export default async function studyCheck(p, details = false, extra = async () =>
   await shelf.locator("button").click();
   await d.locator("[data-set=close]").click();
   await d.waitFor({ state: "detached" });
+  await checkReplication(p);
   return audits;
 }
 

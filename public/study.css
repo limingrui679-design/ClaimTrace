@@ -715,3 +715,429 @@ button[data-study-open]:focus-visible {
   text-decoration: underline;
   padding: 0.5rem 0;
 }
+
+/* Cross-sample results. Scope the sheet to avoid changing the workspace controls. */
+#follow-up,
+#replica {
+  font:
+    normal 15px/1.48 system-ui,
+    -apple-system,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #122635;
+  box-sizing: border-box;
+  min-width: 0;
+}
+#follow-up *,
+#replica * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#follow-up {
+  display: block;
+  width: 100%;
+  background: var(--rp-bg);
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 0;
+}
+#follow-up [data-rp="open"] {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+  width: min(100%, 1390px);
+  min-height: 48px;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  margin: 0 auto;
+  padding: 10px clamp(18px, 4vw, 52px);
+  color: #122635;
+  background: transparent;
+  cursor: pointer;
+  box-shadow: none;
+  text-align: left;
+  white-space: normal;
+  font: inherit;
+  transition: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+#follow-up .rp-tag,
+#replica .rp-head > span {
+  font:
+    bold 11px/1.35 ui-monospace,
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--rp);
+}
+#follow-up .rp-tag {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-shrink: 0;
+}
+#follow-up svg {
+  width: 22px;
+  height: 20px;
+  flex-shrink: 0;
+}
+#follow-up .rp-topic {
+  font-size: 14px;
+  font-weight: 540;
+  line-height: 1.4;
+}
+#follow-up .rp-go {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--rp);
+}
+#follow-up .rp-go b {
+  margin-left: 4px;
+  font-size: 16px;
+}
+#follow-up button:hover .rp-go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#follow-up button:focus-visible {
+  outline: 3px solid var(--rp);
+  outline-offset: -4px;
+}
+#replica {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: 13px;
+  width: min(1080px, 96vw);
+  max-width: none;
+  max-height: 93vh;
+  max-height: 93dvh;
+  height: fit-content;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  box-shadow: 0 20px 90px #03182849;
+  text-align: left;
+  isolation: isolate;
+  color-scheme: light;
+  scroll-padding-top: 68px;
+}
+#replica:not([open]) {
+  display: none;
+}
+#replica::backdrop {
+  background: #081e30ac;
+}
+#replica :focus-visible {
+  outline: 3px solid #1d62bd;
+  outline-offset: 2px;
+}
+#replica :where(button, select) {
+  text-transform: none;
+  letter-spacing: normal;
+  border: 1px solid #91a4ae;
+  border-radius: 6px;
+  color: #132d3e;
+  background: #fff;
+  font: 600 14px/1.3 system-ui;
+  min-height: 42px;
+  height: auto;
+  margin: 0;
+  box-shadow: none;
+  white-space: normal;
+  padding: 9px 13px;
+  cursor: pointer;
+  width: auto;
+  max-width: 100%;
+  flex: none;
+}
+#replica button:hover {
+  border-color: var(--rp);
+  background: #eff5f7;
+}
+#replica .rp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 7px clamp(16px, 3vw, 36px);
+  background: #f5f9fa;
+  gap: 12px;
+  border-bottom: 1px solid #d8e1e6;
+}
+#replica .rp-head button {
+  padding: 8px 15px;
+  background: white;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#replica .rp-head button span {
+  font-size: 19px;
+  line-height: 1;
+}
+#replica .rp-body {
+  padding: clamp(16px, 3vw, 34px) clamp(16px, 3vw, 36px);
+  overflow-wrap: anywhere;
+}
+#replica h2,
+#replica h3,
+#replica p {
+  padding: 0;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  color: inherit;
+  font: inherit;
+}
+#replica h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  font-weight: 730;
+  text-wrap: balance;
+}
+#replica h3 {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+#replica p.rp-find {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.7vw, 17px);
+  color: #243f50;
+}
+#replica .rp-tools,
+#replica .rp-controls,
+#replica .rp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+#replica .rp-tools {
+  margin: 22px 0;
+  border-block: 1px solid #d9e3e8;
+  padding: 15px 0;
+}
+#replica .rp-tools label {
+  font: bold 12px/1.5 system-ui;
+  color: #425865;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  display: grid;
+  gap: 5px;
+  flex: 1 1 190px;
+  max-width: 360px;
+}
+#replica [hidden] {
+  display: none !important;
+}
+#replica .rp-tools select {
+  display: block;
+  width: 100%;
+  padding-right: 24px;
+  appearance: auto;
+  background-image: none;
+  text-overflow: ellipsis;
+}
+#replica .rp-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+#replica .rp-results section {
+  display: block;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  background: white;
+  color: inherit;
+  box-shadow: none;
+}
+#replica .rp-results section + section {
+  padding-left: 18px;
+  border-left: 1px solid #dae3e7;
+}
+#replica .rp-key,
+#replica .rp-reading,
+#replica .rp-msg,
+#replica .rp-context p {
+  font: 400 14px/1.5 system-ui;
+  letter-spacing: normal;
+  color: #374d60;
+  margin-top: 7px;
+}
+#replica [data-rp="plot"] {
+  margin: 8px 0;
+  width: 100%;
+  contain: inline-size;
+}
+#replica [data-rp="plot"] svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+#replica [data-rp="plot"] text {
+  font-family: Arial, sans-serif;
+}
+#replica .rp-pair {
+  border-top: 1px solid #dae3e7;
+  margin-top: 10px;
+  padding-top: 10px;
+  font-size: 14px;
+}
+#replica .rp-pair > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+}
+#replica .rp-pair strong {
+  color: #172f41;
+  font-weight: 650;
+}
+#replica .rp-pair b {
+  font-variant-numeric: tabular-nums;
+  color: var(--rp);
+  white-space: nowrap;
+}
+#replica .rp-pair span {
+  display: block;
+  margin-top: 4px;
+  color: #435966;
+  font-size: 13px;
+}
+#replica .rp-controls {
+  margin-top: 22px;
+}
+#replica [data-rp="share"] {
+  background: var(--rp);
+  color: #fff;
+  border-color: var(--rp);
+}
+#replica [data-rp="share"]:hover {
+  background: #0d2739;
+}
+#replica .rp-msg:empty {
+  display: none;
+}
+#replica .rp-context {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  margin: 22px 0 12px;
+  padding: 18px;
+  background: #f3f7f8;
+  border-radius: 6px;
+}
+#replica .rp-links {
+  gap: 4px 20px;
+  align-items: center;
+}
+#replica .rp-links a {
+  display: inline-flex;
+  align-items: center;
+  font: 600 13px/1.45 system-ui;
+  min-height: 44px;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--rp);
+}
+@media (max-width: 870px) {
+  #follow-up [data-rp="open"] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 8px;
+    padding: 8px 17px 11px;
+  }
+  #follow-up .rp-topic {
+    grid-area: 2/1/3/3;
+    font-size: 13px;
+  }
+  #follow-up .rp-go {
+    grid-area: 1/2;
+    font-size: 12px;
+  }
+  #follow-up .rp-tag {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    gap: 6px;
+  }
+  #replica .rp-results,
+  #replica .rp-context {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #replica .rp-results section + section {
+    padding: 0;
+    border: 0;
+  }
+  #replica .rp-tools label {
+    max-width: none;
+  }
+}
+@media (max-width: 560px) {
+  #replica {
+    width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  #replica .rp-tools {
+    gap: 9px;
+    margin: 16px 0;
+  }
+  #replica .rp-tools :is(select, button),
+  #replica .rp-controls button {
+    min-height: 44px;
+    width: 100%;
+  }
+  #replica .rp-tools label {
+    flex-basis: 100%;
+  }
+  #replica .rp-tools select {
+    font-size: 16px;
+  }
+  #replica .rp-controls {
+    gap: 8px;
+  }
+  #replica .rp-context {
+    padding: 13px;
+  }
+  #follow-up .rp-tag svg {
+    display: none;
+  }
+  #follow-up [data-rp="open"] {
+    padding-inline: 13px;
+  }
+}
+@media (forced-colors: active) {
+  #replica svg text {
+    fill: CanvasText;
+  }
+  #replica svg line {
+    stroke: CanvasText;
+  }
+}

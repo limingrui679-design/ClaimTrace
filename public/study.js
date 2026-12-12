@@ -321,3 +321,5 @@ if (typeof early?.showPopover === "function" && early.matches(":popover-open")) 
   if (document.readyState === "complete") show();
   else window.addEventListener("load", () => show(), { once: true });
 }
+
+import "./replication.js";

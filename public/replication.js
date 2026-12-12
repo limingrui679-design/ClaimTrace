@@ -1,0 +1,386 @@
+// Read-only study. A link encodes only a slice and a reference row.
+// Public study data is independent of any notes or live workspace inputs.
+const spec = {
+  title: "Does the best review queue change with the budget?",
+  answer:
+    "With 25 checks, the protected queue found 3.70 high-impact declarations on average versus 3.01 by score. With 50, score led 6.57 to 6.01. Randomizing score ties preserved the reversal.",
+  metric: "Mean high-impact declarations found",
+  unit: "",
+  digits: 2,
+  method:
+    "Each of 7,070 tests hides eight whole agencies with 425 known declarations, matching the size of the missing agency block. Outside rates use 2,733 records from other agencies. The protected queue first checks large changes in selection probability, then follows those rates. Width measures remaining uncertainty in the expected difference between two policies.",
+  boundary:
+    "The sets overlap. These trials cannot establish what the eight missing agencies would declare. Agency classifications alone cannot establish harm.",
+  source: "OMB federal AI use case inventories, 2024 and 2025",
+  sourceUrl: "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+  tag: "7,070 tests",
+  teaser: "A review rule that beat score ranking at 25 checks fell behind at 50.",
+  action: "Adjust checks",
+  filter: "Checks and agency mix",
+  accent: "#075866",
+  tint: "#e0f3f2",
+  reading:
+    "Higher means more known high-impact declarations recovered in held-out agencies. The remaining width measures uncertainty about the policy comparison.",
+  key: "claim",
+  code: "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/replication",
+  views: [
+    {
+      name: "50 checks · all sets",
+      rows: [
+        ["Influence", 2.166337, "Remaining width 5.23 cases · 50 checks"],
+        ["Review score", 6.568034, "Remaining width 5.32 cases · 50 checks"],
+        ["Outside rate", 6.063083, "Remaining width 8.30 cases · 50 checks"],
+        ["Protected rate", 6.010467, "Remaining width 5.29 cases · 50 checks"],
+        ["Random ties", 6.837059, "Remaining width 5.32 cases · 50 checks"],
+        ["Uniform draw", 6.260904, "Remaining width 9.88 cases · 50 checks"],
+      ],
+      note: "Higher means more known high-impact declarations recovered in held-out agencies. The remaining width measures uncertainty about the policy comparison.",
+    },
+    {
+      name: "25 checks · all sets",
+      rows: [
+        ["Influence", 1.086987, "Remaining width 5.60 cases · 25 checks"],
+        ["Review score", 3.013154, "Remaining width 6.03 cases · 25 checks"],
+        ["Outside rate", 4.131259, "Remaining width 9.10 cases · 25 checks"],
+        ["Protected rate", 3.702263, "Remaining width 5.64 cases · 25 checks"],
+        ["Random ties", 2.903572, "Remaining width 6.12 cases · 25 checks"],
+        ["Uniform draw", 3.130452, "Remaining width 10.54 cases · 25 checks"],
+      ],
+      note: "Higher means more known high-impact declarations recovered in held-out agencies. The remaining width measures uncertainty about the policy comparison.",
+    },
+    {
+      name: "100 checks · all sets",
+      rows: [
+        ["Influence", 4.815417, "Remaining width 4.49 cases · 100 checks"],
+        ["Review score", 14.812871, "Remaining width 4.61 cases · 100 checks"],
+        ["Outside rate", 13.120085, "Remaining width 7.57 cases · 100 checks"],
+        ["Protected rate", 12.971853, "Remaining width 4.59 cases · 100 checks"],
+        ["Random ties", 15.295796, "Remaining width 4.61 cases · 100 checks"],
+        ["Uniform draw", 12.521807, "Remaining width 8.57 cases · 100 checks"],
+      ],
+      note: "Higher means more known high-impact declarations recovered in held-out agencies. The remaining width measures uncertainty about the policy comparison.",
+    },
+    {
+      name: "50 checks · similar sizes",
+      rows: [
+        ["Influence", 1.096573, "Remaining width 5.35 cases · 50 checks"],
+        ["Review score", 5.077882, "Remaining width 5.44 cases · 50 checks"],
+        ["Outside rate", 3.235202, "Remaining width 8.72 cases · 50 checks"],
+        ["Protected rate", 3.5, "Remaining width 5.41 cases · 50 checks"],
+        ["Random ties", 5.263895, "Remaining width 5.44 cases · 50 checks"],
+        ["Uniform draw", 3.605314, "Remaining width 10.69 cases · 50 checks"],
+      ],
+      note: "Higher means more known high-impact declarations recovered in held-out agencies. The remaining width measures uncertainty about the policy comparison. This subset keeps 3,210 size profiles close to the missing block.",
+    },
+    {
+      name: "25 checks · similar sizes",
+      rows: [
+        ["Influence", 0.906231, "Remaining width 5.74 cases · 25 checks"],
+        ["Review score", 2.06324, "Remaining width 5.80 cases · 25 checks"],
+        ["Outside rate", 2.741121, "Remaining width 9.42 cases · 25 checks"],
+        ["Protected rate", 2.47352, "Remaining width 5.77 cases · 25 checks"],
+        ["Random ties", 2.11101, "Remaining width 6.00 cases · 25 checks"],
+        ["Uniform draw", 1.802657, "Remaining width 11.41 cases · 25 checks"],
+      ],
+      note: "Higher means more known high-impact declarations recovered in held-out agencies. The remaining width measures uncertainty about the policy comparison. This subset keeps 3,210 size profiles close to the missing block.",
+    },
+    {
+      name: "100 checks · similar sizes",
+      rows: [
+        ["Influence", 1.411215, "Remaining width 4.59 cases · 100 checks"],
+        ["Review score", 11.142368, "Remaining width 4.73 cases · 100 checks"],
+        ["Outside rate", 7.281308, "Remaining width 7.97 cases · 100 checks"],
+        ["Protected rate", 7.260125, "Remaining width 4.71 cases · 100 checks"],
+        ["Random ties", 11.076234, "Remaining width 4.72 cases · 100 checks"],
+        ["Uniform draw", 7.210629, "Remaining width 9.27 cases · 100 checks"],
+      ],
+      note: "Higher means more known high-impact declarations recovered in held-out agencies. The remaining width measures uncertainty about the policy comparison. This subset keeps 3,210 size profiles close to the missing block.",
+    },
+  ],
+};
+const host = document.querySelector("#follow-up");
+const enc = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+const num = (v, d = spec.digits) =>
+  v
+    .toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })
+    .replace(/^-/, "−");
+const signed = (x) => (x > 0 ? "+" : "") + num(x) + (unit === "%" ? " pp" : unit);
+let unit = spec.unit,
+  metric = spec.metric;
+const value = (v) => num(v) + unit;
+const dom = (root, q) => root.querySelector(q);
+const viewUrl = (a, b) => {
+  const u = new URL(location.pathname, location.origin);
+  u.searchParams.set("replica", a + "." + b);
+  return u;
+};
+function chart(rows, reference, width, standalone = false, slice = "") {
+  const narrow = width < 600,
+    left = narrow ? 9 : Math.max(182, Math.min(245, width * 0.26));
+  const right = narrow ? width - 10 : width - 108;
+  const W = right - left;
+  const spans = rows.some((r) => r[3]);
+  const values = rows.flatMap((r) => [r[1], ...(r[3] || [])]);
+  const lo = Math.min(0, ...values),
+    hi = Math.max(0, ...values);
+  const x = (v) => left + (W * (v - lo)) / (hi - lo || 1);
+  const zero = x(0);
+  const step = narrow ? 78 : 59,
+    header = standalone ? 115 : 0;
+  const H = header + step * rows.length + 29 + (standalone ? 70 : 0);
+  const ink = "#122635",
+    accent = spec.accent;
+  const text = (x, y, s, sz, weight = 500, anchor = "start", color = ink) =>
+    `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${weight}" text-anchor="${anchor}" fill="${color}">${enc(s)}</text>`;
+  const line = (a, b, c, d, color, stroke = 1, dash = "") =>
+    `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${stroke}" stroke-dasharray="${dash}"/>`;
+  const pieces = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${H}" width="${width}" height="${H}" role="img" aria-label="${enc(metric + ". " + slice + ". " + rows.map((r) => r[0] + " " + value(r[1]) + (r[3] ? " interval " + r[3].map((v) => num(v)).join(" to ") : "")).join(". "))}" font-family="Arial, sans-serif"><rect width="100%" height="100%" fill="white"/>`,
+  ];
+  if (standalone)
+    pieces.push(
+      text(12, 32, spec.title, 23, 700),
+      text(12, 63, metric + "   /   " + slice, 17, 600),
+      text(
+        12,
+        90,
+        (spans ? "Whiskers show 95% intervals. " : "") +
+          "Diamond marks the reference. Bars start at zero.",
+        15,
+      ),
+    );
+  rows.forEach((row, i) => {
+    const [name, v, , ci] = row;
+    const top = header + i * step,
+      y = top + (narrow ? 47 : 29),
+      at = x(v);
+    const col = i === reference ? ink : accent;
+    if (i === reference)
+      pieces.push(
+        `<rect x="0" y="${top + 2}" width="100%" height="${step - 4}" rx="6" fill="#edf3f6"/>`,
+      );
+    const ty = narrow ? top + 23 : y + 5;
+    pieces.push(
+      text(9, ty, name, narrow ? 13 : 14, i === reference ? 700 : 500),
+      text(width - 9, ty, value(v), narrow ? 13 : 15, 700, "end", col),
+      line(left, y, right, y, "#ced9dd", 2),
+      line(zero, y - 15, zero, y + 15, "#5d6c76", 1.1),
+      line(zero, y, at, y, col, ci ? 7 : 11),
+    );
+    if (ci)
+      pieces.push(
+        line(x(ci[0]), y, x(ci[1]), y, ink, 1.7),
+        ...ci.map((v) => line(x(v), y - 7, x(v), y + 7, ink, 1.8)),
+      );
+    pieces.push(
+      i === reference
+        ? `<path d="M${at} ${y - 8} l8 8 -8 8 -8 -8Z" stroke="white" stroke-width="1.5" fill="${col}"/>`
+        : `<circle cx="${at}" cy="${y}" r="5.8" stroke="white" stroke-width="1.6" fill="${col}"/>`,
+    );
+  });
+  const lowEnd = H - (standalone ? 70 : 0);
+  const ticks = [
+    [lo, left, "start"],
+    [hi, right, "end"],
+  ];
+  if (lo < 0 && hi > 0 && Math.min(zero - left, right - zero) > 58) ticks.push([0, zero, "middle"]);
+  for (const [v, at, a] of ticks)
+    pieces.push(text(at, lowEnd - 8, num(v, v === 0 ? 0 : spec.digits), 12, 600, a, "#485866"));
+  if (standalone)
+    pieces.push(text(12, lowEnd + 24, spec.source, 15), text(12, lowEnd + 49, spec.code, 14));
+  return pieces.join("") + "</svg>";
+}
+function download(name, type, data) {
+  const u = URL.createObjectURL(new Blob([data], { type })),
+    a = document.createElement("a");
+  a.href = u;
+  a.download = spec.key + "-" + name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+function mount(origin, idx = 0, ref = 0) {
+  if (document.querySelector("dialog[open]")) return;
+  const d = document.createElement("dialog");
+  d.id = "replica";
+  d.setAttribute("aria-labelledby", "replica-title");
+  d.style.setProperty("--rp", spec.accent);
+  document.body.append(d);
+  const options = (labels) =>
+    labels.map((v, i) => `<option value="${i}">${enc(v)}</option>`).join("");
+  d.innerHTML = `<div class="rp-head"><span>${enc(spec.tag)}</span><button type="button" data-rp="close" autofocus>Close <span aria-hidden="true">×</span></button></div>
+ <div class="rp-body">
+ <h2 id="replica-title">${enc(spec.title)}</h2><p class="rp-find">${enc(spec.answer)}</p>
+ <div class="rp-tools">
+ <label ${spec.views.length < 2 ? "hidden" : ""}>${enc(spec.filter)}<select data-rp="slice">${options(spec.views.map((v) => v.name))}</select></label>
+ <label>Compare against<select data-rp="ref"></select></label>
+ <button data-rp="reset" type="button">Reset comparison</button>
+ </div>
+ <div class="rp-results">
+ <section aria-labelledby="rp-caption"><h3 id="rp-caption">${enc(spec.metric)}</h3>
+ <p class="rp-key"></p>
+ <div data-rp="plot"></div><p class="rp-reading"></p><div class="rp-filings rp-links"></div></section>
+ <section aria-labelledby="rp-caption2"><h3 id="rp-caption2">Difference from <span data-rp="base"></span></h3>
+ <div data-rp="list"></div></section></div>
+ <div class="rp-controls">
+ <button type="button" data-rp="share">Copy comparison link</button>
+ <button type="button" data-rp="image">Save chart (SVG)</button>
+ <button type="button" data-rp="csv">Download CSV</button></div>
+ <p role="status" class="rp-msg"></p>
+ <div class="rp-context"><div><h3>How we tested it</h3><p>${enc(spec.method)}</p></div>
+ <div><h3>Reading the result</h3><p>${enc(spec.boundary)}</p></div></div>
+ <div class="rp-links"><a target="_blank" rel="noopener noreferrer" href="${enc(spec.sourceUrl)}">${enc(spec.source)} ↗</a>
+ <a target="_blank" rel="noopener noreferrer" href="${enc(spec.code)}">Reproduce on GitHub ↗</a>
+ <a href="${enc(new URL("replication.json", import.meta.url).href)}" download="${spec.key}-results.json">Full results (JSON)</a></div></div>`;
+  const el = (n) => dom(d, '[data-rp="' + n + '"]');
+  const select = el("slice"),
+    pick = el("ref"),
+    plot = el("plot"),
+    note = dom(d, ".rp-msg");
+  let cur, rows;
+  const draw = () => {
+    if (plot.clientWidth > 0) plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name);
+  };
+  function update(index, choice) {
+    idx = index;
+    cur = spec.views[idx];
+    rows = cur.rows;
+    metric = cur.metric || spec.metric;
+    unit = cur.unit ?? spec.unit;
+    dom(d, "#rp-caption").textContent = metric;
+    dom(d, ".rp-filings").innerHTML = (cur.filings || [])
+      .map(
+        ([name, url]) =>
+          `<a href="${enc(url)}" target="_blank" rel="noopener noreferrer">${enc(name)} ↗</a>`,
+      )
+      .join(" ");
+
+    ref = choice >= 0 && choice < rows.length ? choice : 0;
+    select.value = String(idx);
+    pick.innerHTML = options(rows.map((r) => r[0]));
+    pick.value = String(ref);
+    const [label, base] = rows[ref];
+    el("base").textContent = label;
+    el("list").innerHTML = rows
+      .map(
+        ([name, v, hint], i) =>
+          `<div class="rp-pair"><div><strong>${enc(name)}</strong><b>${i === ref ? "Reference" : enc(signed(v - base))}</b></div><span>${enc(hint)}</span></div>`,
+      )
+      .join("");
+    dom(d, ".rp-key").textContent =
+      cur.name +
+      " · ◆ Reference" +
+      (rows.some((r) => r[3]) ? " · Whiskers show 95% intervals" : "");
+    dom(d, ".rp-reading").textContent = cur.note || spec.reading;
+    note.textContent = "";
+    draw();
+    const u = new URL(location.href);
+    u.searchParams.set("replica", idx + "." + ref);
+    history.replaceState(history.state, "", u);
+    if (idx || ref) note.textContent = "Showing " + cur.name + " compared with " + label + ".";
+  }
+  function exportRows() {
+    const csv = [
+      [
+        "Slice",
+        "Measure",
+        "Group",
+        "Value",
+        "Low 95%",
+        "High 95%",
+        "Reference",
+        "Difference",
+        "Difference unit",
+        "Details",
+        "Source",
+      ],
+      ...rows.map(([name, v, detail, ci]) => [
+        cur.name,
+        metric,
+        name,
+        v,
+        ci?.[0],
+        ci?.[1],
+        rows[ref][0],
+        +(v - rows[ref][1]).toFixed(9),
+        spec.unit === "%" ? "pp" : spec.unit,
+        detail,
+        spec.sourceUrl,
+      ]),
+    ];
+    return (
+      csv
+        .map((row) => row.map((v) => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(","))
+        .join("\r\n") + "\r\n"
+    );
+  }
+  const prior = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  d.showModal();
+  update(idx, ref);
+  const observer = new ResizeObserver(draw);
+  observer.observe(plot);
+  select.onchange = () => update(Number(select.value), ref);
+  pick.onchange = () => update(idx, Number(pick.value));
+  el("reset").onclick = () => {
+    update(0, 0);
+    note.textContent = "Original comparison restored.";
+  };
+  el("close").onclick = () => d.close();
+  d.onclose = () => {
+    observer.disconnect();
+    d.remove();
+    document.body.style.overflow = prior;
+    const u = new URL(location.href);
+    u.searchParams.delete("replica");
+    history.replaceState(history.state, "", u);
+    if (origin?.isConnected) origin.focus({ preventScroll: true });
+  };
+  el("share").onclick = async () => {
+    const link = viewUrl(idx, ref).href;
+    try {
+      await navigator.clipboard.writeText(link);
+      note.textContent = "Comparison link copied. Includes only this slice and reference.";
+    } catch {
+      note.textContent = "Copy this link · " + link;
+    }
+  };
+  el("csv").onclick = () => {
+    download("comparison.csv", "text/csv;charset=utf-8", exportRows());
+    note.textContent = "Saved the comparison and its source.";
+  };
+  el("image").onclick = () => {
+    download(
+      "comparison.svg",
+      "image/svg+xml;charset=utf-8",
+      chart(rows, ref, 1160, true, cur.name),
+    );
+    note.textContent = "Saved the chart with labels and source.";
+  };
+}
+function start() {
+  if (!host || host.childElementCount) return;
+  host.style.setProperty("--rp", spec.accent);
+  host.style.setProperty("--rp-bg", spec.tint);
+  const link = document.createElement("button");
+  link.type = "button";
+  link.setAttribute("aria-haspopup", "dialog");
+  link.dataset.rp = "open";
+  link.innerHTML = `<span class="rp-tag"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M2 4h10m-10 6h17M2 16h7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="4" r="2" fill="currentColor"/><circle cx="12" cy="16" r="2" fill="currentColor"/></svg>${enc(spec.tag)}</span><span class="rp-topic">${enc(spec.teaser)}</span><span class="rp-go">${enc(spec.action)} <b aria-hidden="true">↗</b></span>`;
+  link.onclick = () => mount(link);
+  host.append(link);
+  function enter() {
+    const u = new URL(location.href);
+    if (u.searchParams.has("study")) return;
+    const m = u.searchParams.get("replica")?.match(/^(\d{1,3})\.(\d{1,3})$/);
+    if (!m) return;
+    const slice = spec.views[Number(m[1])];
+    if (slice?.rows[Number(m[2])]) mount(link, Number(m[1]), Number(m[2]));
+  }
+  if (document.readyState === "complete") enter();
+  else window.addEventListener("load", enter, { once: true });
+}
+start();

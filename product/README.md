@@ -67,3 +67,13 @@ After an intentional study refresh, run `python3 product/rebuild.py --write`, re
 With 50 checks, the influence rule leaves the narrowest interval in the agency stress test. The original score uncovers more high-impact declarations. The two goals lead to different queues.
 
 [Open the comparison](https://claimtrace-audit.limingrui2.chatgpt.site/?study=uncertainty) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
+
+## Does the best review queue change with the budget?
+
+With 25 checks, the protected queue found 3.70 high-impact declarations on average versus 3.01 by score. With 50, score led 6.57 to 6.01. Randomizing score ties preserved the reversal.
+
+Each of 7,070 tests hides eight whole agencies with 425 known declarations, matching the size of the missing agency block. Outside rates use 2,733 records from other agencies. The protected queue first checks large changes in selection probability, then follows those rates. Width measures remaining uncertainty in the expected difference between two policies.
+
+The sets overlap. These trials cannot establish what the eight missing agencies would declare. Agency classifications alone cannot establish harm.
+
+[Compare the results](https://claimtrace-audit.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
