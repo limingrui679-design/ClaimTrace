@@ -1,0 +1,571 @@
+{
+  "title": "What changes when reviews have the same time budget?",
+  "answer": "When matched records take twice as long, score finds 8.25 high-impact declarations per shift versus 4.00 for influence. Influence leaves less uncertainty in policy comparisons (10.34 versus 13.34 expected cases).",
+  "metric": "Mean high-impact declarations per modeled 8-hour shift",
+  "unit": "",
+  "digits": 2,
+  "rows": [
+    [
+      "Flat / influence",
+      3.5,
+      "48.00 checks. Remaining width 10.34 cases."
+    ],
+    [
+      "Flat / score",
+      8.5,
+      "48.00 checks. Remaining width 10.54 cases."
+    ],
+    [
+      "Compare / influence",
+      4.0,
+      "47.75 checks. Remaining width 10.34 cases."
+    ],
+    [
+      "Compare / score",
+      8.25,
+      "39.00 checks. Remaining width 13.34 cases."
+    ],
+    [
+      "Search / influence",
+      9.75,
+      "60.00 checks. Remaining width 10.18 cases."
+    ],
+    [
+      "Search / score",
+      11.0,
+      "60.00 checks. Remaining width 10.37 cases."
+    ]
+  ],
+  "method": "We split 3,158 known cases into four groups of eight agencies with no overlap. Each queue optimizes a 480-minute budget. Flat gives every check 10 minutes. Compare doubles the time for linked records. Search doubles it for unmatched ones. Both variable schedules give ambiguous links 24 minutes.",
+  "boundary": "Minutes are assumptions. We froze six selections for 426 unresolved records. No later row-level labels were verified, so the pending groups have no score.",
+  "source": "OMB 2024 and 2025 federal AI use case inventories",
+  "sourceUrl": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+  "details": {
+    "profile_minutes": {
+      "Flat": [
+        10,
+        10,
+        10
+      ],
+      "Compare": [
+        8,
+        16,
+        24
+      ],
+      "Search": [
+        16,
+        8,
+        24
+      ]
+    },
+    "disjoint": {
+      "Flat": {
+        "Influence": {
+          "folds": [
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.55100077,
+              "found": 1,
+              "agencies": [
+                "FERC",
+                "HHS",
+                "NCUA",
+                "OSHRC",
+                "SBA",
+                "SSA",
+                "TREAS",
+                "USDA"
+              ],
+              "rows": 818
+            },
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.39155172,
+              "found": 2,
+              "agencies": [
+                "DHS",
+                "DOT",
+                "EPA",
+                "FCC",
+                "FRB",
+                "NASA",
+                "NIGC",
+                "STB"
+              ],
+              "rows": 795
+            },
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.0972307,
+              "found": 10,
+              "agencies": [
+                "DOI",
+                "DOL",
+                "EAC",
+                "FHFA",
+                "NARA",
+                "NTSB",
+                "SEC",
+                "VA"
+              ],
+              "rows": 746
+            },
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.31085407,
+              "found": 1,
+              "agencies": [
+                "DOE",
+                "DOJ",
+                "FDIC",
+                "FTC",
+                "HUD",
+                "NEA",
+                "NRC",
+                "STATE"
+              ],
+              "rows": 799
+            }
+          ],
+          "minutes": 480.0,
+          "found": 3.5,
+          "checked": 48.0,
+          "width": 10.337659
+        },
+        "Score": {
+          "folds": [
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.79342856,
+              "found": 1,
+              "agencies": [
+                "FERC",
+                "HHS",
+                "NCUA",
+                "OSHRC",
+                "SBA",
+                "SSA",
+                "TREAS",
+                "USDA"
+              ],
+              "rows": 818
+            },
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.47384136,
+              "found": 10,
+              "agencies": [
+                "DHS",
+                "DOT",
+                "EPA",
+                "FCC",
+                "FRB",
+                "NASA",
+                "NIGC",
+                "STB"
+              ],
+              "rows": 795
+            },
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.41116641,
+              "found": 19,
+              "agencies": [
+                "DOI",
+                "DOL",
+                "EAC",
+                "FHFA",
+                "NARA",
+                "NTSB",
+                "SEC",
+                "VA"
+              ],
+              "rows": 746
+            },
+            {
+              "checked": 48,
+              "minutes": 480,
+              "width": 10.46849309,
+              "found": 4,
+              "agencies": [
+                "DOE",
+                "DOJ",
+                "FDIC",
+                "FTC",
+                "HUD",
+                "NEA",
+                "NRC",
+                "STATE"
+              ],
+              "rows": 799
+            }
+          ],
+          "minutes": 480.0,
+          "found": 8.5,
+          "checked": 48.0,
+          "width": 10.536732
+        }
+      },
+      "Compare": {
+        "Influence": {
+          "folds": [
+            {
+              "checked": 46,
+              "minutes": 480,
+              "width": 10.57925506,
+              "found": 1,
+              "agencies": [
+                "FERC",
+                "HHS",
+                "NCUA",
+                "OSHRC",
+                "SBA",
+                "SSA",
+                "TREAS",
+                "USDA"
+              ],
+              "rows": 818
+            },
+            {
+              "checked": 51,
+              "minutes": 480,
+              "width": 10.34764929,
+              "found": 2,
+              "agencies": [
+                "DHS",
+                "DOT",
+                "EPA",
+                "FCC",
+                "FRB",
+                "NASA",
+                "NIGC",
+                "STB"
+              ],
+              "rows": 795
+            },
+            {
+              "checked": 40,
+              "minutes": 480,
+              "width": 10.227312,
+              "found": 10,
+              "agencies": [
+                "DOI",
+                "DOL",
+                "EAC",
+                "FHFA",
+                "NARA",
+                "NTSB",
+                "SEC",
+                "VA"
+              ],
+              "rows": 746
+            },
+            {
+              "checked": 54,
+              "minutes": 480,
+              "width": 10.22183329,
+              "found": 3,
+              "agencies": [
+                "DOE",
+                "DOJ",
+                "FDIC",
+                "FTC",
+                "HUD",
+                "NEA",
+                "NRC",
+                "STATE"
+              ],
+              "rows": 799
+            }
+          ],
+          "minutes": 480.0,
+          "found": 4.0,
+          "checked": 47.75,
+          "width": 10.344012
+        },
+        "Score": {
+          "folds": [
+            {
+              "checked": 30,
+              "minutes": 480,
+              "width": 12.01719653,
+              "found": 1,
+              "agencies": [
+                "FERC",
+                "HHS",
+                "NCUA",
+                "OSHRC",
+                "SBA",
+                "SSA",
+                "TREAS",
+                "USDA"
+              ],
+              "rows": 818
+            },
+            {
+              "checked": 51,
+              "minutes": 480,
+              "width": 12.39062516,
+              "found": 10,
+              "agencies": [
+                "DHS",
+                "DOT",
+                "EPA",
+                "FCC",
+                "FRB",
+                "NASA",
+                "NIGC",
+                "STB"
+              ],
+              "rows": 795
+            },
+            {
+              "checked": 30,
+              "minutes": 480,
+              "width": 18.43887889,
+              "found": 17,
+              "agencies": [
+                "DOI",
+                "DOL",
+                "EAC",
+                "FHFA",
+                "NARA",
+                "NTSB",
+                "SEC",
+                "VA"
+              ],
+              "rows": 746
+            },
+            {
+              "checked": 45,
+              "minutes": 480,
+              "width": 10.51513243,
+              "found": 5,
+              "agencies": [
+                "DOE",
+                "DOJ",
+                "FDIC",
+                "FTC",
+                "HUD",
+                "NEA",
+                "NRC",
+                "STATE"
+              ],
+              "rows": 799
+            }
+          ],
+          "minutes": 480.0,
+          "found": 8.25,
+          "checked": 39.0,
+          "width": 13.340458
+        }
+      },
+      "Search": {
+        "Influence": {
+          "folds": [
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 10.38147504,
+              "found": 4,
+              "agencies": [
+                "FERC",
+                "HHS",
+                "NCUA",
+                "OSHRC",
+                "SBA",
+                "SSA",
+                "TREAS",
+                "USDA"
+              ],
+              "rows": 818
+            },
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 10.23318004,
+              "found": 2,
+              "agencies": [
+                "DHS",
+                "DOT",
+                "EPA",
+                "FCC",
+                "FRB",
+                "NASA",
+                "NIGC",
+                "STB"
+              ],
+              "rows": 795
+            },
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 9.97199973,
+              "found": 33,
+              "agencies": [
+                "DOI",
+                "DOL",
+                "EAC",
+                "FHFA",
+                "NARA",
+                "NTSB",
+                "SEC",
+                "VA"
+              ],
+              "rows": 746
+            },
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 10.13281252,
+              "found": 0,
+              "agencies": [
+                "DOE",
+                "DOJ",
+                "FDIC",
+                "FTC",
+                "HUD",
+                "NEA",
+                "NRC",
+                "STATE"
+              ],
+              "rows": 799
+            }
+          ],
+          "minutes": 480.0,
+          "found": 9.75,
+          "checked": 60.0,
+          "width": 10.179867
+        },
+        "Score": {
+          "folds": [
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 10.62493298,
+              "found": 1,
+              "agencies": [
+                "FERC",
+                "HHS",
+                "NCUA",
+                "OSHRC",
+                "SBA",
+                "SSA",
+                "TREAS",
+                "USDA"
+              ],
+              "rows": 818
+            },
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 10.30663919,
+              "found": 11,
+              "agencies": [
+                "DHS",
+                "DOT",
+                "EPA",
+                "FCC",
+                "FRB",
+                "NASA",
+                "NIGC",
+                "STB"
+              ],
+              "rows": 795
+            },
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 10.24109887,
+              "found": 23,
+              "agencies": [
+                "DOI",
+                "DOL",
+                "EAC",
+                "FHFA",
+                "NARA",
+                "NTSB",
+                "SEC",
+                "VA"
+              ],
+              "rows": 746
+            },
+            {
+              "checked": 60,
+              "minutes": 480,
+              "width": 10.30927298,
+              "found": 9,
+              "agencies": [
+                "DOE",
+                "DOJ",
+                "FDIC",
+                "FTC",
+                "HUD",
+                "NEA",
+                "NRC",
+                "STATE"
+              ],
+              "rows": 799
+            }
+          ],
+          "minutes": 480.0,
+          "found": 11.0,
+          "checked": 60.0,
+          "width": 10.370486
+        }
+      }
+    },
+    "pending": {
+      "Flat Influence": {
+        "checked": 48,
+        "minutes": 480,
+        "width": 5.13319879
+      },
+      "Flat Score": {
+        "checked": 48,
+        "minutes": 480,
+        "width": 5.19712389
+      },
+      "Compare Influence": {
+        "checked": 59,
+        "minutes": 480,
+        "width": 4.9778002
+      },
+      "Compare Score": {
+        "checked": 53,
+        "minutes": 480,
+        "width": 5.13323046
+      },
+      "Search Influence": {
+        "checked": 60,
+        "minutes": 480,
+        "width": 4.97580919
+      },
+      "Search Score": {
+        "checked": 40,
+        "minutes": 480,
+        "width": 5.30542144
+      }
+    },
+    "unknown": 426,
+    "by_agency": {
+      "CFTC": 3,
+      "DOC": 223,
+      "ED": 56,
+      "FCA": 1,
+      "GSA": 49,
+      "NSF": 17,
+      "OSC": 1,
+      "PBGC": 17,
+      "TVA": 59
+    },
+    "queue_sha256": "48baecab50ad61e6231d1c1ef4974d467cc73b1cfe3095e5734d5dadc2184ab3"
+  }
+}

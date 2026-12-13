@@ -1214,3 +1214,130 @@ button[data-study-open]:focus-visible {
     padding: 9px 0 0;
   }
 }
+
+#follow-up .checks {
+  width: min(100%, 1390px);
+  margin: 0 auto;
+  padding: 10px clamp(18px, 4vw, 52px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(14px, 1.6vw, 26px);
+  align-items: center;
+  text-align: left;
+  color: #122635;
+}
+#follow-up .checks .rp-tag {
+  font-size: 11px;
+  letter-spacing: 0.055em;
+  align-self: center;
+  display: block;
+  line-height: 1.35;
+}
+#follow-up .checks .rp-topic {
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 530;
+  max-width: 75ch;
+  text-wrap: pretty;
+  letter-spacing: normal;
+  color: #122635;
+}
+#follow-up .checks .check-actions {
+  display: flex;
+  gap: 9px;
+  align-items: stretch;
+  justify-content: end;
+}
+#follow-up .checks button[data-rp="open"],
+#follow-up .checks button[data-new="open"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  box-shadow: none;
+  padding: 7px 14px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid var(--rp);
+  height: auto;
+  width: auto;
+  min-height: 44px;
+  min-width: 0;
+  line-height: 1.25;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 680;
+  background: transparent;
+  color: var(--rp);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  white-space: normal;
+}
+#follow-up .checks button[data-new="open"] {
+  background: var(--rp);
+  color: white;
+}
+#follow-up .checks button:hover {
+  background: #122635;
+  color: white;
+  border-color: #122635;
+}
+#follow-up .checks button:focus-visible {
+  outline: 3px solid #122635;
+  outline-offset: 3px;
+}
+#replica .rp-jumps[hidden],
+#replica .rp-cue[hidden] {
+  display: none;
+}
+#replica[data-study-route="test"] .rp-tools select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+@media (max-width: 940px) {
+  #follow-up .checks {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 16px;
+  }
+  #follow-up .checks .rp-tag {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #follow-up .checks .rp-topic {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #follow-up .checks .check-actions {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+}
+@media (max-width: 700px) {
+  #follow-up .checks {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 11px 16px;
+  }
+  #follow-up .checks .rp-tag {
+    align-self: flex-start;
+  }
+  #follow-up .checks .rp-topic {
+    font-size: 13.5px;
+    line-height: 1.35;
+    display: block;
+  }
+  #follow-up .checks .check-actions {
+    margin-top: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #follow-up .checks button[data-rp="open"],
+  #follow-up .checks button[data-new="open"] {
+    padding: 6px 5px;
+    font-size: 13px;
+  }
+}

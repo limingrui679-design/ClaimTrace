@@ -1,3 +1,4 @@
+import checkExtension from "./extension/browser.mjs";
 import checkReplication from "./replication/browser.mjs";
 import A from "node:assert/strict";
 import fs from "node:fs";
@@ -104,6 +105,7 @@ export default async function studyCheck(p, details = false, extra = async () =>
   await d.locator("[data-set=close]").click();
   await d.waitFor({ state: "detached" });
   await checkReplication(p);
+  await checkExtension(p);
   return audits;
 }
 

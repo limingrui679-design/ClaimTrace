@@ -77,3 +77,15 @@ Each of 7,070 tests hides eight whole agencies with 425 known declarations, matc
 The sets overlap. These trials cannot establish what the eight missing agencies would declare. Agency classifications alone cannot establish harm.
 
 [Compare the results](https://claimtrace-audit.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## What changes when reviews have the same time budget?
+
+When matched records take twice as long, score finds 8.25 high-impact declarations per shift versus 4.00 for influence. Influence leaves less uncertainty in policy comparisons (10.34 versus 13.34 expected cases).
+
+We split 3,158 known cases into four groups of eight agencies with no overlap. Each queue optimizes a 480-minute budget. Flat gives every check 10 minutes. Compare doubles the time for linked records. Search doubles it for unmatched ones. Both variable schedules give ambiguous links 24 minutes.
+
+Minutes are assumptions. We froze six selections for 426 unresolved records. No later row-level labels were verified, so the pending groups have no score.
+
+[Explore all 3 comparisons](https://claimtrace-audit.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.
