@@ -1,0 +1,124 @@
+{
+  "federal_pending": 426,
+  "original_rows": 56,
+  "archive_rows": 77,
+  "record": 1502,
+  "original_sheet_row": 3,
+  "archived_sheet_row": 4,
+  "order_tests": {
+    "title": {
+      "ordered_injections": 1,
+      "agrees_with_anchors": 55,
+      "unordered_anchors": 9,
+      "candidate_archive_row": 4,
+      "reciprocal_candidate_row": 4,
+      "delete_each_anchor": {
+        "sequence_false_links": 0,
+        "reciprocal_false_links": 0
+      },
+      "single_adjacent_swaps": {
+        "original": {
+          "impossible": 48,
+          "unique_but_breaks_anchor": 7
+        },
+        "archive": {
+          "impossible": 45,
+          "agrees": 24,
+          "unique_but_breaks_anchor": 7
+        }
+      },
+      "federal_order_injections": 0
+    },
+    "title_office": {
+      "ordered_injections": 1,
+      "agrees_with_anchors": 55,
+      "unordered_anchors": 47,
+      "candidate_archive_row": 4,
+      "reciprocal_candidate_row": 4,
+      "delete_each_anchor": {
+        "sequence_false_links": 0,
+        "reciprocal_false_links": 0
+      },
+      "single_adjacent_swaps": {
+        "original": {
+          "impossible": 51,
+          "unique_but_breaks_anchor": 4
+        },
+        "archive": {
+          "impossible": 48,
+          "agrees": 24,
+          "unique_but_breaks_anchor": 4
+        }
+      },
+      "federal_order_injections": 0
+    }
+  },
+  "clocks": {
+    "Flat": {
+      "original": [
+        -37,
+        37
+      ],
+      "exact_55": [
+        -7,
+        37
+      ],
+      "conditional_56": [
+        -7,
+        37
+      ],
+      "candidate_positive_55_fixed": [
+        -7,
+        37
+      ],
+      "any_one_error": [
+        -8,
+        37
+      ]
+    },
+    "Compare": {
+      "original": [
+        -38,
+        32
+      ],
+      "exact_55": [
+        -36,
+        32
+      ],
+      "conditional_56": [
+        -35,
+        32
+      ],
+      "candidate_positive_55_fixed": [
+        -36,
+        31
+      ],
+      "any_one_error": [
+        -36,
+        32
+      ]
+    },
+    "Search": {
+      "original": [
+        -44,
+        24
+      ],
+      "exact_55": [
+        -43,
+        24
+      ],
+      "conditional_56": [
+        -43,
+        24
+      ],
+      "candidate_positive_55_fixed": [
+        -43,
+        24
+      ],
+      "any_one_error": [
+        -44,
+        24
+      ]
+    }
+  }
+}

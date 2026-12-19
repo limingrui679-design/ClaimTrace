@@ -38,6 +38,8 @@ jobs:
           python3 -B product/validation/extension/source_audit/revisions/check_tiers.py
           python3 -B product/validation/extension/source_audit/support/support.py
           python3 -B product/validation/extension/source_audit/support/test_support.py
+          python3 -B product/validation/extension/source_audit/support/order_check/order_check.py
+          python3 -B product/validation/extension/source_audit/support/order_check/test_order_check.py
           python3 -B product/validation/extension/test_robustness.py
           python3 -B product/validation/extension/timed/test_replay.py
           python3 -B product/validation/extension/robustness.py --check

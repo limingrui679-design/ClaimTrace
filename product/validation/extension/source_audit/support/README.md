@@ -39,6 +39,10 @@ The two Education copies describe the same inventory. All 77 entries in each cop
 
 For each fixed queue pair, shared records cancel. Assigning positive declarations to every unrestricted influence-only row and zero elsewhere attains the lower endpoint. Reversing the roles attains the upper endpoint. Every range includes zero. The clocks use assumed review times.
 
+## What about the remaining Education record?
+
+[Check a rewritten description with and without row order](order_check/). A title and office unique in both files suggest one additional match. Treating it as negative narrows the Compare range from −36…+32 to −35…+32. With title and office held fixed as the match key, eight adjacent swaps produced unique alignments that conflicted with the earlier links. The extra match stays separate from the original analysis.
+
 ## Reproduce
 
 From this directory, use Python 3.11 or newer.
