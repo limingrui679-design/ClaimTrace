@@ -1,0 +1,74 @@
+{
+    "sha256": "a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0",
+    "baseline_sha256": "a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0",
+    "queue_sha256": "48baecab50ad61e6231d1c1ef4974d467cc73b1cfe3095e5734d5dadc2184ab3",
+    "input_status": "unchanged_baseline",
+    "expected_sha256_checked": true,
+    "matched_labels": 0,
+    "scored_groups": {},
+    "unscored_groups": {
+        "CFTC": {
+            "n": 3,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 3
+            }
+        },
+        "DOC": {
+            "n": 223,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 223
+            }
+        },
+        "ED": {
+            "n": 56,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 56
+            }
+        },
+        "FCA": {
+            "n": 1,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 1
+            }
+        },
+        "GSA": {
+            "n": 49,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 49
+            }
+        },
+        "NSF": {
+            "n": 17,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 17
+            }
+        },
+        "OSC": {
+            "n": 1,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 1
+            }
+        },
+        "PBGC": {
+            "n": 17,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 17
+            }
+        },
+        "TVA": {
+            "n": 59,
+            "matched_labels": 0,
+            "reasons": {
+                "blank": 59
+            }
+        }
+    }
+}

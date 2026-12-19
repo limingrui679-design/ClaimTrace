@@ -44,16 +44,35 @@ The [2025 OMB row-level file](https://raw.githubusercontent.com/ombegov/2025-Fed
 
 We froze the [six selections](frozen.csv) on that pool before any future scoring. The [identity ledger](identities.csv) hashes the exact ordered JSON list of agency, source ID, use case name, problem and benefits using Python's default JSON separators and ASCII escaping. It excludes the outcome. Even entries without stable source IDs have unique fingerprints in the original inventory.
 
-For a future update with the same schema, the follow-up command reports hits only for groups with a unique exact match and a recognized classification on every pending row. Any duplicate, text change, missing row or blank declaration leaves that group unscored. FCA covers its single unresolved case. Group-level counts describe the same fixed selection across the pool. No group receives a new time allowance. The current file matches all 426 fingerprints with zero usable labels. A high-impact declaration alone establishes no adverse event.
+### Recheck a later disclosure
+
+The follow-up command always reads the original selections without writing them. It verifies the saved frame, identities, queue and result digests, then rebuilds all six selections. The baseline must match the pinned 2025 OMB file above. A candidate may contain a single agency or the entire inventory. It must retain all 36 column names exactly once. Row and column order can change.
+
+Each pending row must retain the original identity, agency name and bureau. Repeated fingerprints, conflicting identifiers, missing rows and unfamiliar classifications defer the affected agency. Only the short labels and the three original choices in [OMB's 2025 dictionary, section 9](https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Validation/data_dictionary.md#9-is_high_impact) count. A blank stays unknown. No follow-up gives an agency a fresh time allowance.
+
+`scored_groups` reports fixed-queue discoveries only for fully resolved groups. For FCA the pending group contains a single case. `unscored_groups` explains omissions without exporting row text. The [baseline check](followup_baseline.json) finds no resolved agencies and 426 blank responses. A new file is marked `candidate_only`. Confirm its publication date, reporting year and official provenance before interpreting any totals. A digest only authenticates particular bytes.
 
 ## Reproduce
 
-Run with standard-library Python 3.11 or later from this directory. The first command verifies the frame, fingerprint ledger, fixed queue and all [results](results.json). The second reads a downloaded original or updated OMB file and prints its digest and matched outcomes separately. Omit `--check` only when intentionally regenerating the saved selections and results.
+From this directory, use Python 3.11 or later. The first block needs no network.
 
 ```sh
-python -B experiment.py --root /path/to/ClaimTrace --check
-python -B experiment.py --root /path/to/ClaimTrace --check --followup /path/to/omb.csv
+python -B experiment.py --root ../../.. --check
+python -B test_followup.py
 python -B test_robustness.py
 python -B robustness.py --check
 python -B views.py --check
 ```
+
+Download the pinned baseline and reproduce the read-only check. Pass a later CSV only when an appropriate release is available.
+
+```sh
+curl -fsSL 'https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Data/2025_individually_reported_AI_use_cases.csv' -o original.csv
+python -B experiment.py --root ../../.. --followup original.csv \
+  --expected-sha256 a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0
+# For a later file, also supply the trusted digest if available:
+# python -B experiment.py --root ../../.. --baseline original.csv \
+#   --followup later.csv --expected-sha256 "$LATER_SHA256"
+```
+
+To regenerate study files intentionally, run the first experiment command without `--check` or `--followup`.

@@ -8,6 +8,7 @@ import importlib.util
 import io
 import json
 import math
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -15,11 +16,22 @@ HERE = Path(__file__).resolve().parent
 FRAME = "854623b7c6198e32dc783732009caab5c8518b155c90ffb483f66986da956835"
 IDS = "60b1d2c91e877d503b4d845310f9124116b81f01a0e0f770d42e66969619f10f"
 BASE = "a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0"
+QUEUE = "48baecab50ad61e6231d1c1ef4974d467cc73b1cfe3095e5734d5dadc2184ab3"
+ORIGINAL_RESULT = "f15db8ed587fcae9a29b75634e7b5c832c41e77c4bcf65c135283836590efaf9"
 LINK = "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory"
 BUDGET = 480
 COSTS = {"Flat": (10, 10, 10), "Compare": (8, 16, 24), "Search": (16, 8, 24)}
 RULES = ("Influence", "Score")
-LABEL = {"High-impact": 1, "Not High-impact": 0, "Presumed High-Impact, but Not High-impact": 0}
+# OMB 2025 Validation/data_dictionary.md section 9, original choices and shorthand.
+# Do not infer status by substring, case folding or a different year's terminology.
+LABEL = {
+    "High-impact": 1,
+    "Not High-impact": 0,
+    "Presumed High-Impact, but Not High-impact": 0,
+    "a) High-impact": 1,
+    "b) Presumed high-impact, but determined not high impact": 0,
+    "c) Not high-impact": 0,
+}
 
 
 def digest(raw):
@@ -130,29 +142,126 @@ def inspect(group, chosen, d, cost, labels=None):
     return record
 
 
-def future(raw, marks, features, queues):
+def inventory(raw, expected=None):
+    """Reject ambiguous columns and row boundaries before attempting linkage."""
+    try:
+        reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+        header = next(reader, [])
+        if not header or any(not x.strip() for x in header) or len(set(header)) != len(header):
+            raise ValueError("Missing or duplicate CSV header")
+        if expected is not None and set(header) != set(expected):
+            raise ValueError("Expected the unchanged 2025 OMB CSV columns in any order")
+        rows = []
+        for values in reader:
+            if len(values) != len(header) or any("\x00" in v for v in values):
+                raise ValueError("Invalid CSV record width or null character")
+            rows.append(dict(zip(header, values, strict=True)))
+        if not rows:
+            raise ValueError("No data records")
+        return header, rows
+    except (UnicodeError, csv.Error):
+        raise ValueError("Malformed UTF-8 CSV") from None
+
+
+def source_id(row):
+    # Scope conflicts to an agency. Empty IDs are common and never form a group.
+    return row["agency"].strip().casefold(), row["id"].strip().casefold()
+
+
+def without_id(row):
+    # Only detect conflicts. Never transfer a declaration on this reduced key.
+    return tuple(row[k] for k in ("agency", "use_case_name", "problem_solved", "benefits"))
+
+
+def reconcile(original, rows, marks, features, queues):
+    """Use only a complete agency's original pending rows, with no new selection."""
     fresh = defaultdict(list)
-    for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
-        fresh[fingerprint(row)].append(LABEL.get(row["is_high_impact"].strip()))
-    mapped = {
-        i: fresh[h][0] for i, h in marks.items() if len(fresh[h]) == 1 and fresh[h][0] is not None
-    }
+    ids = Counter()
+    assigned = set()
+    for row in rows:
+        fresh[fingerprint(row)].append(row)
+        if row["id"].strip():
+            ids[source_id(row)] += 1
+            assigned.add(without_id(row))
+    mapped, rejected = {}, {}
+    for i, h in marks.items():
+        ref = original[h]
+        matches = fresh.get(h, ())
+        count = ids[source_id(ref)]
+        if len(matches) > 1:
+            rejected[i] = "duplicate_fingerprint"
+        elif count > 1:
+            rejected[i] = "conflicting_source_id"
+        elif not ref["id"].strip() and without_id(ref) in assigned:
+            rejected[i] = "conflicting_rekey" if matches else "new_source_id"
+        elif not matches:
+            rejected[i] = "changed_identity" if count else "no_exact_match"
+        elif matches[0]["agency_name"] != ref["agency_name"]:
+            rejected[i] = "agency_name_changed"
+        elif matches[0]["agency_bureau"] != ref["agency_bureau"]:
+            rejected[i] = "bureau_changed"
+        else:
+            label = matches[0]["is_high_impact"].strip()
+            if label in LABEL:
+                mapped[i] = LABEL[label]
+            else:
+                rejected[i] = "unknown_category" if label else "blank"
     eligible = defaultdict(list)
     for i in marks:
         eligible[features[i]["agency"]].append(i)
-    scored = {}
-    for agency, ids in eligible.items():
-        if all(i in mapped for i in ids):
+    scored, deferred = {}, {}
+    for agency, group in sorted(eligible.items()):
+        reasons = Counter(rejected[i] for i in group if i in rejected)
+        if reasons:
+            deferred[agency] = {
+                "n": len(group),
+                "matched_labels": len(group) - sum(reasons.values()),
+                "reasons": dict(sorted(reasons.items())),
+            }
+        else:
             scored[agency] = {
-                "n": len(ids),
-                "high": sum(mapped[i] for i in ids),
+                "n": len(group),
+                "high": sum(mapped[i] for i in group),
                 "found": {
-                    key: sum(mapped[i] for i in ids if i in queue) for key, queue in queues.items()
+                    key: sum(mapped[i] for i in group if i in queue)
+                    for key, queue in queues.items()
                 },
             }
-    if digest(raw) == BASE:
-        assert all(fresh[h] == [None] for h in marks.values())
-    return dict(sha256=digest(raw), matched_labels=len(mapped), scored_groups=scored)
+    return dict(matched_labels=len(mapped), scored_groups=scored, unscored_groups=deferred)
+
+
+def future(raw, marks, features, queues, *, baseline=None, expected_sha256=None):
+    """Check the immutable baseline before reading any candidate outcomes."""
+    sha = digest(raw)
+    if expected_sha256 is not None and sha != expected_sha256:
+        raise ValueError("Follow-up SHA-256 mismatch")
+    if baseline is None:
+        if sha != BASE:
+            raise ValueError("A different inventory requires --baseline with the original OMB CSV")
+        baseline = raw
+    if digest(baseline) != BASE:
+        raise ValueError("Original 2025 OMB CSV SHA-256 mismatch")
+    header, old = inventory(baseline)
+    pending = [r for r in old if not r["is_high_impact"].strip()]
+    original = {fingerprint(r): r for r in pending}
+    if (
+        len(pending) != 426
+        or len(marks) != len(pending)
+        or len(original) != len(pending)
+        or set(original) != set(marks.values())
+        or any(features[i]["agency"] != original[h]["agency"] for i, h in marks.items())
+    ):
+        raise ValueError("Frozen pending identities and baseline differ")
+    _, rows = inventory(raw, header)
+    result = reconcile(original, rows, marks, features, queues)
+    return dict(
+        sha256=sha,
+        baseline_sha256=BASE,
+        queue_sha256=QUEUE,
+        input_status="unchanged_baseline" if sha == BASE else "candidate_only",
+        expected_sha256_checked=expected_sha256 is not None,
+        **result,
+    )
 
 
 def run(root):
@@ -214,8 +323,27 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--followup", type=Path)
+    parser.add_argument(
+        "--followup", type=Path, help="Read-only candidate CSV check. Implies --check."
+    )
+    parser.add_argument("--baseline", type=Path, help="Original SHA-pinned 2025 OMB CSV")
+    parser.add_argument("--expected-sha256", help="Expected digest for the candidate input")
     args = parser.parse_args()
+    if args.followup:
+        if args.root.resolve() != HERE.parents[2]:
+            parser.error("Use the ClaimTrace checkout containing this experiment")
+        args.check = True
+        sys.dont_write_bytecode = True
+        for path, expected in (
+            (HERE / "frozen.csv", QUEUE),
+            (HERE / "results.json", ORIGINAL_RESULT),
+            (HERE / "identities.csv", IDS),
+            (args.root / "public/research/federal-oversight/frame.csv.gz", FRAME),
+        ):
+            if digest(path.read_bytes()) != expected:
+                parser.error("Frozen evidence checksum mismatch")
+    elif args.baseline is not None or args.expected_sha256 is not None:
+        parser.error("--baseline and --expected-sha256 require --followup")
     d, raw, marks, features, queues = run(args.root)
     path = HERE / "frozen.csv"
     if args.check:
@@ -223,12 +351,23 @@ def main():
             raise ValueError("The frozen queue changed")
     else:
         path.write_bytes(raw)
-    write_result(d, args.check)
+    write_result(d, args.check, announce=not args.followup)
     if args.followup:
-        print(json.dumps(future(args.followup.read_bytes(), marks, features, queues)))
+        try:
+            output = future(
+                args.followup.read_bytes(),
+                marks,
+                features,
+                queues,
+                baseline=args.baseline.read_bytes() if args.baseline else None,
+                expected_sha256=args.expected_sha256,
+            )
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(output))
 
 
-def write_result(d, check):
+def write_result(d, check, *, announce=True):
     summary = d["disjoint"]
     score = summary["Compare"]["Score"]
     influence = summary["Compare"]["Influence"]
@@ -272,7 +411,8 @@ def write_result(d, check):
             raise ValueError("Recomputed results differ from results.json")
     else:
         path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
-    print(result["answer"])
+    if announce:
+        print(result["answer"])
 
 
 if __name__ == "__main__":
