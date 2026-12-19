@@ -1,6 +1,6 @@
 # Can another release resolve the 426 blank declarations?
 
-The [follow-up at eight agencies](agencies/README.md) traces 203 of the 426 cases back to the original agency materials. The other 223 await a verified Commerce file.
+The [follow-up at eight agencies](agencies/README.md) traces 203 of the 426 cases back to the original agency materials. A [separate archival check](archive/README.md) matches the remaining 223 in a copy of the Commerce inventory. That file omits the classification. Two Education copies yield 55 provisional negative declarations among the original 203. Only the sensitivity analysis uses those labels.
 
 **All 426 stay open.** Every pending case has a unique five-field match in both OMB files for 2025. The high-impact cell is empty in both formats. These are two encodings of one release. Their agreement checks extraction and linkage. It provides no independent outcome.
 

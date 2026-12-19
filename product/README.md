@@ -86,6 +86,8 @@ We split 3,158 known cases into four groups of eight agencies with no overlap. E
 
 Minutes are assumptions. We froze six selections for 426 unresolved records. No later row-level labels were verified, so the pending groups have no score.
 
-[Explore all 9 comparisons](https://claimtrace-audit.limingrui2.chatgpt.site/?test=0.0) · [Run the federal experiment](validation/extension/README.md) · [Replay recorded review times](validation/extension/timed/README.md) · [Inspect the federal results](validation/extension/results.json)
+The [archive analysis](validation/extension/source_audit/archive/README.md) tests 55 provisional Education negatives separately. Both queues could still lead across all three cost schedules. The federal rows stay unchanged.
+
+[Explore all 11 comparisons](https://claimtrace-audit.limingrui2.chatgpt.site/?test=0.0) · [Run the federal experiment](validation/extension/README.md) · [Replay recorded review times](validation/extension/timed/README.md) · [Inspect the federal results](validation/extension/results.json)
 
 Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.

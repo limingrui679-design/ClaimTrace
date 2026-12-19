@@ -380,8 +380,8 @@ function explorer(spec, guide, route) {
           "Measure",
           "Group",
           "Value",
-          cur.rangeName ? "Minimum over " + cur.rangeName : "Low 95%",
-          cur.rangeName ? "Maximum over " + cur.rangeName : "High 95%",
+          cur.rangeName ? "Minimum over " + cur.rangeName : rows.some((r) => r[3]) ? "Low 95%" : "Lower bound",
+          cur.rangeName ? "Maximum over " + cur.rangeName : rows.some((r) => r[3]) ? "High 95%" : "Upper bound",
           "Reference",
           "Difference",
           "Difference unit",
@@ -416,7 +416,7 @@ function explorer(spec, guide, route) {
     observer.observe(plot);
     select.onchange = () => {
       const next = Number(select.value);
-      const changed = Boolean(cur.context) !== Boolean(spec.views[next].context);
+      const changed = cur.context?.sourceUrl !== spec.views[next].context?.sourceUrl;
       update(next, changed ? 0 : ref);
     };
     pick.onchange = () => update(idx, Number(pick.value));

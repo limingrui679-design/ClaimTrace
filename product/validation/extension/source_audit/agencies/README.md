@@ -1,5 +1,7 @@
 # ClaimTrace · 2025 agency inventory check
 
+This check covers material retrieved from agencies. The [archive comparison](../archive/README.md) separately tests 223 Commerce records and 55 provisional Education labels.
+
 **No new case-level high-impact declarations were verified.** On 19 December 2026 the public [OMB release](https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/tree/06c7ebeef5b376524211042bd9673b2a7fefd3e3) still had 426 empty responses among 3,611 entries. We matched 203 of those entries at eight agencies. All 426 retain their original pending status.
 
 | Original public evidence | Pending rows |

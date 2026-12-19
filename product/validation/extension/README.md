@@ -1,5 +1,7 @@
 # Comparing verification queues at equal time
 
+**Can new evidence resolve the 426 blanks?** [Two archived copies](source_audit/archive/README.md) agree on 55 Education declarations. We held selections fixed and let up to 0, 1, 5, 10 or 55 matches be wrong. Even when accepting every match, both rules can still win. [Compare bounds](https://claimtrace-audit.limingrui2.chatgpt.site/?test=9.0) · [Allow label errors](https://claimtrace-audit.limingrui2.chatgpt.site/?test=10.0)
+
 We assigned 3,158 known declarations from 32 fully labeled agencies to four disjoint groups. Each agency appears once. Each queue had 480 modeled minutes per group. Review score found more high-impact declarations on average at every cost schedule. Influence consistently left a narrower range for the policy comparison.
 
 | Minutes for unmatched / linked / ambiguous | Mean checks, influence / score | Mean high-impact declarations found | Mean width remaining, expected cases |

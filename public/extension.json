@@ -1964,5 +1964,152 @@
         }
       }
     }
+  },
+  "archive": {
+    "inputs": {
+      "OMB": {
+        "url": "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Data/2025_individually_reported_AI_use_cases.csv",
+        "sha256": "a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0"
+      },
+      "DOC": {
+        "url": "https://raw.githubusercontent.com/madialder/2025-federal-AI-use-case-inventory-log/3d6767c54da02a05f8b705becf0a84ea01105e83/2025%20inventories/DOC%20260130%20Artificial-Intelligence-Use-Case-Inventory-FY25.xlsx",
+        "sha256": "9a478525a93c948545396df0c01c34afaa83ed6a68001f51d24e1535d44d3157"
+      },
+      "ED08": {
+        "url": "https://raw.githubusercontent.com/madialder/2025-federal-AI-use-case-inventory-log/3d6767c54da02a05f8b705becf0a84ea01105e83/2025%20inventories/ED%20260208%20ai-inventory-2025-113183.xlsx",
+        "sha256": "44fc1f6e4b14bc2006fa6c3c34f04407ffbc4c8e9e50bd8f7a706a256c3da164"
+      },
+      "ED09": {
+        "url": "https://raw.githubusercontent.com/madialder/2025-federal-AI-use-case-inventory-log/3d6767c54da02a05f8b705becf0a84ea01105e83/2025%20inventories/ED%20260209%20ai-inventory-2025-113183.xlsx",
+        "sha256": "6136f2c0b3f0376ada59a53fd3bb97c70578fcc17c079a84341fef22ce36e075"
+      },
+      "NSF01": {
+        "url": "https://raw.githubusercontent.com/madialder/2025-federal-AI-use-case-inventory-log/3d6767c54da02a05f8b705becf0a84ea01105e83/2025%20inventories/NSF%20260130%20NSF-EO13960-AI-Use-Case-Inventory.xlsx",
+        "sha256": "90d41caf61a85ab6ca383da0bbf841613e25139e19c407faaca98361ce13c349"
+      },
+      "NSF02": {
+        "url": "https://raw.githubusercontent.com/madialder/2025-federal-AI-use-case-inventory-log/3d6767c54da02a05f8b705becf0a84ea01105e83/2025%20inventories/NSF%20260212%20NSF-EO13960-AI-Use-Case-Inventory.xlsx",
+        "sha256": "25edca697a197fee0b39443292036f088193370eb5115141863754004f550218"
+      },
+      "GSA": {
+        "url": "https://raw.githubusercontent.com/madialder/2025-federal-AI-use-case-inventory-log/3d6767c54da02a05f8b705becf0a84ea01105e83/2025%20inventories/GSA%20260402%20GSA-AI-use-case-inventory-2025.csv",
+        "sha256": "804d8e796a86ca6982020e4ddacd1fcdfdc1feae7a1427cce286eec20c3f7cab"
+      }
+    },
+    "archive_status": {
+      "field_absent": 223,
+      "archive_negative": 55,
+      "unmatched": 1
+    },
+    "ed_ambiguous_title": 46,
+    "ed_ambiguous_office_title": 8,
+    "ed_literal_matches": 50,
+    "ed_whitespace_only_matches": 5,
+    "omb_blank": 426,
+    "conditional_unknown": 371,
+    "fixed_queue_sensitivity": {
+      "Flat": {
+        "score_candidate_rows_selected": 0,
+        "influence_candidate_rows_selected": 30,
+        "original_score_minus_influence": [
+          -37,
+          37
+        ],
+        "conditional_score_minus_influence": [
+          -7,
+          37
+        ],
+        "max_error_bounds": {
+          "0": [
+            -7,
+            37
+          ],
+          "1": [
+            -8,
+            37
+          ],
+          "5": [
+            -12,
+            37
+          ],
+          "10": [
+            -17,
+            37
+          ],
+          "55": [
+            -37,
+            37
+          ]
+        }
+      },
+      "Compare": {
+        "score_candidate_rows_selected": 1,
+        "influence_candidate_rows_selected": 3,
+        "original_score_minus_influence": [
+          -38,
+          32
+        ],
+        "conditional_score_minus_influence": [
+          -36,
+          32
+        ],
+        "max_error_bounds": {
+          "0": [
+            -36,
+            32
+          ],
+          "1": [
+            -37,
+            32
+          ],
+          "5": [
+            -38,
+            32
+          ],
+          "10": [
+            -38,
+            32
+          ],
+          "55": [
+            -38,
+            32
+          ]
+        }
+      },
+      "Search": {
+        "score_candidate_rows_selected": 0,
+        "influence_candidate_rows_selected": 1,
+        "original_score_minus_influence": [
+          -44,
+          24
+        ],
+        "conditional_score_minus_influence": [
+          -43,
+          24
+        ],
+        "max_error_bounds": {
+          "0": [
+            -43,
+            24
+          ],
+          "1": [
+            -44,
+            24
+          ],
+          "5": [
+            -44,
+            24
+          ],
+          "10": [
+            -44,
+            24
+          ],
+          "55": [
+            -44,
+            24
+          ]
+        }
+      }
+    }
   }
 }

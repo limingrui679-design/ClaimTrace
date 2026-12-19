@@ -361,6 +361,104 @@ export default {
         "method": "Four readers screen each statement. A different reader supplies a rating and recorded time. In each of 2,000 replays all queues use the same held-out records. The first unfinished check stops the queue.",
         "boundary": "The experiment reuses 60 fact-checking statements and 100 readers. The clock measures page time after screening. Federal review costs and missing declarations remain unknown."
       }
+    },
+    {
+      "name": "Archive bounds",
+      "note": "Compare the original range with the range if all 55 provisional matches hold. Shorter bars indicate less uncertainty. Change the reference to compare widths.",
+      "rows": [
+        [
+          "Flat · Original",
+          74,
+          "Score minus influence ranges from -37 to +37 cases. Both queues can lead."
+        ],
+        [
+          "Flat · Archive",
+          44,
+          "Score minus influence ranges from -7 to +37 cases. Both queues can lead."
+        ],
+        [
+          "Compare · Original",
+          70,
+          "Score minus influence ranges from -38 to +32 cases. Both queues can lead."
+        ],
+        [
+          "Compare · Archive",
+          68,
+          "Score minus influence ranges from -36 to +32 cases. Both queues can lead."
+        ],
+        [
+          "Search · Original",
+          68,
+          "Score minus influence ranges from -44 to +24 cases. Both queues can lead."
+        ],
+        [
+          "Search · Archive",
+          67,
+          "Score minus influence ranges from -43 to +24 cases. Both queues can lead."
+        ]
+      ],
+      "metric": "Width of possible differences in cases found",
+      "unit": "",
+      "digits": 0,
+      "context": {
+        "title": "Can the archive settle the ranking?",
+        "tag": "Education · 55 provisional matches",
+        "answer": "Neither queue has a guaranteed lead. Under equal review times, the difference in high-impact cases found ranges from −37 to +37. Accepting all 55 archived negatives narrows it to −7 through +37.",
+        "source": "Archived 2025 federal inventories · madialder",
+        "sourceUrl": "https://github.com/madialder/2025-federal-AI-use-case-inventory-log/tree/3d6767c54da02a05f8b705becf0a84ea01105e83",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/archive",
+        "method": "Keep both queues fixed. Match Education records by office, title and description. Fifty match literally and five after normalizing spaces. The two archived copies count as one source. Each range spans possible counts for score minus influence. Negative differences favor influence.",
+        "boundary": "OMB still has 426 blanks. Accepting the matches would leave 371. The archived Commerce file matches 223 cases but omits the classification. These ranges describe missing labels, not sampling error."
+      }
+    },
+    {
+      "name": "Label errors",
+      "note": "Allow up to five matched negatives to be wrong, then up to ten. With five errors, Compare and Search already return to their full original ranges.",
+      "rows": [
+        [
+          "Flat · Up to 5",
+          49,
+          "Score minus influence ranges from -12 to +37 cases. Both queues can lead."
+        ],
+        [
+          "Flat · Up to 10",
+          54,
+          "Score minus influence ranges from -17 to +37 cases. Both queues can lead."
+        ],
+        [
+          "Compare · Up to 5",
+          70,
+          "Score minus influence ranges from -38 to +32 cases. Both queues can lead."
+        ],
+        [
+          "Compare · Up to 10",
+          70,
+          "Score minus influence ranges from -38 to +32 cases. Both queues can lead."
+        ],
+        [
+          "Search · Up to 5",
+          68,
+          "Score minus influence ranges from -44 to +24 cases. Both queues can lead."
+        ],
+        [
+          "Search · Up to 10",
+          68,
+          "Score minus influence ranges from -44 to +24 cases. Both queues can lead."
+        ]
+      ],
+      "metric": "Width of possible differences in cases found",
+      "unit": "",
+      "digits": 0,
+      "context": {
+        "title": "Can the archive settle the ranking?",
+        "tag": "Education · 55 provisional matches",
+        "answer": "Neither queue has a guaranteed lead. Under equal review times, the difference in high-impact cases found ranges from −37 to +37. Accepting all 55 archived negatives narrows it to −7 through +37.",
+        "source": "Archived 2025 federal inventories · madialder",
+        "sourceUrl": "https://github.com/madialder/2025-federal-AI-use-case-inventory-log/tree/3d6767c54da02a05f8b705becf0a84ea01105e83",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/archive",
+        "method": "Keep both queues fixed. Match Education records by office, title and description. Fifty match literally and five after normalizing spaces. The two archived copies count as one source. Each range spans possible counts for score minus influence. Negative differences favor influence.",
+        "boundary": "OMB still has 426 blanks. Accepting the matches would leave 371. The archived Commerce file matches 223 cases but omits the classification. These ranges describe missing labels, not sampling error."
+      }
     }
   ]
 };

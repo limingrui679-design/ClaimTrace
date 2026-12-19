@@ -11,7 +11,7 @@ def build(data):
     core = {
         k: v
         for k, v in data.items()
-        if k not in ("details", "rows", "robustness", "timed")
+        if k not in ("details", "rows", "robustness", "timed", "archive")
     }
     d = data["details"]
     views = []
@@ -190,6 +190,53 @@ def build(data):
         ]
         add(title, note, rows, metric, unit, 2)
         views[-1]["context"] = context
+    archive = data["archive"]
+    clocks = archive["fixed_queue_sensitivity"]
+    archive_context = {
+        "title": "Can the archive settle the ranking?",
+        "tag": "Education · 55 provisional matches",
+        "answer": (
+            "Neither queue has a guaranteed lead. Under equal review times, "
+            "the difference in high-impact cases found ranges from −37 to +37. "
+            "Accepting all 55 archived negatives narrows it to −7 through +37."
+        ),
+        "source": "Archived 2025 federal inventories · madialder",
+        "sourceUrl": "https://github.com/madialder/2025-federal-AI-use-case-inventory-log/tree/3d6767c54da02a05f8b705becf0a84ea01105e83",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/archive",
+        "method": (
+            "Keep both queues fixed. Match Education records by office, title and description. "
+            "Fifty match literally and five after normalizing spaces. The two archived copies count as one source. "
+            "Each range spans possible counts for score minus influence. Negative differences favor influence."
+        ),
+        "boundary": (
+            "OMB still has 426 blanks. Accepting the matches would leave 371. The archived Commerce file matches "
+            "223 cases but omits the classification. These ranges describe missing labels, not sampling error."
+        ),
+    }
+    for title, note, budgets in [
+        (
+            "Archive bounds",
+            "Compare the original range with the range if all 55 provisional matches hold. "
+            "Shorter bars indicate less uncertainty. Change the reference to compare widths.",
+            [("Original", "55"), ("Archive", "0")],
+        ),
+        (
+            "Label errors",
+            "Allow up to five matched negatives to be wrong, then up to ten. With five errors, "
+            "Compare and Search already return to their full original ranges.",
+            [("Up to 5", "5"), ("Up to 10", "10")],
+        ),
+    ]:
+        chart = []
+        for clock, result in clocks.items():
+            for label, budget in budgets:
+                lower, upper = result["max_error_bounds"][budget]
+                chart.append([
+                    f"{clock} · {label}", upper - lower,
+                    f"Score minus influence ranges from {lower:+d} to {upper:+d} cases. Both queues can lead.",
+                ])
+        add(title, note, chart, "Width of possible differences in cases found", "", 0)
+        views[-1]["context"] = archive_context
     core["answer"] = (
         f"With linked checks taking twice as long, score finds {d['disjoint']['Compare']['Score']['found']:.2f} high-impact cases per shift and influence finds {d['disjoint']['Compare']['Influence']['found']:.2f} in the original queues. "
         f"When unmatched checks take twice as long, influence wins {shares['influence']['share']:.1%} of comparisons across equally optimal queue pairs."
@@ -219,6 +266,9 @@ def main():
     data = json.loads(src.read_bytes())
     data["robustness"] = json.loads((HERE / "robustness.json").read_bytes())
     data["timed"] = json.loads((HERE / "timed" / "results.json").read_bytes())
+    data["archive"] = json.loads(
+        (HERE / "source_audit" / "archive" / "summary.json").read_bytes()
+    )
     module = build(data)
     data["answer"] = module["answer"]
     public_data = (

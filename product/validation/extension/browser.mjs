@@ -40,7 +40,7 @@ export default async function verifyExtension(page) {
   assert.equal(await menu.inputValue(), "0");
 
   const choices = await menu.locator("option").allTextContents();
-  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases", "Timed flags", "Policy weight", "Single visits"]);
+  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases", "Timed flags", "Policy weight", "Single visits", "Archive bounds", "Label errors"]);
   for (const [i, title] of choices.entries()) {
     await menu.selectOption(String(i));
     assert((await d.locator(".rp-key").innerText()).includes(title));
@@ -58,7 +58,30 @@ export default async function verifyExtension(page) {
         await file.delete();
       }
     }
-    if (i >= 6) {
+    if (i >= 9) {
+      assert.match(await d.locator("h2").innerText(), /archive settle/);
+      assert.match(await d.locator(".rp-links a").first().getAttribute("href"), /madialder/);
+      assert.match(await d.locator(".rp-links a").nth(1).getAttribute("href"), /audit\/archive$/);
+      assert.equal(new URL(page.url()).searchParams.get("test"), i + ".0");
+      const data = JSON.parse(readFileSync(new URL("./source_audit/archive/summary.json", import.meta.url), "utf8"));
+      const aria = await plot.getAttribute("aria-label");
+      for (const [clock, cell] of Object.entries(data.fixed_queue_sensitivity)) {
+        for (const [label, k] of (i === 9 ? [["Original", "55"], ["Archive", "0"]] : [["Up to 5", "5"], ["Up to 10", "10"]])) {
+          const [lo, hi] = cell.max_error_bounds[k];
+          assert(aria.includes(clock + " · " + label + " " + (hi - lo)), aria);
+        }
+      }
+      for (const action of ["csv", "image"]) {
+        const waiting = page.waitForEvent("download");
+        await d.locator('[data-rp="' + action + '"]').click();
+        const file = await waiting;
+        const body = readFileSync(await file.path(), "utf8");
+        assert(body.includes("madialder") && body.includes(title));
+        assert(!body.includes("3412048") && !body.includes("95%"));
+        await file.delete();
+      }
+    }
+    if (i >= 6 && i < 9) {
       assert.match(await d.locator("h2").innerText(), /second reader/);
       assert.match(await d.locator(".rp-links a").first().getAttribute("href"), /3412048/);
       assert.match(await d.locator(".rp-links a").nth(1).getAttribute("href"), /extension\/timed$/);
