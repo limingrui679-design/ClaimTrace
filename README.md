@@ -24,6 +24,8 @@ With 50 checks and 50% exploration, a five-check agency limit fills 35 slots acr
 
 ## Which review queue finds more declarations?
 
+**[Which agency should we check first?](product/validation/extension/source_audit/joint/)** Of 426 missing declarations, 173 can change the discovery gap under at least one review schedule. With one complete agency release, GSA reduces the widest range most. With two, Commerce and Education together do better than any pair including GSA.
+
 **[Do archived labels change the decision?](https://claimtrace-audit.limingrui2.chatgpt.site/?test=9.0)** Two copies of Education’s inventory agree on 55 provisional negatives. Accepting them shrinks the equal-time range for additional discoveries by score from −37…+37 to −7…+37. Either queue could still win. [Allow matching errors](https://claimtrace-audit.limingrui2.chatgpt.site/?test=10.0) · [Read the linkage checks](product/validation/extension/source_audit/archive/README.md)
 
 **[What if titles repeat?](https://claimtrace-audit.limingrui2.chatgpt.site/?test=14.0)** Titles repeat for 46 of 55 Education matches and only two of 497 matches in three other agencies’ revised inventories. Leaving the eight same-office repeats unresolved moves the lower bound from −7 to −13. [Change the matching rule](https://claimtrace-audit.limingrui2.chatgpt.site/?test=15.0) · [Check four records against hidden IDs](product/validation/extension/source_audit/support/README.md)

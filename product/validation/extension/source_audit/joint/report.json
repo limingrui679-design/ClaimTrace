@@ -1,0 +1,1003 @@
+{
+  "clocks": [
+    "Flat",
+    "Compare",
+    "Search"
+  ],
+  "queue_sha256": "48baecab50ad61e6231d1c1ef4974d467cc73b1cfe3095e5734d5dadc2184ab3",
+  "identity_sha256": "60b1d2c91e877d503b4d845310f9124116b81f01a0e0f770d42e66969619f10f",
+  "ledger_sha256": "9662013ce117e4d73d8f99d360d1484fe6f94e73cda9c0f054157a1b065f587b",
+  "remaining_rows": 426,
+  "rows_by_clocks_affected": [
+    253,
+    146,
+    15,
+    12
+  ],
+  "scored_margin": [
+    0,
+    0,
+    0
+  ],
+  "joint": {
+    "lower": [
+      -37,
+      -38,
+      -44
+    ],
+    "upper": [
+      37,
+      32,
+      24
+    ],
+    "attainable": 309689,
+    "box": 367425,
+    "feasible_corners": [
+      [
+        -37,
+        -38,
+        -44
+      ],
+      [
+        37,
+        32,
+        24
+      ]
+    ],
+    "at_lower": {
+      "Flat": [
+        [
+          -37,
+          -38,
+          -44
+        ],
+        [
+          -37,
+          12,
+          5
+        ]
+      ],
+      "Compare": [
+        [
+          -37,
+          -38,
+          -44
+        ],
+        [
+          17,
+          -38,
+          12
+        ]
+      ],
+      "Search": [
+        [
+          -37,
+          -38,
+          -44
+        ],
+        [
+          18,
+          20,
+          -44
+        ]
+      ]
+    },
+    "at_upper": {
+      "Flat": [
+        [
+          37,
+          -18,
+          -25
+        ],
+        [
+          37,
+          32,
+          24
+        ]
+      ],
+      "Compare": [
+        [
+          -17,
+          32,
+          -32
+        ],
+        [
+          37,
+          32,
+          24
+        ]
+      ],
+      "Search": [
+        [
+          -18,
+          -26,
+          24
+        ],
+        [
+          37,
+          32,
+          24
+        ]
+      ]
+    }
+  },
+  "release_plan": {
+    "agencies": {
+      "CFTC": {
+        "pending": 3,
+        "distinct": 2,
+        "score_only": [
+          0,
+          0,
+          0
+        ],
+        "influence_only": [
+          0,
+          0,
+          2
+        ],
+        "removes": [
+          0,
+          0,
+          2
+        ]
+      },
+      "DOC": {
+        "pending": 223,
+        "distinct": 39,
+        "score_only": [
+          11,
+          21,
+          3
+        ],
+        "influence_only": [
+          0,
+          0,
+          17
+        ],
+        "removes": [
+          11,
+          21,
+          20
+        ]
+      },
+      "ED": {
+        "pending": 56,
+        "distinct": 34,
+        "score_only": [
+          0,
+          0,
+          0
+        ],
+        "influence_only": [
+          30,
+          3,
+          1
+        ],
+        "removes": [
+          30,
+          3,
+          1
+        ]
+      },
+      "FCA": {
+        "pending": 1,
+        "distinct": 0,
+        "score_only": [
+          0,
+          0,
+          0
+        ],
+        "influence_only": [
+          0,
+          0,
+          0
+        ],
+        "removes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "GSA": {
+        "pending": 49,
+        "distinct": 35,
+        "score_only": [
+          12,
+          8,
+          17
+        ],
+        "influence_only": [
+          1,
+          15,
+          0
+        ],
+        "removes": [
+          13,
+          23,
+          17
+        ]
+      },
+      "NSF": {
+        "pending": 17,
+        "distinct": 16,
+        "score_only": [
+          6,
+          1,
+          1
+        ],
+        "influence_only": [
+          2,
+          6,
+          2
+        ],
+        "removes": [
+          8,
+          7,
+          3
+        ]
+      },
+      "OSC": {
+        "pending": 1,
+        "distinct": 0,
+        "score_only": [
+          0,
+          0,
+          0
+        ],
+        "influence_only": [
+          0,
+          0,
+          0
+        ],
+        "removes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "PBGC": {
+        "pending": 17,
+        "distinct": 6,
+        "score_only": [
+          3,
+          2,
+          2
+        ],
+        "influence_only": [
+          0,
+          3,
+          0
+        ],
+        "removes": [
+          3,
+          5,
+          2
+        ]
+      },
+      "TVA": {
+        "pending": 59,
+        "distinct": 41,
+        "score_only": [
+          5,
+          0,
+          1
+        ],
+        "influence_only": [
+          4,
+          11,
+          22
+        ],
+        "removes": [
+          9,
+          11,
+          23
+        ]
+      }
+    },
+    "minimax_by_pending_rows": [
+      {
+        "pending": 0,
+        "agencies": [],
+        "worst": 74,
+        "widths": [
+          74,
+          70,
+          68
+        ]
+      },
+      {
+        "pending": 3,
+        "agencies": [
+          "CFTC"
+        ],
+        "worst": 74,
+        "widths": [
+          74,
+          70,
+          66
+        ]
+      },
+      {
+        "pending": 17,
+        "agencies": [
+          "NSF"
+        ],
+        "worst": 66,
+        "widths": [
+          66,
+          63,
+          65
+        ]
+      },
+      {
+        "pending": 20,
+        "agencies": [
+          "CFTC",
+          "NSF"
+        ],
+        "worst": 66,
+        "widths": [
+          66,
+          63,
+          63
+        ]
+      },
+      {
+        "pending": 34,
+        "agencies": [
+          "NSF",
+          "PBGC"
+        ],
+        "worst": 63,
+        "widths": [
+          63,
+          58,
+          63
+        ]
+      },
+      {
+        "pending": 37,
+        "agencies": [
+          "CFTC",
+          "NSF",
+          "PBGC"
+        ],
+        "worst": 63,
+        "widths": [
+          63,
+          58,
+          61
+        ]
+      },
+      {
+        "pending": 49,
+        "agencies": [
+          "GSA"
+        ],
+        "worst": 61,
+        "widths": [
+          61,
+          47,
+          51
+        ]
+      },
+      {
+        "pending": 52,
+        "agencies": [
+          "CFTC",
+          "GSA"
+        ],
+        "worst": 61,
+        "widths": [
+          61,
+          47,
+          49
+        ]
+      },
+      {
+        "pending": 66,
+        "agencies": [
+          "GSA",
+          "NSF"
+        ],
+        "worst": 53,
+        "widths": [
+          53,
+          40,
+          48
+        ]
+      },
+      {
+        "pending": 69,
+        "agencies": [
+          "CFTC",
+          "GSA",
+          "NSF"
+        ],
+        "worst": 53,
+        "widths": [
+          53,
+          40,
+          46
+        ]
+      },
+      {
+        "pending": 83,
+        "agencies": [
+          "GSA",
+          "NSF",
+          "PBGC"
+        ],
+        "worst": 50,
+        "widths": [
+          50,
+          35,
+          46
+        ]
+      },
+      {
+        "pending": 86,
+        "agencies": [
+          "CFTC",
+          "GSA",
+          "NSF",
+          "PBGC"
+        ],
+        "worst": 50,
+        "widths": [
+          50,
+          35,
+          44
+        ]
+      },
+      {
+        "pending": 105,
+        "agencies": [
+          "ED",
+          "GSA"
+        ],
+        "worst": 50,
+        "widths": [
+          31,
+          44,
+          50
+        ]
+      },
+      {
+        "pending": 108,
+        "agencies": [
+          "CFTC",
+          "ED",
+          "GSA"
+        ],
+        "worst": 48,
+        "widths": [
+          31,
+          44,
+          48
+        ]
+      },
+      {
+        "pending": 122,
+        "agencies": [
+          "ED",
+          "GSA",
+          "NSF"
+        ],
+        "worst": 47,
+        "widths": [
+          23,
+          37,
+          47
+        ]
+      },
+      {
+        "pending": 125,
+        "agencies": [
+          "GSA",
+          "NSF",
+          "TVA"
+        ],
+        "worst": 44,
+        "widths": [
+          44,
+          29,
+          25
+        ]
+      },
+      {
+        "pending": 128,
+        "agencies": [
+          "CFTC",
+          "GSA",
+          "NSF",
+          "TVA"
+        ],
+        "worst": 44,
+        "widths": [
+          44,
+          29,
+          23
+        ]
+      },
+      {
+        "pending": 142,
+        "agencies": [
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "worst": 41,
+        "widths": [
+          41,
+          24,
+          23
+        ]
+      },
+      {
+        "pending": 145,
+        "agencies": [
+          "CFTC",
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "worst": 41,
+        "widths": [
+          41,
+          24,
+          21
+        ]
+      },
+      {
+        "pending": 164,
+        "agencies": [
+          "ED",
+          "GSA",
+          "TVA"
+        ],
+        "worst": 33,
+        "widths": [
+          22,
+          33,
+          27
+        ]
+      },
+      {
+        "pending": 167,
+        "agencies": [
+          "CFTC",
+          "ED",
+          "GSA",
+          "TVA"
+        ],
+        "worst": 33,
+        "widths": [
+          22,
+          33,
+          25
+        ]
+      },
+      {
+        "pending": 181,
+        "agencies": [
+          "ED",
+          "GSA",
+          "NSF",
+          "TVA"
+        ],
+        "worst": 26,
+        "widths": [
+          14,
+          26,
+          24
+        ]
+      },
+      {
+        "pending": 184,
+        "agencies": [
+          "CFTC",
+          "ED",
+          "GSA",
+          "NSF",
+          "TVA"
+        ],
+        "worst": 26,
+        "widths": [
+          14,
+          26,
+          22
+        ]
+      },
+      {
+        "pending": 198,
+        "agencies": [
+          "ED",
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "worst": 22,
+        "widths": [
+          11,
+          21,
+          22
+        ]
+      },
+      {
+        "pending": 201,
+        "agencies": [
+          "CFTC",
+          "ED",
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "worst": 21,
+        "widths": [
+          11,
+          21,
+          20
+        ]
+      },
+      {
+        "pending": 387,
+        "agencies": [
+          "DOC",
+          "ED",
+          "GSA",
+          "TVA"
+        ],
+        "worst": 12,
+        "widths": [
+          11,
+          12,
+          7
+        ]
+      },
+      {
+        "pending": 390,
+        "agencies": [
+          "CFTC",
+          "DOC",
+          "ED",
+          "GSA",
+          "TVA"
+        ],
+        "worst": 12,
+        "widths": [
+          11,
+          12,
+          5
+        ]
+      },
+      {
+        "pending": 404,
+        "agencies": [
+          "DOC",
+          "ED",
+          "GSA",
+          "NSF",
+          "TVA"
+        ],
+        "worst": 5,
+        "widths": [
+          3,
+          5,
+          4
+        ]
+      },
+      {
+        "pending": 407,
+        "agencies": [
+          "CFTC",
+          "DOC",
+          "ED",
+          "GSA",
+          "NSF",
+          "TVA"
+        ],
+        "worst": 5,
+        "widths": [
+          3,
+          5,
+          2
+        ]
+      },
+      {
+        "pending": 421,
+        "agencies": [
+          "DOC",
+          "ED",
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "worst": 2,
+        "widths": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "pending": 424,
+        "agencies": [
+          "CFTC",
+          "DOC",
+          "ED",
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "worst": 0,
+        "widths": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "minimax": [
+      {
+        "agencies": [],
+        "pending": 0,
+        "worst": 74,
+        "widths": [
+          74,
+          70,
+          68
+        ],
+        "score_margin_required": [
+          38,
+          39,
+          45
+        ],
+        "influence_margin_required": [
+          38,
+          33,
+          25
+        ]
+      },
+      {
+        "agencies": [
+          "GSA"
+        ],
+        "pending": 49,
+        "worst": 61,
+        "widths": [
+          61,
+          47,
+          51
+        ],
+        "score_margin_required": [
+          37,
+          24,
+          45
+        ],
+        "influence_margin_required": [
+          26,
+          25,
+          8
+        ]
+      },
+      {
+        "agencies": [
+          "DOC",
+          "ED"
+        ],
+        "pending": 279,
+        "worst": 47,
+        "widths": [
+          33,
+          46,
+          47
+        ],
+        "score_margin_required": [
+          8,
+          36,
+          27
+        ],
+        "influence_margin_required": [
+          27,
+          12,
+          22
+        ]
+      },
+      {
+        "agencies": [
+          "DOC",
+          "ED",
+          "GSA"
+        ],
+        "pending": 328,
+        "worst": 30,
+        "widths": [
+          20,
+          23,
+          30
+        ],
+        "score_margin_required": [
+          7,
+          21,
+          27
+        ],
+        "influence_margin_required": [
+          15,
+          4,
+          5
+        ]
+      },
+      {
+        "agencies": [
+          "DOC",
+          "ED",
+          "GSA",
+          "TVA"
+        ],
+        "pending": 387,
+        "worst": 12,
+        "widths": [
+          11,
+          12,
+          7
+        ],
+        "score_margin_required": [
+          3,
+          10,
+          5
+        ],
+        "influence_margin_required": [
+          10,
+          4,
+          4
+        ]
+      },
+      {
+        "agencies": [
+          "DOC",
+          "ED",
+          "GSA",
+          "NSF",
+          "TVA"
+        ],
+        "pending": 404,
+        "worst": 5,
+        "widths": [
+          3,
+          5,
+          4
+        ],
+        "score_margin_required": [
+          1,
+          4,
+          3
+        ],
+        "influence_margin_required": [
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "agencies": [
+          "DOC",
+          "ED",
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "pending": 421,
+        "worst": 2,
+        "widths": [
+          0,
+          0,
+          2
+        ],
+        "score_margin_required": [
+          1,
+          1,
+          3
+        ],
+        "influence_margin_required": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "agencies": [
+          "CFTC",
+          "DOC",
+          "ED",
+          "GSA",
+          "NSF",
+          "PBGC",
+          "TVA"
+        ],
+        "pending": 424,
+        "worst": 0,
+        "widths": [
+          0,
+          0,
+          0
+        ],
+        "score_margin_required": [
+          1,
+          1,
+          1
+        ],
+        "influence_margin_required": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "favorable_answers_needed": {
+      "score": [
+        38,
+        39,
+        45
+      ],
+      "influence": [
+        38,
+        33,
+        25
+      ]
+    },
+    "smallest_possible_certificates": {
+      "score": [
+        [
+          "DOC",
+          "ED",
+          "GSA",
+          "TVA"
+        ],
+        [
+          "DOC",
+          "ED",
+          "NSF",
+          "TVA"
+        ],
+        [
+          "DOC",
+          "ED",
+          "PBGC",
+          "TVA"
+        ],
+        [
+          "DOC",
+          "GSA",
+          "NSF",
+          "TVA"
+        ]
+      ],
+      "influence": [
+        [
+          "DOC",
+          "ED",
+          "GSA"
+        ],
+        [
+          "DOC",
+          "ED",
+          "TVA"
+        ],
+        [
+          "ED",
+          "GSA",
+          "TVA"
+        ]
+      ]
+    }
+  }
+}

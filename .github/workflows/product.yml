@@ -30,6 +30,8 @@ jobs:
           python3 -B product/validation/extension/experiment.py --root . --check
           python3 -B product/validation/extension/test_followup.py
           python3 -B product/validation/extension/source_audit/verify.py
+          python3 -B product/validation/extension/source_audit/joint/joint.py
+          python3 -B product/validation/extension/source_audit/joint/test_joint.py
           python3 -B product/validation/extension/source_audit/agencies/verify.py
           python3 -B product/validation/extension/source_audit/archive/archive.py
           python3 -B product/validation/extension/source_audit/archive/test_archive.py

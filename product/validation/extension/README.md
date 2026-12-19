@@ -40,6 +40,8 @@ The last column pairs optimal subsets independently and uniformly within each ru
 
 ## Pending verification
 
+[**Choose agencies to check next**](source_audit/joint/) · Only 173 records affect any fixed-queue comparison. Applying one answer per case across the three schedules rules out 57,736 of the 367,425 combinations suggested by the separate bounds.
+
 The [source audit and exact row ledger](source_audit/) trace all 426 blanks through both official file formats. We tested whether the previous year's answer could replace an absent declaration. Among 760 linked cases previously marked “Neither” and with a known current status, eight were later reported as high-impact. The historical answer cannot resolve the 77 linked blanks.
 
 On the unresolved pool the six selections stay fixed. Shared cases cancel in the difference in discoveries. Only 74, 70 and 68 of 426 records can affect that difference under Flat, Compare and Search, respectively. With no constraints on unknown binary labels, score minus influence ranges from −37 to +37, −38 to +32 and −44 to +24. These bounds use the entire pending pool once. Agency-level counts in the audit allow a reviewer to identify which disclosures could reduce each range.
