@@ -18,7 +18,25 @@ As in the [paired study](../README.md), each row's influence is the absolute dif
 
 We solved each zero-one knapsack by dynamic programming with influence rounded to 12 decimal places. Ties favor more checks, then the first choice retained in ascending key order. An independent enumeration over numbers of checks per cost tier verifies each optimum. The true withheld contribution must lie in its derived range.
 
+## Can changing the tie rule reverse the conclusion?
+
+Yes, for every schedule. The original review order resolves ties by record key. Under Search costs, the score rule leads by 1.25 declarations per shift with that key. Counting all tied optimal subsets gives a smaller average lead of 0.57. The lead can reverse even though both rules still maximize their own objectives and complete the same number of checks as before.
+
+| Schedule | Score, uniform mean [extremes] | Influence, uniform mean [extremes] | Score minus influence, sharp limits | Pairs where influence leads |
+|---|---:|---:|---:|---:|
+| Flat | 8.79 [7.75, 11.25] | 4.42 [3.00, 15.75] | −8.00 to 8.25 | <0.001% |
+| Compare | 9.09 [5.00, 18.00] | 4.69 [3.00, 13.25] | −8.25 to 15.00 | <0.001% |
+| Search | 10.39 [8.25, 14.00] | 9.83 [3.00, 13.75] | −5.50 to 11.00 | 20.21% |
+
+The last column pairs optimal subsets independently and uniformly within each rule and group. We count comparisons of **total** hits across all four groups. On Search, score leads in 70.22% and 9.57% are level. These are exact combinatorial frequencies under a specified tie convention. They do not measure the chance of winning on new agencies or under a common random key.
+
+[The audit](robustness.py) first fixes the objective and number of checks using the same inputs as the original optimizer. For every capacity it counts optimal subsets by observed hit count. A disjoint include/exclude recurrence counts each subset once. Polynomial multiplication combines the four groups and then compares rules. We use the observed labels only to evaluate the tied families. Independently, we enumerate checks per cost tier and count the choices at each cutoff with binomial coefficients. Counts, total hits and extrema agree for all 24 problems. A separate test enumerates all subsets in 160 small problems, including empty sets, tied scores and unused capacity. [Full integer counts](robustness.json) are stored as decimal strings.
+
 ## Pending verification
+
+The [source audit and exact row ledger](source_audit/) trace all 426 blanks through both official file formats. We tested whether the previous year's answer could replace an absent declaration. Among 760 linked cases previously marked “Neither” and with a known current status, eight were later reported as high-impact. The historical answer cannot resolve the 77 linked blanks.
+
+On the unresolved pool the six selections stay fixed. Shared cases cancel in the difference in discoveries. Only 74, 70 and 68 of 426 records can affect that difference under Flat, Compare and Search, respectively. With no constraints on unknown binary labels, score minus influence ranges from −37 to +37, −38 to +32 and −44 to +24. These bounds use the entire pending pool once. Agency-level counts in the audit allow a reviewer to identify which disclosures could reduce each range.
 
 The [2025 OMB row-level file](https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Data/2025_individually_reported_AI_use_cases.csv) has SHA-256 `a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0`. The checked public main-branch copy matched it. Although the [agency table](https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/tree/06c7ebeef5b376524211042bd9673b2a7fefd3e3) reports zero high-impact cases for the eight fully unresolved agencies, their 425 rows have blank classification fields. One additional FCA record is blank. We keep all 426 unknown. Aggregate zero counts cannot establish each underlying decision. No later complete row-level release was verified.
 
@@ -33,4 +51,7 @@ Run with standard-library Python 3.11 or later from this directory. The first co
 ```sh
 python -B experiment.py --root /path/to/ClaimTrace --check
 python -B experiment.py --root /path/to/ClaimTrace --check --followup /path/to/omb.csv
+python -B test_robustness.py
+python -B robustness.py --check
+python -B views.py --check
 ```

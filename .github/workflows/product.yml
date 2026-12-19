@@ -27,6 +27,11 @@ jobs:
       - name: Rebuild decision data and check every public input
         run: |
           python3 -B product/rebuild.py
+          python3 -B product/validation/extension/experiment.py --root . --check
+          python3 -B product/validation/extension/source_audit/verify.py
+          python3 -B product/validation/extension/test_robustness.py
+          python3 -B product/validation/extension/robustness.py --check
+          python3 -B product/validation/extension/views.py --check
           python3 -B product/manifest.py
       - name: Install pinned browser and application dependencies
         run: |

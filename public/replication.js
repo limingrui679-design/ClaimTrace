@@ -133,7 +133,7 @@ function explorer(spec, guide, route) {
     u.searchParams.set(route, a + "." + b);
     return u;
   };
-  function chart(rows, reference, width, standalone = false, slice = "") {
+  function chart(rows, reference, width, standalone = false, slice = "", rangeName = "95% intervals") {
     const narrow = width < 600,
       left = narrow ? 9 : Math.max(182, Math.min(245, width * 0.26));
     const right = narrow ? width - 10 : width - 108;
@@ -165,7 +165,7 @@ function explorer(spec, guide, route) {
         text(
           12,
           90,
-          (spans ? "Whiskers show 95% intervals. " : "") +
+          (spans ? "Whiskers show " + rangeName + ". " : "") +
             "Diamond marks the reference. Bars start at zero.",
           15,
         ),
@@ -281,7 +281,7 @@ function explorer(spec, guide, route) {
     let cur, rows;
     const draw = () => {
       if (plot.clientWidth > 0)
-        plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name);
+        plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name, cur.rangeName);
     };
     const fmt = (x, n) => (x > 0 ? "+" : "") + num(x, n);
     function describePair() {
@@ -350,7 +350,7 @@ function explorer(spec, guide, route) {
       dom(d, ".rp-key").textContent =
         cur.name +
         " · ◆ Reference" +
-        (rows.some((r) => r[3]) ? " · Whiskers show 95% intervals" : "");
+        (rows.some((r) => r[3]) ? " · Whiskers show " + (cur.rangeName || "95% intervals") : "");
       dom(d, ".rp-reading").textContent = cur.note || spec.reading;
       note.textContent = "";
       draw();
@@ -366,8 +366,8 @@ function explorer(spec, guide, route) {
           "Measure",
           "Group",
           "Value",
-          "Low 95%",
-          "High 95%",
+          cur.rangeName ? "Minimum over " + cur.rangeName : "Low 95%",
+          cur.rangeName ? "Maximum over " + cur.rangeName : "High 95%",
           "Reference",
           "Difference",
           "Difference unit",
@@ -433,7 +433,7 @@ function explorer(spec, guide, route) {
       download(
         "comparison.svg",
         "image/svg+xml;charset=utf-8",
-        chart(rows, ref, 1160, true, cur.name),
+        chart(rows, ref, 1160, true, cur.name, cur.rangeName),
       );
       note.textContent = "Saved the chart with labels and source.";
     };

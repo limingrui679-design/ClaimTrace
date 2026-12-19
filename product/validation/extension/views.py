@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def build(data):
-    core = {k: v for k, v in data.items() if k not in ("details", "rows")}
+    core = {k: v for k, v in data.items() if k not in ("details", "rows", "robustness")}
     d = data["details"]
     views = []
 
@@ -32,7 +32,7 @@ def build(data):
 
     tag, teaser, button = (
         "32 agencies",
-        "With eight hours to review, the queue that finds more declarations can leave a wider range of possible outcomes.",
+        "Does one review queue always find more high-impact cases? Change the time costs or see what happens when records tie.",
         "Compare shifts",
     )
     add(
@@ -63,6 +63,73 @@ def build(data):
             2,
         )
 
+    profiles = data["robustness"]["profiles"]
+    tied = []
+    pending = []
+    for k, p in profiles.items():
+        for rule, entry in p["observed_groups"].items():
+            lo, hi = entry["minimum"], entry["maximum"]
+            tied.append(
+                [
+                    f"{k} / {rule.lower()}",
+                    round(entry["uniform_mean"], 2),
+                    f"Original {entry['original']:.2f}. Equally optimal queues span {lo:.2f} to {hi:.2f}.",
+                    [lo, hi],
+                ]
+            )
+        queue = p["pending"]
+        lo, hi = queue["margin"]
+        pending.append(
+            [
+                k,
+                queue["distinct"],
+                (
+                    f"{hi} score only, {-lo} influence only. {queue['overlap']} shared. "
+                    f"The score advantage could range from {lo} to +{hi} cases."
+                ),
+            ]
+        )
+    add(
+        "Tied queues",
+        "Each point averages all equally optimal selections within each group, then gives each group equal weight. Whiskers span the exact extremes. They show how much a tie can matter.",
+        tied,
+        "Mean high-impact declarations per shift",
+        "",
+        2,
+    )
+    views[-1]["rangeName"] = "all tied optima"
+    shares = profiles["Search"]["independent_uniform_ties"]
+    add(
+        "Search outcomes",
+        "Give each eligible tied queue equal weight. Pair queues independently for each rule and group. These shares count outcomes over the four groups combined. They describe the observed records under Search costs.",
+        [
+            [label, round(100 * shares[k]["share"], 2), hint]
+            for label, k, hint in [
+                ("Score ahead", "score", "Score finds more high-impact declarations."),
+                ("Level", "tie", "Both rules find the same number."),
+                (
+                    "Influence ahead",
+                    "influence",
+                    "Influence finds more high-impact declarations.",
+                ),
+            ]
+        ],
+        "Share of queue pairs under Search costs",
+        "%",
+        2,
+    )
+    add(
+        "Unresolved cases",
+        "Among 426 missing declarations, only rows selected by one rule alone can change the difference in discoveries. The bounds allow any binary classification. No missing case is scored.",
+        pending,
+        "Records chosen by exactly one queue",
+        "",
+        0,
+    )
+    core["answer"] = (
+        f"With linked checks taking twice as long, score finds {d['disjoint']['Compare']['Score']['found']:.2f} high-impact cases per shift and influence finds {d['disjoint']['Compare']['Influence']['found']:.2f} in the original queues. "
+        f"When unmatched checks take twice as long, influence wins {shares['influence']['share']:.1%} of comparisons across equally optimal queue pairs."
+    )
     core.update(
         {
             "key": "claim",
@@ -85,23 +152,26 @@ def main():
     )
     a = parser.parse_args()
     src = HERE / "results.json"
-    module = build(json.loads(src.read_text(encoding="utf-8")))
+    data = json.loads(src.read_bytes())
+    data["robustness"] = json.loads((HERE / "robustness.json").read_bytes())
+    module = build(data)
+    data["answer"] = module["answer"]
+    public_data = (
+        json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    ).encode()
     text = (
-        "// Generated from product/validation/extension/results.json by views.py.\nexport default "
+        "// Generated from results.json and robustness.json by views.py.\nexport default "
         + json.dumps(module, ensure_ascii=False, indent=2, allow_nan=False)
         + ";\n"
     )
     js = a.public / "extension.js"
     raw = a.public / "extension.json"
     if a.check:
-        if (
-            js.read_text(encoding="utf-8") != text
-            or raw.read_bytes() != src.read_bytes()
-        ):
+        if js.read_text(encoding="utf-8") != text or raw.read_bytes() != public_data:
             raise SystemExit("The public views or the machine-readable results changed")
     else:
         js.write_text(text, encoding="utf-8")
-        raw.write_bytes(src.read_bytes())
+        raw.write_bytes(public_data)
     print(
         len(module["views"]),
         "public views checked" if a.check else "public views generated",

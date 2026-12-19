@@ -1,0 +1,117 @@
+{
+  "agencies": {
+    "CFTC": {
+      "ambiguous_short_key": 0,
+      "field": "no_mapped_field",
+      "historical_link": 3,
+      "records": 3
+    },
+    "DOC": {
+      "ambiguous_short_key": 0,
+      "field": "no_mapped_field",
+      "historical_link": 31,
+      "records": 223
+    },
+    "ED": {
+      "ambiguous_short_key": 46,
+      "field": "no_mapped_field",
+      "historical_link": 1,
+      "records": 56
+    },
+    "FCA": {
+      "ambiguous_short_key": 0,
+      "field": "partially_reported",
+      "historical_link": 0,
+      "records": 1
+    },
+    "GSA": {
+      "ambiguous_short_key": 0,
+      "field": "no_mapped_field",
+      "historical_link": 6,
+      "records": 49
+    },
+    "NSF": {
+      "ambiguous_short_key": 0,
+      "field": "no_mapped_field",
+      "historical_link": 7,
+      "records": 17
+    },
+    "OSC": {
+      "ambiguous_short_key": 0,
+      "field": "all_blank",
+      "historical_link": 0,
+      "records": 1
+    },
+    "PBGC": {
+      "ambiguous_short_key": 0,
+      "field": "no_mapped_field",
+      "historical_link": 2,
+      "records": 17
+    },
+    "TVA": {
+      "ambiguous_short_key": 0,
+      "field": "all_blank",
+      "historical_link": 27,
+      "records": 59
+    }
+  },
+  "ambiguous_short_key": 46,
+  "blank_in_both": 426,
+  "field_status": {
+    "all_blank": 60,
+    "no_mapped_field": 365,
+    "partially_reported": 1
+  },
+  "history": {
+    "disclosed": {
+      "agencies": 24,
+      "high": 185,
+      "rows": 972
+    },
+    "linked": 1049,
+    "neither": {
+      "agencies": 24,
+      "high": 8,
+      "rows": 760
+    },
+    "neither_jaccard_at_least_045": {
+      "agencies": 22,
+      "high": 2,
+      "rows": 359
+    },
+    "other_previous_status": 9,
+    "rights_or_safety": {
+      "agencies": 9,
+      "high": 174,
+      "rows": 203
+    }
+  },
+  "linked_pending_old_status": {
+    "Neither": 77
+  },
+  "pending": 426,
+  "pending_link": {
+    "ambiguous": 48,
+    "linked": 77,
+    "unmatched": 301
+  },
+  "records_sha256": "9662013ce117e4d73d8f99d360d1484fe6f94e73cda9c0f054157a1b065f587b",
+  "upstream": {
+    "csv": {
+      "sha256": "a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0",
+      "url": "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Data/2025_individually_reported_AI_use_cases.csv"
+    },
+    "fields": {
+      "sha256": "e77c9e7751626712abb6139cb704e1246751d57ce4814df6a2c47d965c2c62ea",
+      "url": "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Validation/data_sourcing_summary.md"
+    },
+    "history": {
+      "sha256": "789e1bac6d2551e8f90e5cfc5feb37ac23c6ca9f302f5af92fea8a577caa0a83",
+      "url": "https://raw.githubusercontent.com/ombegov/2024-Federal-Agency-AI-Use-Case-Inventory/4a29d132291261d4829b187acd8af618e7295294/data/2024_consolidated_ai_inventory_raw_v2.csv"
+    },
+    "xlsx": {
+      "sha256": "5f43999c8358153a2c69988a7807769030fc4b3313e37156a029c6c244eec50e",
+      "url": "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Data/2025_individually_reported_AI_use_cases.xlsx"
+    }
+  }
+}

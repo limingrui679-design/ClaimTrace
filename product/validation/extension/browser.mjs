@@ -40,12 +40,31 @@ export default async function verifyExtension(page) {
   assert.equal(await menu.inputValue(), "0");
 
   const choices = await menu.locator("option").allTextContents();
-  assert(choices.length >= 2);
+  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases"]);
   for (const [i, title] of choices.entries()) {
     await menu.selectOption(String(i));
     assert((await d.locator(".rp-key").innerText()).includes(title));
     assert((await d.locator(".rp-reading").innerText()).length > 15);
     assert.equal(await pick.locator("option").count(), await labels.count());
+    if (title === "Tied queues") {
+      assert.match(await d.locator(".rp-key").innerText(), /all tied optima/);
+      for (const action of ["csv", "image"]) {
+        const waiting = page.waitForEvent("download");
+        await d.locator('[data-rp="' + action + '"]').click();
+        const file = await waiting;
+        const contents = readFileSync(await file.path(), "utf8");
+        assert(contents.includes("all tied optima") && !contents.includes("95%"));
+        assert(contents.includes(action === "image" ? "9.09" : "18"));
+        await file.delete();
+      }
+    }
+    if (title === "Search outcomes") {
+      const aria = await plot.getAttribute("aria-label");
+      for (const pct of ["70.22%", "9.57%", "20.21%"]) assert(aria.includes(pct));
+    }
+    if (title === "Unresolved cases") {
+      assert.match(await plot.getAttribute("aria-label"), /Flat 74.*Compare 70.*Search 68/);
+    }
     assert(await d.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
   }
   await page.keyboard.press("Escape");
