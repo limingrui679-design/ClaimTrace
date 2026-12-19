@@ -11,7 +11,7 @@ def build(data):
     core = {
         k: v
         for k, v in data.items()
-        if k not in ("details", "rows", "robustness", "timed", "archive")
+        if k not in ("details", "rows", "robustness", "timed", "archive", "revisions")
     }
     d = data["details"]
     views = []
@@ -36,7 +36,7 @@ def build(data):
 
     tag, teaser, button = (
         "32 agencies",
-        "Compare federal oversight queues, then try a separate fact-checking study with recorded review times.",
+        "Compare two review queues, check later agency revisions or try a separate study with recorded review times.",
         "Compare shifts",
     )
     add(
@@ -237,6 +237,70 @@ def build(data):
                 ])
         add(title, note, chart, "Width of possible differences in cases found", "", 0)
         views[-1]["context"] = archive_context
+    panel = data["revisions"]
+    linked = panel["later"]["stable"]
+    context = {
+        "tag": "DHS · EPA · NASA",
+        "title": "Which records changed after publication?",
+        "answer": (
+            f"Of {linked['eligible']} published cases, {linked['matched']} had a unique match in a later agency file. "
+            f"{linked['binary_changes']} changed high-impact status, all at Homeland Security. "
+            f"{linked['unmatched']} outcomes remain unresolved."
+        ),
+        "source": "DHS 2025 revision · workbook",
+        "sourceUrl": "https://www.dhs.gov/sites/default/files/2026-07/26_0612_mgmt_cx_2025-june-update-dhs-ai-use-case-inventory.xlsx",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/revisions",
+        "method": (
+            "Start with 674 known declarations in three agencies with later files in the archive. "
+            "Within each agency, match ID, title and office after normalizing spaces. "
+            "Require uniqueness on both sides before comparing classifications."
+        ),
+        "boundary": (
+            "These are revised declarations for the same reporting year. The three agencies are a selected group. "
+            "The separate 426 blank declarations still have no official follow-up here."
+        ),
+    }
+    chart = []
+    for key, name in [("literal", "All five fields"), ("education", "Text without ID"),
+                      ("title", "Title alone"), ("stable", "ID, title, office")]:
+        r = panel["later"][key]
+        chart.append([name, r["matched"],
+                      f"{r['binary_changes']} status changes observed. {r['unmatched']} cases remain unresolved."])
+    add("Agency revisions", "The five-field match misses a case whose description changed. "
+        "Matching ID, title and office recovers it. Only unique matches count.", chart,
+        "Records matched across releases", "", 0)
+    views[-1]["context"] = context
+    for ties in (False, True):
+        chart = []
+        for clock, trial in panel["clocks"].items():
+            selected = trial["score_minus_influence"]
+            lo, hi = trial["all_optimal_later"] if ties else selected["later"]
+            detail = (
+                f"Either rule can lead in {trial['assignments_allowing_either_leader']} of "
+                f"{trial['shared_label_assignments']} possible completions."
+                if ties else f"Original score lead: {selected['original']}. Both rules keep their initial selections."
+            )
+            for label, value in (("Min", lo), ("Max", hi)):
+                chart.append([f"{clock} · {label}", value, f"From {lo:+d} to {hi:+d} cases. {detail}"])
+        title = "All optimal queues" if ties else "Fixed queues"
+        add(title, "Read each pair as the smallest and largest possible lead for score. "
+            "Negative values favor influence. Endpoints are possibilities, not probabilities.",
+            chart, "High-impact cases found by score minus influence", "", 0)
+        views[-1]["context"] = {
+            **context,
+            "title": "Can a different tie choice reverse the lead?" if ties
+                     else "Does the original lead survive revisions?",
+            "answer": ("Yes. Each cost schedule admits a tie choice and missing labels that put influence ahead. "
+                       "The same inputs can favor score." if ties else
+                       "Yes for the original queue order. Even the lowest lead stays positive in all three schedules. "
+                       "Choose All optimal queues to see what happens when ties change."),
+            "method": "Give each rule 480 modeled minutes across the same 674 cases. "
+                      "Use each assignment of the nine missing statuses for both rules. " +
+                      ("Keep all queues tied on objective and check count." if ties else
+                       "Keep the original stable-key tie rule throughout."),
+            "boundary": "Flat assumes equal costs. Compare charges more for linked records. Search charges more for unmatched records. "
+                        "Bounds describe the revised three-agency panel only. The 426 original blanks remain open.",
+        }
     core["answer"] = (
         f"With linked checks taking twice as long, score finds {d['disjoint']['Compare']['Score']['found']:.2f} high-impact cases per shift and influence finds {d['disjoint']['Compare']['Influence']['found']:.2f} in the original queues. "
         f"When unmatched checks take twice as long, influence wins {shares['influence']['share']:.1%} of comparisons across equally optimal queue pairs."
@@ -268,6 +332,9 @@ def main():
     data["timed"] = json.loads((HERE / "timed" / "results.json").read_bytes())
     data["archive"] = json.loads(
         (HERE / "source_audit" / "archive" / "summary.json").read_bytes()
+    )
+    data["revisions"] = json.loads(
+        (HERE / "source_audit" / "revisions" / "summary.json").read_bytes()
     )
     module = build(data)
     data["answer"] = module["answer"]

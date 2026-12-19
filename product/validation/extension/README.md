@@ -1,5 +1,7 @@
 # Comparing verification queues at equal time
 
+[**Same-year agency revisions**](source_audit/revisions/README.md) · Of 674 cases with known initial declarations, 665 match later DHS, EPA and NASA files. Three changed status. Keeping the original tie order preserves the lead for score under all three cost schedules. Allowing all equally optimal choices can reverse it. [Check the matching](https://claimtrace-audit.limingrui2.chatgpt.site/?test=11.0) · [Freeze the order](https://claimtrace-audit.limingrui2.chatgpt.site/?test=12.0) · [Vary the order](https://claimtrace-audit.limingrui2.chatgpt.site/?test=13.0)
+
 **Can new evidence resolve the 426 blanks?** [Two archived copies](source_audit/archive/README.md) agree on 55 Education declarations. We held selections fixed and let up to 0, 1, 5, 10 or 55 matches be wrong. Even when accepting every match, both rules can still win. [Compare bounds](https://claimtrace-audit.limingrui2.chatgpt.site/?test=9.0) · [Allow label errors](https://claimtrace-audit.limingrui2.chatgpt.site/?test=10.0)
 
 We assigned 3,158 known declarations from 32 fully labeled agencies to four disjoint groups. Each agency appears once. Each queue had 480 modeled minutes per group. Review score found more high-impact declarations on average at every cost schedule. Influence consistently left a narrower range for the policy comparison.

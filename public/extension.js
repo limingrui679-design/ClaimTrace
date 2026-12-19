@@ -11,7 +11,7 @@ export default {
   "sourceUrl": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
   "key": "claim",
   "tag": "32 agencies",
-  "teaser": "Compare federal oversight queues, then try a separate fact-checking study with recorded review times.",
+  "teaser": "Compare two review queues, check later agency revisions or try a separate study with recorded review times.",
   "action": "Compare shifts",
   "filter": "Measure",
   "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension",
@@ -458,6 +458,143 @@ export default {
         "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/archive",
         "method": "Keep both queues fixed. Match Education records by office, title and description. Fifty match literally and five after normalizing spaces. The two archived copies count as one source. Each range spans possible counts for score minus influence. Negative differences favor influence.",
         "boundary": "OMB still has 426 blanks. Accepting the matches would leave 371. The archived Commerce file matches 223 cases but omits the classification. These ranges describe missing labels, not sampling error."
+      }
+    },
+    {
+      "name": "Agency revisions",
+      "note": "The five-field match misses a case whose description changed. Matching ID, title and office recovers it. Only unique matches count.",
+      "rows": [
+        [
+          "All five fields",
+          386,
+          "2 status changes observed. 288 cases remain unresolved."
+        ],
+        [
+          "Text without ID",
+          497,
+          "2 status changes observed. 177 cases remain unresolved."
+        ],
+        [
+          "Title alone",
+          662,
+          "3 status changes observed. 12 cases remain unresolved."
+        ],
+        [
+          "ID, title, office",
+          665,
+          "3 status changes observed. 9 cases remain unresolved."
+        ]
+      ],
+      "metric": "Records matched across releases",
+      "unit": "",
+      "digits": 0,
+      "context": {
+        "tag": "DHS · EPA · NASA",
+        "title": "Which records changed after publication?",
+        "answer": "Of 674 published cases, 665 had a unique match in a later agency file. 3 changed high-impact status, all at Homeland Security. 9 outcomes remain unresolved.",
+        "source": "DHS 2025 revision · workbook",
+        "sourceUrl": "https://www.dhs.gov/sites/default/files/2026-07/26_0612_mgmt_cx_2025-june-update-dhs-ai-use-case-inventory.xlsx",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/revisions",
+        "method": "Start with 674 known declarations in three agencies with later files in the archive. Within each agency, match ID, title and office after normalizing spaces. Require uniqueness on both sides before comparing classifications.",
+        "boundary": "These are revised declarations for the same reporting year. The three agencies are a selected group. The separate 426 blank declarations still have no official follow-up here."
+      }
+    },
+    {
+      "name": "Fixed queues",
+      "note": "Read each pair as the smallest and largest possible lead for score. Negative values favor influence. Endpoints are possibilities, not probabilities.",
+      "rows": [
+        [
+          "Flat · Min",
+          10,
+          "From +10 to +11 cases. Original score lead: 10. Both rules keep their initial selections."
+        ],
+        [
+          "Flat · Max",
+          11,
+          "From +10 to +11 cases. Original score lead: 10. Both rules keep their initial selections."
+        ],
+        [
+          "Compare · Min",
+          8,
+          "From +8 to +9 cases. Original score lead: 9. Both rules keep their initial selections."
+        ],
+        [
+          "Compare · Max",
+          9,
+          "From +8 to +9 cases. Original score lead: 9. Both rules keep their initial selections."
+        ],
+        [
+          "Search · Min",
+          4,
+          "From +4 to +4 cases. Original score lead: 3. Both rules keep their initial selections."
+        ],
+        [
+          "Search · Max",
+          4,
+          "From +4 to +4 cases. Original score lead: 3. Both rules keep their initial selections."
+        ]
+      ],
+      "metric": "High-impact cases found by score minus influence",
+      "unit": "",
+      "digits": 0,
+      "context": {
+        "tag": "DHS · EPA · NASA",
+        "title": "Does the original lead survive revisions?",
+        "answer": "Yes for the original queue order. Even the lowest lead stays positive in all three schedules. Choose All optimal queues to see what happens when ties change.",
+        "source": "DHS 2025 revision · workbook",
+        "sourceUrl": "https://www.dhs.gov/sites/default/files/2026-07/26_0612_mgmt_cx_2025-june-update-dhs-ai-use-case-inventory.xlsx",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/revisions",
+        "method": "Give each rule 480 modeled minutes across the same 674 cases. Use each assignment of the nine missing statuses for both rules. Keep the original stable-key tie rule throughout.",
+        "boundary": "Flat assumes equal costs. Compare charges more for linked records. Search charges more for unmatched records. Bounds describe the revised three-agency panel only. The 426 original blanks remain open."
+      }
+    },
+    {
+      "name": "All optimal queues",
+      "note": "Read each pair as the smallest and largest possible lead for score. Negative values favor influence. Endpoints are possibilities, not probabilities.",
+      "rows": [
+        [
+          "Flat · Min",
+          -1,
+          "From -1 to +21 cases. Either rule can lead in 8 of 512 possible completions."
+        ],
+        [
+          "Flat · Max",
+          21,
+          "From -1 to +21 cases. Either rule can lead in 8 of 512 possible completions."
+        ],
+        [
+          "Compare · Min",
+          -8,
+          "From -8 to +18 cases. Either rule can lead in 512 of 512 possible completions."
+        ],
+        [
+          "Compare · Max",
+          18,
+          "From -8 to +18 cases. Either rule can lead in 512 of 512 possible completions."
+        ],
+        [
+          "Search · Min",
+          -19,
+          "From -19 to +17 cases. Either rule can lead in 512 of 512 possible completions."
+        ],
+        [
+          "Search · Max",
+          17,
+          "From -19 to +17 cases. Either rule can lead in 512 of 512 possible completions."
+        ]
+      ],
+      "metric": "High-impact cases found by score minus influence",
+      "unit": "",
+      "digits": 0,
+      "context": {
+        "tag": "DHS · EPA · NASA",
+        "title": "Can a different tie choice reverse the lead?",
+        "answer": "Yes. Each cost schedule admits a tie choice and missing labels that put influence ahead. The same inputs can favor score.",
+        "source": "DHS 2025 revision · workbook",
+        "sourceUrl": "https://www.dhs.gov/sites/default/files/2026-07/26_0612_mgmt_cx_2025-june-update-dhs-ai-use-case-inventory.xlsx",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/revisions",
+        "method": "Give each rule 480 modeled minutes across the same 674 cases. Use each assignment of the nine missing statuses for both rules. Keep all queues tied on objective and check count.",
+        "boundary": "Flat assumes equal costs. Compare charges more for linked records. Search charges more for unmatched records. Bounds describe the revised three-agency panel only. The 426 original blanks remain open."
       }
     }
   ]

@@ -88,6 +88,8 @@ Minutes are assumptions. We froze six selections for 426 unresolved records. No 
 
 The [archive analysis](validation/extension/source_audit/archive/README.md) tests 55 provisional Education negatives separately. Both queues could still lead across all three cost schedules. The federal rows stay unchanged.
 
-[Explore all 11 comparisons](https://claimtrace-audit.limingrui2.chatgpt.site/?test=0.0) · [Run the federal experiment](validation/extension/README.md) · [Replay recorded review times](validation/extension/timed/README.md) · [Inspect the federal results](validation/extension/results.json)
+[Three agencies revised their declarations](validation/extension/source_audit/revisions/README.md). Among 665 unique matches, three DHS cases changed status. The lead for score survives those changes under a fixed queue order. [Varying the tie order](https://claimtrace-audit.limingrui2.chatgpt.site/?test=13.0) can reverse it in every cost schedule. This comparison uses 674 originally labeled cases.
+
+[Explore all 14 comparisons](https://claimtrace-audit.limingrui2.chatgpt.site/?test=0.0) · [Run the federal experiment](validation/extension/README.md) · [Replay recorded review times](validation/extension/timed/README.md) · [Inspect the federal results](validation/extension/results.json)
 
 Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.

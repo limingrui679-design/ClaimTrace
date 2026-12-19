@@ -1295,6 +1295,14 @@ button[data-study-open]:focus-visible {
   max-width: 100%;
   text-overflow: ellipsis;
 }
+#replica[data-study-route="test"] .rp-jumps button {
+  font-size: 0.9rem;
+  min-height: 44px;
+}
+#replica[data-study-route="test"] .rp-jumps button:focus-visible {
+  outline: 3px solid #122635;
+  outline-offset: 2px;
+}
 @media (max-width: 940px) {
   #follow-up .checks {
     grid-template-columns: minmax(0, 1fr) auto;

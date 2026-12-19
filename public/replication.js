@@ -270,9 +270,10 @@ function explorer(spec, guide, route) {
  <div class="rp-links"><a target="_blank" rel="noopener noreferrer" href="${enc(spec.sourceUrl)}">${enc(spec.source)} ↗</a>
  <a target="_blank" rel="noopener noreferrer" href="${enc(spec.code)}">Reproduce on GitHub ↗</a>
  <a href="${enc(new URL(route === "test" ? "extension.json" : "replication.json", import.meta.url).href)}" download="${spec.key}-results.json">Full results (JSON)</a></div></div>`;
-    if (!guide.actions.length) {
-      dom(d, ".rp-jumps").hidden = true;
+    if (!guide.actions.length) dom(d, ".rp-jumps").hidden = true;
+    if (route === "test") {
       dom(d, ".rp-cue").hidden = true;
+      dom(d, ".rp-find").setAttribute("role", "status");
     }
     const el = (n) => dom(d, '[data-rp="' + n + '"]');
     const select = el("slice"),
@@ -459,7 +460,19 @@ function explorer(spec, guide, route) {
 
   return mount;
 }
-const emptyGuide = { groups: [], actions: [], label: "" };
+const studyGuide = {
+  label: "Compare evidence",
+  groups: [
+    ["Original declarations", 0, 6],
+    ["Recorded review times", 6, 9],
+    ["Unresolved declarations", 9, 11],
+    ["Later agency releases", 11, 14],
+  ],
+  actions: [
+    [0, 0, "Original result"], [6, 0, "Timed reviews"], [9, 0, "Missing labels"],
+    [11, 0, "Agency revisions"], [12, 0, "Fixed queues"], [13, 0, "Vary ties"],
+  ],
+};
 function start() {
   const host = document.querySelector("#follow-up");
   if (!host || host.childElementCount) return;
@@ -498,7 +511,7 @@ function start() {
       return true;
     };
   }
-  const current = link("new", "test", latest, emptyGuide);
+  const current = link("new", "test", latest, studyGuide);
   const earlier = link("rp", "replica", spec, guide);
   function enter() {
     if (new URL(location.href).searchParams.has("study")) return;

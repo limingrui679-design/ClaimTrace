@@ -1,0 +1,355 @@
+{
+  "frame": 3586,
+  "known": 3160,
+  "pending_unchanged": 426,
+  "controls_matched_and_agree": 674,
+  "later": {
+    "literal": {
+      "eligible": 674,
+      "matched": 386,
+      "unmatched": 288,
+      "baseline_high": 57,
+      "baseline_high_matched": 51,
+      "later_high_matched": 51,
+      "three_way_agreement": 384,
+      "binary_changes": 2,
+      "possible_changes": [
+        2,
+        290
+      ]
+    },
+    "title": {
+      "eligible": 674,
+      "matched": 662,
+      "unmatched": 12,
+      "baseline_high": 57,
+      "baseline_high_matched": 55,
+      "later_high_matched": 54,
+      "three_way_agreement": 659,
+      "binary_changes": 3,
+      "possible_changes": [
+        3,
+        15
+      ]
+    },
+    "education": {
+      "eligible": 674,
+      "matched": 497,
+      "unmatched": 177,
+      "baseline_high": 57,
+      "baseline_high_matched": 51,
+      "later_high_matched": 51,
+      "three_way_agreement": 495,
+      "binary_changes": 2,
+      "possible_changes": [
+        2,
+        179
+      ]
+    },
+    "stable": {
+      "eligible": 674,
+      "matched": 665,
+      "unmatched": 9,
+      "baseline_high": 57,
+      "baseline_high_matched": 57,
+      "later_high_matched": 56,
+      "three_way_agreement": 662,
+      "binary_changes": 3,
+      "possible_changes": [
+        3,
+        12
+      ]
+    }
+  },
+  "strata": {
+    "agency": {
+      "DHS": {
+        "eligible": 238,
+        "matched": 235,
+        "unmatched": 3,
+        "baseline_high": 55,
+        "baseline_high_matched": 55,
+        "later_high_matched": 54,
+        "three_way_agreement": 232,
+        "binary_changes": 3,
+        "possible_changes": [
+          3,
+          6
+        ]
+      },
+      "EPA": {
+        "eligible": 26,
+        "matched": 26,
+        "unmatched": 0,
+        "baseline_high": 1,
+        "baseline_high_matched": 1,
+        "later_high_matched": 1,
+        "three_way_agreement": 26,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          0
+        ]
+      },
+      "NASA": {
+        "eligible": 410,
+        "matched": 404,
+        "unmatched": 6,
+        "baseline_high": 1,
+        "baseline_high_matched": 1,
+        "later_high_matched": 1,
+        "three_way_agreement": 404,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          6
+        ]
+      }
+    },
+    "link": {
+      "ambiguous": {
+        "eligible": 2,
+        "matched": 2,
+        "unmatched": 0,
+        "baseline_high": 2,
+        "baseline_high_matched": 2,
+        "later_high_matched": 2,
+        "three_way_agreement": 2,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          0
+        ]
+      },
+      "linked": {
+        "eligible": 140,
+        "matched": 139,
+        "unmatched": 1,
+        "baseline_high": 26,
+        "baseline_high_matched": 26,
+        "later_high_matched": 27,
+        "three_way_agreement": 138,
+        "binary_changes": 1,
+        "possible_changes": [
+          1,
+          2
+        ]
+      },
+      "unmatched": {
+        "eligible": 532,
+        "matched": 524,
+        "unmatched": 8,
+        "baseline_high": 29,
+        "baseline_high_matched": 29,
+        "later_high_matched": 27,
+        "three_way_agreement": 522,
+        "binary_changes": 2,
+        "possible_changes": [
+          2,
+          10
+        ]
+      }
+    },
+    "score": {
+      "0": {
+        "eligible": 63,
+        "matched": 62,
+        "unmatched": 1,
+        "baseline_high": 8,
+        "baseline_high_matched": 8,
+        "later_high_matched": 8,
+        "three_way_agreement": 62,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          1
+        ]
+      },
+      "1": {
+        "eligible": 491,
+        "matched": 484,
+        "unmatched": 7,
+        "baseline_high": 19,
+        "baseline_high_matched": 19,
+        "later_high_matched": 19,
+        "three_way_agreement": 484,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          7
+        ]
+      },
+      "2": {
+        "eligible": 87,
+        "matched": 86,
+        "unmatched": 1,
+        "baseline_high": 22,
+        "baseline_high_matched": 22,
+        "later_high_matched": 21,
+        "three_way_agreement": 83,
+        "binary_changes": 3,
+        "possible_changes": [
+          3,
+          4
+        ]
+      },
+      "3": {
+        "eligible": 13,
+        "matched": 13,
+        "unmatched": 0,
+        "baseline_high": 4,
+        "baseline_high_matched": 4,
+        "later_high_matched": 4,
+        "three_way_agreement": 13,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          0
+        ]
+      },
+      "4": {
+        "eligible": 11,
+        "matched": 11,
+        "unmatched": 0,
+        "baseline_high": 3,
+        "baseline_high_matched": 3,
+        "later_high_matched": 3,
+        "three_way_agreement": 11,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          0
+        ]
+      },
+      "5": {
+        "eligible": 3,
+        "matched": 3,
+        "unmatched": 0,
+        "baseline_high": 0,
+        "baseline_high_matched": 0,
+        "later_high_matched": 0,
+        "three_way_agreement": 3,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          0
+        ]
+      },
+      "6": {
+        "eligible": 6,
+        "matched": 6,
+        "unmatched": 0,
+        "baseline_high": 1,
+        "baseline_high_matched": 1,
+        "later_high_matched": 1,
+        "three_way_agreement": 6,
+        "binary_changes": 0,
+        "possible_changes": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "flips": [
+    {
+      "agency": "DHS",
+      "source_id": "DHS-2415",
+      "omb": "43",
+      "before": "107",
+      "after": "136",
+      "old": "H",
+      "new": "P",
+      "literal": "1",
+      "title": "1",
+      "education": "1",
+      "stable": "1"
+    },
+    {
+      "agency": "DHS",
+      "source_id": "DHS-365",
+      "omb": "95",
+      "before": "118",
+      "after": "137",
+      "old": "H",
+      "new": "P",
+      "literal": "0",
+      "title": "1",
+      "education": "0",
+      "stable": "1"
+    },
+    {
+      "agency": "DHS",
+      "source_id": "DHS-2400",
+      "omb": "193",
+      "before": "77",
+      "after": "202",
+      "old": "N",
+      "new": "H",
+      "literal": "1",
+      "title": "1",
+      "education": "1",
+      "stable": "1"
+    }
+  ],
+  "clocks": {
+    "Flat": {
+      "score": 48,
+      "influence": 48,
+      "score_minus_influence": {
+        "original": 10,
+        "later": [
+          10,
+          11
+        ],
+        "changed_in_union": 0,
+        "unmatched_in_union": 1
+      },
+      "shared_label_assignments": 512,
+      "all_optimal_later": [
+        -1,
+        21
+      ],
+      "assignments_allowing_either_leader": 8
+    },
+    "Compare": {
+      "score": 51,
+      "influence": 51,
+      "score_minus_influence": {
+        "original": 9,
+        "later": [
+          8,
+          9
+        ],
+        "changed_in_union": 1,
+        "unmatched_in_union": 1
+      },
+      "shared_label_assignments": 512,
+      "all_optimal_later": [
+        -8,
+        18
+      ],
+      "assignments_allowing_either_leader": 512
+    },
+    "Search": {
+      "score": 60,
+      "influence": 60,
+      "score_minus_influence": {
+        "original": 3,
+        "later": [
+          4,
+          4
+        ],
+        "changed_in_union": 1,
+        "unmatched_in_union": 0
+      },
+      "shared_label_assignments": 512,
+      "all_optimal_later": [
+        -19,
+        17
+      ],
+      "assignments_allowing_either_leader": 512
+    }
+  },
+  "ledger_sha256": "550a352dbea9b4404875446ec5b61a3d6b2353a44dc4f8ebf0919679dfdfa4d7"
+}

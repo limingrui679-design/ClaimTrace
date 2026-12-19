@@ -40,7 +40,16 @@ export default async function verifyExtension(page) {
   assert.equal(await menu.inputValue(), "0");
 
   const choices = await menu.locator("option").allTextContents();
-  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases", "Timed flags", "Policy weight", "Single visits", "Archive bounds", "Label errors"]);
+  assert.equal(await menu.locator("optgroup").count(), 4);
+  for (const [index, view] of [0, 6, 9, 11, 12, 13].entries()) {
+    const link = d.locator("[data-jump]").nth(index);
+    await link.focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await link.getAttribute("aria-pressed"), "true");
+    assert.equal(await menu.inputValue(), String(view));
+    assert.equal(new URL(page.url()).searchParams.get("test"), view + ".0");
+  }
+  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases", "Timed flags", "Policy weight", "Single visits", "Archive bounds", "Label errors", "Agency revisions", "Fixed queues", "All optimal queues"]);
   for (const [i, title] of choices.entries()) {
     await menu.selectOption(String(i));
     assert((await d.locator(".rp-key").innerText()).includes(title));
@@ -58,7 +67,32 @@ export default async function verifyExtension(page) {
         await file.delete();
       }
     }
-    if (i >= 9) {
+    if (i >= 11) {
+      assert.equal(new URL(page.url()).searchParams.get("test"), i + ".0");
+      assert.match(await d.locator(".rp-links a").first().getAttribute("href"), /dhs\.gov.*xlsx$/);
+      assert.match(await d.locator(".rp-links a").nth(1).getAttribute("href"), /audit\/revisions$/);
+      const revision = JSON.parse(readFileSync(new URL("./source_audit/revisions/summary.json", import.meta.url), "utf8"));
+      const picks = i === 11
+        ? ["literal","education","title","stable"].map(k => revision.later[k].matched)
+        : Object.values(revision.clocks).flatMap(v => i === 12 ? v.score_minus_influence.later : v.all_optimal_later);
+      assert.deepEqual(await d.locator(".rp-pair strong").count(), picks.length);
+      for (const action of ["csv", "image"]) {
+        const waiting = page.waitForEvent("download");
+        await d.locator('[data-rp="' + action + '"]').click();
+        const file = await waiting;
+        const body = readFileSync(await file.path(), "utf8");
+        assert(body.includes(title) && !body.includes("95%"));
+        if (action === "csv") {
+          assert(body.includes("www.dhs.gov"));
+          const values = body.trim().split(/\r?\n/).slice(1).map(row => Number(row.split('","')[3]));
+          assert.deepEqual(values, picks);
+        } else {
+          assert(body.includes("DHS 2025 revision"));
+        }
+        await file.delete();
+      }
+    }
+    if (i >= 9 && i < 11) {
       assert.match(await d.locator("h2").innerText(), /archive settle/);
       assert.match(await d.locator(".rp-links a").first().getAttribute("href"), /madialder/);
       assert.match(await d.locator(".rp-links a").nth(1).getAttribute("href"), /audit\/archive$/);
