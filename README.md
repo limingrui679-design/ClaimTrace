@@ -26,6 +26,8 @@ With 50 checks and 50% exploration, a five-check agency limit fills 35 slots acr
 
 **[Do archived labels change the decision?](https://claimtrace-audit.limingrui2.chatgpt.site/?test=9.0)** Two copies of Education’s inventory agree on 55 provisional negatives. Accepting them shrinks the equal-time range for additional discoveries by score from −37…+37 to −7…+37. Either queue could still win. [Allow matching errors](https://claimtrace-audit.limingrui2.chatgpt.site/?test=10.0) · [Read the linkage checks](product/validation/extension/source_audit/archive/README.md)
 
+**[What if titles repeat?](https://claimtrace-audit.limingrui2.chatgpt.site/?test=14.0)** Titles repeat for 46 of 55 Education matches and only two of 497 matches in three other agencies’ revised inventories. Leaving the eight same-office repeats unresolved moves the lower bound from −7 to −13. [Change the matching rule](https://claimtrace-audit.limingrui2.chatgpt.site/?test=15.0) · [Check four records against hidden IDs](product/validation/extension/source_audit/support/README.md)
+
 **[One hour with a second reader](https://claimtrace-audit.limingrui2.chatgpt.site/?test=6.0)** · A separate fact-checking study uses 598 timed judgments on 60 statements. Ranking by initial votes produced 10.61 confirmed flags per simulated hour versus 7.60 for influence. Influence reached 3.98 percentage points more of the weight in the policy comparison. [Replay both clocks](product/validation/extension/timed/README.md)
 
 **[Agency records](product/validation/extension/source_audit/agencies/README.md)** · We matched 203 of 426 pending declarations to eight agencies’ own materials. None provided a new case-level determination under the 2025 definition.

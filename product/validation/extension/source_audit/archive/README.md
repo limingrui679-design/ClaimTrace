@@ -16,6 +16,8 @@ Flat narrows most because influence selects 30 of the 55 candidates while score 
 
 For each clock, shared cases cancel. To attain the lower endpoint, assign a positive label to every unrestricted influence-only case and to as many influence-only candidates as the error budget permits. Assign zero to every other case. Reverse the roles to attain the upper endpoint. These constructions attain each endpoint separately. Different clocks can need different assignments. With 55 potential errors the original bounds return exactly. The queues stay fixed throughout.
 
+**Which matches matter most?** Six of the eight same-office repeats appear in the flat influence queue alone. Treating those eight as unknown widens the range to −13…+37. [Inspect repeated titles](../support/README.md) · [Compare the four rules](https://claimtrace-audit.limingrui2.chatgpt.site/?test=15.0)
+
 ## What the archive establishes
 
 * **Education.** Both 8 and 9 February 2026 copies have 77 declarations, all explicitly negative. Among the 56 OMB blanks, 46 have multiple title matches. Adding the office leaves eight ambiguous. Requiring a nonempty matching benefits field as well gives 55 unique matches in both copies. Of these, 50 match literally across all three fields and five differ only in benefits whitespace. The comparison preserves case and punctuation. Internal identifiers and answers must agree across copies, with no reuse. One case remains unmatched. The [OMB mapping](https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/blob/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Validation/data_sourcing_summary.md) uses the office function for the problem field, which makes it a poor discriminator.

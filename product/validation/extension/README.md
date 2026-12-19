@@ -4,6 +4,8 @@
 
 **Can new evidence resolve the 426 blanks?** [Two archived copies](source_audit/archive/README.md) agree on 55 Education declarations. We held selections fixed and let up to 0, 1, 5, 10 or 55 matches be wrong. Even when accepting every match, both rules can still win. [Compare bounds](https://claimtrace-audit.limingrui2.chatgpt.site/?test=9.0) · [Allow label errors](https://claimtrace-audit.limingrui2.chatgpt.site/?test=10.0)
 
+**[What if the title repeats?](https://claimtrace-audit.limingrui2.chatgpt.site/?test=14.0)** Under Flat costs, 29 of the 30 cases that narrow the range have repeated titles. The lower bound moves from −7 to −13 when the eight same-office matches are left open. [Inspect the matching checks](source_audit/support/README.md) · [Flat](https://claimtrace-audit.limingrui2.chatgpt.site/?test=15.0) · [Compare](https://claimtrace-audit.limingrui2.chatgpt.site/?test=16.0) · [Search](https://claimtrace-audit.limingrui2.chatgpt.site/?test=17.0)
+
 We assigned 3,158 known declarations from 32 fully labeled agencies to four disjoint groups. Each agency appears once. Each queue had 480 modeled minutes per group. Review score found more high-impact declarations on average at every cost schedule. Influence consistently left a narrower range for the policy comparison.
 
 | Minutes for unmatched / linked / ambiguous | Mean checks, influence / score | Mean high-impact declarations found | Mean width remaining, expected cases |
@@ -63,6 +65,8 @@ python -B experiment.py --root ../../.. --check
 python -B test_followup.py
 python -B test_robustness.py
 python -B robustness.py --check
+python -B source_audit/support/support.py
+python -B source_audit/support/test_support.py
 python -B views.py --check
 ```
 

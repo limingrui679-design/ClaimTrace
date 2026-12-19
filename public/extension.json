@@ -2466,5 +2466,118 @@
       }
     },
     "ledger_sha256": "550a352dbea9b4404875446ec5b61a3d6b2353a44dc4f8ebf0919679dfdfa4d7"
+  },
+  "support": {
+    "strata": {
+      "unique_title": {
+        "education": 9,
+        "education_pool": 10,
+        "controls": 495,
+        "flat_influence_only": 1
+      },
+      "repeat_title": {
+        "education": 38,
+        "education_pool": 38,
+        "controls": 2,
+        "flat_influence_only": 23
+      },
+      "repeat_office": {
+        "education": 8,
+        "education_pool": 8,
+        "controls": 0,
+        "flat_influence_only": 6
+      }
+    },
+    "bounds": {
+      "none": {
+        "Flat": [
+          -37,
+          37
+        ],
+        "Compare": [
+          -38,
+          32
+        ],
+        "Search": [
+          -44,
+          24
+        ]
+      },
+      "unique_title_only": {
+        "Flat": [
+          -36,
+          37
+        ],
+        "Compare": [
+          -36,
+          32
+        ],
+        "Search": [
+          -43,
+          24
+        ]
+      },
+      "without_repeat_office": {
+        "Flat": [
+          -13,
+          37
+        ],
+        "Compare": [
+          -36,
+          32
+        ],
+        "Search": [
+          -43,
+          24
+        ]
+      },
+      "all_matched": {
+        "Flat": [
+          -7,
+          37
+        ],
+        "Compare": [
+          -36,
+          32
+        ],
+        "Search": [
+          -43,
+          24
+        ]
+      }
+    },
+    "repeat_office_checks": [
+      {
+        "agency": "PBGC",
+        "record": 2703,
+        "source_row": 15
+      },
+      {
+        "agency": "PBGC",
+        "record": 2704,
+        "source_row": 16
+      },
+      {
+        "agency": "SBA",
+        "record": 2720,
+        "source_row": 29
+      },
+      {
+        "agency": "SBA",
+        "record": 2721,
+        "source_row": 30
+      }
+    ],
+    "repeat_office_outside_education": 13,
+    "sources": {
+      "SBA": {
+        "url": "https://cdn.www.sba.gov/app/uploads/2026/03/23231940/SBA%202025%20AI%20Use%20Case%20Inventory_0.xlsx?download=1",
+        "sha256": "c2ff9cd51c51eb3075d912afa1b76b9adc965ae1db6fdb82de0b6d93b93329af"
+      },
+      "PBGC": {
+        "url": "https://www.pbgc.gov/sites/default/files/documents/pbgc-individual-reported-ai-use-cases.csv",
+        "sha256": "131806e812e219ac23ce2994cdfd54d181309580e63c8bb1e6982c8991f49b90"
+      }
+    }
   }
 }

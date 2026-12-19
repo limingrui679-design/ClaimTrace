@@ -20,6 +20,10 @@ The [OMB source mapping](https://github.com/ombegov/2025-Federal-Agency-AI-Use-C
 
 We tested the shortcut on the 972 cross-year links with disclosed 2025 outcomes. Among 760 previously marked “Neither,” 8 later reported high impact. Even restricting to the 359 links with reported purpose-token Jaccard similarity of at least 0.45, two did so. Of 203 previous rights or safety cases, 174 later reported high impact. Nine other links had less specific prior answers. These comparisons describe linked records. Changes in scope or wording may contribute to disagreement. The observed counts do not estimate the missing agencies' rates.
 
+## How reliable are the Education links?
+
+[Read the repeated-title audit](support/README.md) or [change which matches count](https://claimtrace-audit.limingrui2.chatgpt.site/?test=15.0). We checked all 3,586 public records for examples where a title repeats within one office. Two pairs outside Education had unique IDs and distinct descriptions. All four matches passed an ID check. These original-source checks and the [later release panel](revisions/README.md) answer different questions. The agency copies test whether text resolves a duplicate. The revisions also test what happens after an agency edits a record.
+
 ## Verify from the repository root
 
 Python 3.11+ with the standard library is sufficient.

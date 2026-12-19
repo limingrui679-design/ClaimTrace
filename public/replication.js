@@ -134,19 +134,20 @@ function explorer(spec, guide, route) {
     u.searchParams.set(route, a + "." + b);
     return u;
   };
-  function chart(rows, reference, width, standalone = false, slice = "", rangeName = "95% intervals") {
+  function chart(rows, reference, width, standalone = false, slice = "", rangeName = "95% intervals", endpoints) {
     const narrow = width < 600,
       left = narrow ? 9 : Math.max(182, Math.min(245, width * 0.26));
     const right = narrow ? width - 10 : width - 108;
     const W = right - left;
     const spans = rows.some((r) => r[3]);
-    const values = rows.flatMap((r) => [r[1], ...(r[3] || [])]);
+    const values = endpoints ? endpoints.flat() : rows.flatMap((r) => [r[1], ...(r[3] || [])]);
+    const display = (i) => endpoints ? endpoints[i].map(signed).join(" to ") : value(rows[i][1]);
     const lo = Math.min(0, ...values),
       hi = Math.max(0, ...values);
     const x = (v) => left + (W * (v - lo)) / (hi - lo || 1);
     const zero = x(0);
     const stack =
-      narrow && rows.some(([label, n]) => (label.length + value(n).length) * 7.7 + 25 > width);
+      narrow && rows.some(([label], i) => (label.length + display(i).length) * 7.7 + 25 > width);
     const step = stack ? 95 : narrow ? 78 : 59,
       header = standalone ? 115 : 0;
     const H = header + step * rows.length + 29 + (standalone ? 70 : 0);
@@ -157,7 +158,7 @@ function explorer(spec, guide, route) {
     const line = (a, b, c, d, color, stroke = 1, dash = "") =>
       `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${color}" stroke-width="${stroke}" stroke-dasharray="${dash}"/>`;
     const pieces = [
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${H}" width="${width}" height="${H}" role="img" aria-label="${enc(metric + ". " + slice + ". " + rows.map((r) => r[0] + " " + value(r[1]) + (r[3] ? " interval " + r[3].map((v) => num(v)).join(" to ") : "")).join(". "))}" font-family="Arial, sans-serif"><rect width="100%" height="100%" fill="white"/>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${H}" width="${width}" height="${H}" role="img" aria-label="${enc(metric + ". " + slice + ". " + rows.map((r, i) => r[0] + " " + display(i) + (r[3] ? " interval " + r[3].map((v) => num(v)).join(" to ") : "")).join(". "))}" font-family="Arial, sans-serif"><rect width="100%" height="100%" fill="white"/>`,
     ];
     if (standalone)
       pieces.push(
@@ -166,6 +167,7 @@ function explorer(spec, guide, route) {
         text(
           12,
           90,
+          endpoints ? "Each line spans the possible lead. The diamond marks the reference row. Negative values favor influence." :
           (spans ? "Whiskers show " + rangeName + ". " : "") +
             "Diamond marks the reference. Bars start at zero.",
           15,
@@ -175,7 +177,7 @@ function explorer(spec, guide, route) {
       const [name, v, , ci] = row;
       const top = header + i * step,
         y = top + (stack ? 64 : narrow ? 47 : 29),
-        at = x(v);
+        at = endpoints ? x(endpoints[i][0]) : x(v);
       const col = i === reference ? ink : accent;
       if (i === reference)
         pieces.push(
@@ -184,11 +186,18 @@ function explorer(spec, guide, route) {
       const ty = narrow ? top + 23 : y + 5;
       pieces.push(
         text(9, ty, name, narrow ? 13 : 14, i === reference ? 700 : 500),
-        text(width - 9, stack ? ty + 18 : ty, value(v), narrow ? 13 : 15, 700, "end", col),
+        text(width - 9, stack ? ty + 18 : ty, display(i), narrow ? 13 : 15, 700, "end", col),
         line(left, y, right, y, "#ced9dd", 2),
         line(zero, y - 15, zero, y + 15, "#5d6c76", 1.1),
-        line(zero, y, at, y, col, ci ? 7 : 11),
+        line(endpoints ? x(endpoints[i][1]) : zero, y, at, y, col, ci ? 7 : 11),
       );
+      if (endpoints) {
+        const end = x(endpoints[i][1]);
+        pieces.push(
+          line(zero, y - 6, zero, y + 6, "white", 2),
+          line(end, y - 8, end, y + 8, col, 2),
+        );
+      }
       if (ci)
         pieces.push(
           line(x(ci[0]), y, x(ci[1]), y, ink, 1.7),
@@ -258,7 +267,7 @@ function explorer(spec, guide, route) {
  <section aria-labelledby="rp-caption"><h3 id="rp-caption">${enc(spec.metric)}</h3>
  <p class="rp-key"></p>
  <div data-rp="plot"></div><p class="rp-reading"></p><div class="rp-filings rp-links"></div></section>
- <section aria-labelledby="rp-caption2"><h3 id="rp-caption2">Difference from <span data-rp="base"></span></h3>
+ <section aria-labelledby="rp-caption2"><h3 id="rp-caption2"><span data-rp="difference">Difference from</span> <span data-rp="base"></span></h3>
  <div data-rp="list"></div></section></div>
  <div class="rp-controls">
  <button type="button" data-rp="share">Copy comparison link</button>
@@ -283,7 +292,7 @@ function explorer(spec, guide, route) {
     let cur, rows;
     const draw = () => {
       if (plot.clientWidth > 0)
-        plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name, cur.rangeName);
+        plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name, cur.rangeName, cur.endpoints);
     };
     const fmt = (x, n) => (x > 0 ? "+" : "") + num(x, n);
     function describePair() {
@@ -326,7 +335,7 @@ function explorer(spec, guide, route) {
         const [method, boundary] = d.querySelectorAll(".rp-context p");
         method.textContent = context.method;
         boundary.textContent = context.boundary;
-        const [source, code] = d.querySelectorAll(".rp-links a");
+        const [source, code] = d.querySelectorAll(".rp-context + .rp-links a");
         source.textContent = context.source + " ↗";
         source.href = context.sourceUrl;
         code.href = context.code;
@@ -355,6 +364,7 @@ function explorer(spec, guide, route) {
         const [slice, base] = guide.actions[i];
         b.setAttribute("aria-pressed", String(idx === slice && ref === base));
       });
+      el("difference").textContent = cur.endpoints ? "Width change from" : "Difference from";
       el("base").textContent = label;
       el("list").innerHTML = rows
         .map(
@@ -364,7 +374,7 @@ function explorer(spec, guide, route) {
         .join("");
       dom(d, ".rp-key").textContent =
         cur.name +
-        " · ◆ Reference" +
+        " · ◆ Reference" + (cur.endpoints ? " · Line spans the possible range" : "") +
         (rows.some((r) => r[3]) ? " · Whiskers show " + (cur.rangeName || "95% intervals") : "");
       dom(d, ".rp-reading").textContent = cur.note || spec.reading;
       note.textContent = "";
@@ -380,25 +390,25 @@ function explorer(spec, guide, route) {
           "Slice",
           "Measure",
           "Group",
-          "Value",
+          cur.endpoints ? "Range width" : "Value",
           cur.rangeName ? "Minimum over " + cur.rangeName : rows.some((r) => r[3]) ? "Low 95%" : "Lower bound",
           cur.rangeName ? "Maximum over " + cur.rangeName : rows.some((r) => r[3]) ? "High 95%" : "Upper bound",
           "Reference",
-          "Difference",
+          cur.endpoints ? "Width difference" : "Difference",
           "Difference unit",
           "Details",
           "Source",
         ],
-        ...rows.map(([name, v, detail, ci]) => [
+        ...rows.map(([name, v, detail, ci], i) => [
           cur.name,
           metric,
           name,
           v,
-          ci?.[0],
-          ci?.[1],
+          (cur.endpoints?.[i] ?? ci)?.[0],
+          (cur.endpoints?.[i] ?? ci)?.[1],
           rows[ref][0],
           +(v - rows[ref][1]).toFixed(9),
-          unit === "%" ? "pp" : unit.trim(),
+          cur.endpoints ? "cases" : unit === "%" ? "pp" : unit.trim(),
           detail,
           context.sourceUrl,
         ]),
@@ -452,7 +462,7 @@ function explorer(spec, guide, route) {
       download(
         "comparison.svg",
         "image/svg+xml;charset=utf-8",
-        chart(rows, ref, 1160, true, cur.name, cur.rangeName),
+        chart(rows, ref, 1160, true, cur.name, cur.rangeName, cur.endpoints),
       );
       note.textContent = "Saved the chart with labels and source.";
     };
@@ -467,10 +477,12 @@ const studyGuide = {
     ["Recorded review times", 6, 9],
     ["Unresolved declarations", 9, 11],
     ["Later agency releases", 11, 14],
+    ["Education matches", 14, 18],
   ],
   actions: [
     [0, 0, "Original result"], [6, 0, "Timed reviews"], [9, 0, "Missing labels"],
     [11, 0, "Agency revisions"], [12, 0, "Fixed queues"], [13, 0, "Vary ties"],
+    [14, 0, "Repeated titles"], [15, 0, "Match rules"],
   ],
 };
 function start() {

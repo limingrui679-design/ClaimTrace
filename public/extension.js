@@ -596,6 +596,236 @@ export default {
         "method": "Give each rule 480 modeled minutes across the same 674 cases. Use each assignment of the nine missing statuses for both rules. Keep all queues tied on objective and check count.",
         "boundary": "Flat assumes equal costs. Compare charges more for linked records. Search charges more for unmatched records. Bounds describe the revised three-agency panel only. The 426 original blanks remain open."
       }
+    },
+    {
+      "name": "Repeated titles",
+      "note": "ED is the Department of Education. The panel covers later files from DHS, EPA and NASA. Each record appears once. Same office means both title and office repeat.",
+      "rows": [
+        [
+          "ED · unique title",
+          16.4,
+          "9 of 55 Education matches."
+        ],
+        [
+          "Panel · unique title",
+          99.6,
+          "495 of 497 revision panel matches."
+        ],
+        [
+          "ED · other offices",
+          69.1,
+          "38 of 55 Education matches."
+        ],
+        [
+          "Panel · other offices",
+          0.4,
+          "2 of 497 revision panel matches."
+        ],
+        [
+          "ED · same office",
+          14.5,
+          "8 of 55 Education matches."
+        ],
+        [
+          "Panel · same office",
+          0.0,
+          "0 of 497 revision panel matches."
+        ]
+      ],
+      "metric": "Share of matches within each group",
+      "unit": "%",
+      "digits": 1,
+      "context": {
+        "title": "Do the checks cover repeated titles?",
+        "tag": "Education and the revision panel",
+        "answer": "Titles repeat for 46 of 55 Education matches, but only 2 of 497 revision matches. Education has 8 matches that also repeat within one office. The panel has none.",
+        "method": "We grouped federal records by agency, title and office. We matched them to a second file by title, office and benefits, then checked IDs where available.",
+        "boundary": "Two pairs from SBA and PBGC supplied 4 additional same-office checks. All four IDs agreed. These pairs show the rule can distinguish repeated titles in source copies. The 426 federal blanks stay open.",
+        "source": "2025 federal inventory · OMB",
+        "sourceUrl": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/support"
+      },
+      "filings": [
+        [
+          "SBA workbook",
+          "https://cdn.www.sba.gov/app/uploads/2026/03/23231940/SBA%202025%20AI%20Use%20Case%20Inventory_0.xlsx?download=1"
+        ],
+        [
+          "PBGC records",
+          "https://www.pbgc.gov/sites/default/files/documents/pbgc-individual-reported-ai-use-cases.csv"
+        ]
+      ]
+    },
+    {
+      "name": "Match rules · Flat",
+      "note": "Negative values favor influence. Positive values favor score. The distinct offices rule accepts a title only when it occurs once in that office.",
+      "rows": [
+        [
+          "None (0)",
+          74,
+          "Range -37 to +37 cases. Width 74."
+        ],
+        [
+          "Unique titles (9)",
+          73,
+          "Range -36 to +37 cases. Width 73."
+        ],
+        [
+          "Distinct offices (47)",
+          50,
+          "Range -13 to +37 cases. Width 50."
+        ],
+        [
+          "All matches (55)",
+          44,
+          "Range -7 to +37 cases. Width 44."
+        ]
+      ],
+      "metric": "Possible lead for score over influence in cases",
+      "unit": "",
+      "digits": 0,
+      "endpoints": [
+        [
+          -37,
+          37
+        ],
+        [
+          -36,
+          37
+        ],
+        [
+          -13,
+          37
+        ],
+        [
+          -7,
+          37
+        ]
+      ],
+      "context": {
+        "title": "How much do repeated titles matter?",
+        "tag": "Education matches · Flat",
+        "answer": "Accepting all 55 archived matches gives a range of −7 to +37 cases. Leaving the 8 same-office repeats open moves the lower bound to −13. Either queue can lead.",
+        "source": "Archived 2025 federal inventories · madialder",
+        "sourceUrl": "https://github.com/madialder/2025-federal-AI-use-case-inventory-log/tree/3d6767c54da02a05f8b705becf0a84ea01105e83",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/support",
+        "method": "Each check takes ten modeled minutes. Hold both queues fixed. Count each accepted match as a negative declaration. Give every remaining blank either outcome. The numbers in parentheses count accepted matches.",
+        "boundary": "All 77 entries in each archived copy are negative. The uncertainty concerns which federal cases the archive covers. Times are assumptions. These ranges show possible outcomes."
+      }
+    },
+    {
+      "name": "Match rules · Compare",
+      "note": "Negative values favor influence. Positive values favor score. The distinct offices rule accepts a title only when it occurs once in that office.",
+      "rows": [
+        [
+          "None (0)",
+          70,
+          "Range -38 to +32 cases. Width 70."
+        ],
+        [
+          "Unique titles (9)",
+          68,
+          "Range -36 to +32 cases. Width 68."
+        ],
+        [
+          "Distinct offices (47)",
+          68,
+          "Range -36 to +32 cases. Width 68."
+        ],
+        [
+          "All matches (55)",
+          68,
+          "Range -36 to +32 cases. Width 68."
+        ]
+      ],
+      "metric": "Possible lead for score over influence in cases",
+      "unit": "",
+      "digits": 0,
+      "endpoints": [
+        [
+          -38,
+          32
+        ],
+        [
+          -36,
+          32
+        ],
+        [
+          -36,
+          32
+        ],
+        [
+          -36,
+          32
+        ]
+      ],
+      "context": {
+        "title": "How much do repeated titles matter?",
+        "tag": "Education matches · Compare",
+        "answer": "The range stays at −36 to +32 cases whether we accept only unique titles or all 55 matches. The repeated titles make no difference under this schedule.",
+        "source": "Archived 2025 federal inventories · madialder",
+        "sourceUrl": "https://github.com/madialder/2025-federal-AI-use-case-inventory-log/tree/3d6767c54da02a05f8b705becf0a84ea01105e83",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/support",
+        "method": "Checks with historical matches take twice as long as unmatched checks. Hold both queues fixed. Count each accepted match as a negative declaration. Give every remaining blank either outcome. The numbers in parentheses count accepted matches.",
+        "boundary": "All 77 entries in each archived copy are negative. The uncertainty concerns which federal cases the archive covers. Times are assumptions. These ranges show possible outcomes."
+      }
+    },
+    {
+      "name": "Match rules · Search",
+      "note": "Negative values favor influence. Positive values favor score. The distinct offices rule accepts a title only when it occurs once in that office.",
+      "rows": [
+        [
+          "None (0)",
+          68,
+          "Range -44 to +24 cases. Width 68."
+        ],
+        [
+          "Unique titles (9)",
+          67,
+          "Range -43 to +24 cases. Width 67."
+        ],
+        [
+          "Distinct offices (47)",
+          67,
+          "Range -43 to +24 cases. Width 67."
+        ],
+        [
+          "All matches (55)",
+          67,
+          "Range -43 to +24 cases. Width 67."
+        ]
+      ],
+      "metric": "Possible lead for score over influence in cases",
+      "unit": "",
+      "digits": 0,
+      "endpoints": [
+        [
+          -44,
+          24
+        ],
+        [
+          -43,
+          24
+        ],
+        [
+          -43,
+          24
+        ],
+        [
+          -43,
+          24
+        ]
+      ],
+      "context": {
+        "title": "How much do repeated titles matter?",
+        "tag": "Education matches · Search",
+        "answer": "The range stays at −43 to +24 cases whether we accept only unique titles or all 55 matches. The repeated titles make no difference under this schedule.",
+        "source": "Archived 2025 federal inventories · madialder",
+        "sourceUrl": "https://github.com/madialder/2025-federal-AI-use-case-inventory-log/tree/3d6767c54da02a05f8b705becf0a84ea01105e83",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/source_audit/support",
+        "method": "Unmatched checks take twice as long as checks with historical matches. Hold both queues fixed. Count each accepted match as a negative declaration. Give every remaining blank either outcome. The numbers in parentheses count accepted matches.",
+        "boundary": "All 77 entries in each archived copy are negative. The uncertainty concerns which federal cases the archive covers. Times are assumptions. These ranges show possible outcomes."
+      }
     }
   ]
 };

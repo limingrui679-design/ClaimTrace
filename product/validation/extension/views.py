@@ -11,7 +11,7 @@ def build(data):
     core = {
         k: v
         for k, v in data.items()
-        if k not in ("details", "rows", "robustness", "timed", "archive", "revisions")
+        if k not in ("details", "rows", "robustness", "timed", "archive", "revisions", "support")
     }
     d = data["details"]
     views = []
@@ -301,6 +301,107 @@ def build(data):
             "boundary": "Flat assumes equal costs. Compare charges more for linked records. Search charges more for unmatched records. "
                         "Bounds describe the revised three-agency panel only. The 426 original blanks remain open.",
         }
+    # Keep the original 14 deep links stable. The reference for a range compares widths.
+    support = data["support"]
+    strata = support["strata"]
+    code = context["code"].rsplit("/", 1)[0] + "/support"
+    totals = {key: sum(v[key] for v in strata.values()) for key in ("education", "controls")}
+    checks = len(support["repeat_office_checks"])
+    repeated = {key: n - strata["unique_title"][key] for key, n in totals.items()}
+    chart = []
+    for tier, label in [
+        ("unique_title", "unique title"),
+        ("repeat_title", "other offices"),
+        ("repeat_office", "same office"),
+    ]:
+        for key, name in [("education", "ED"), ("controls", "Panel")]:
+            n = strata[tier][key]
+            hint = f"{n} of {totals[key]} " + ("Education" if key == "education" else "revision panel") + " matches."
+            chart.append([f"{name} · {label}", round(100 * n / totals[key], 1), hint])
+    add(
+        "Repeated titles",
+        "ED is the Department of Education. The panel covers later files from DHS, EPA and NASA. "
+        "Each record appears once. Same office means both title and office repeat.",
+        chart,
+        "Share of matches within each group",
+        "%",
+        1,
+    )
+    views[-1]["context"] = {
+        "title": "Do the checks cover repeated titles?",
+        "tag": "Education and the revision panel",
+        "answer": (
+            f"Titles repeat for {repeated['education']} of {totals['education']} Education matches, "
+            f"but only {repeated['controls']} of {totals['controls']} revision matches. "
+            f"Education has {strata['repeat_office']['education']} matches that also repeat within one office. The panel has none."
+        ),
+        "method": "We grouped federal records by agency, title and office. We matched them to a second file by title, office and benefits, then checked IDs where available.",
+        "boundary": (
+            f"Two pairs from SBA and PBGC supplied {checks} additional same-office checks. "
+            "All four IDs agreed. These pairs show the rule can distinguish repeated titles in source copies. "
+            "The 426 federal blanks stay open."
+        ),
+        "source": "2025 federal inventory · OMB",
+        "sourceUrl": data["sourceUrl"],
+        "code": code,
+    }
+    views[-1]["filings"] = [
+        ["SBA workbook", support["sources"]["SBA"]["url"]],
+        ["PBGC records", support["sources"]["PBGC"]["url"]],
+    ]
+
+    allowances = [
+        ("none", "None", 0),
+        ("unique_title_only", "Unique titles", strata["unique_title"]["education"]),
+        ("without_repeat_office", "Distinct offices", totals["education"] - strata["repeat_office"]["education"]),
+        ("all_matched", "All matches", totals["education"]),
+    ]
+    for clock, explanation in [
+        ("Flat", "Each check takes ten modeled minutes."),
+        ("Compare", "Checks with historical matches take twice as long as unmatched checks."),
+        ("Search", "Unmatched checks take twice as long as checks with historical matches."),
+    ]:
+        chart, endpoints = [], []
+        for key, label, n in allowances:
+            lo, hi = support["bounds"][key][clock]
+            if lo > 0 or hi < 0:
+                raise ValueError("Recheck the direction of the lead")
+            endpoints.append([lo, hi])
+            chart.append([
+                f"{label} ({n})", hi - lo,
+                f"Range {lo:+d} to {hi:+d} cases. Width {hi - lo}.",
+            ])
+        lo, hi = endpoints[-1]
+        all_but_repeats = endpoints[-2][0]
+        if all_but_repeats != lo:
+            answer = (
+                f"Accepting all {totals['education']} archived matches gives a range of −{-lo} to +{hi} cases. "
+                f"Leaving the {strata['repeat_office']['education']} same-office repeats open moves the lower bound to "
+                f"−{-all_but_repeats}. Either queue can lead."
+            )
+        else:
+            answer = (
+                f"The range stays at −{-lo} to +{hi} cases whether we accept only unique titles "
+                "or all 55 matches. The repeated titles make no difference under this schedule."
+            )
+        add(
+            "Match rules · " + clock,
+            "Negative values favor influence. Positive values favor score. "
+            "The distinct offices rule accepts a title only when it occurs once in that office.",
+            chart, "Possible lead for score over influence in cases", "", 0,
+        )
+        views[-1]["endpoints"] = endpoints
+        views[-1]["context"] = {
+            "title": "How much do repeated titles matter?",
+            "tag": "Education matches · " + clock,
+            "answer": answer,
+            "source": archive_context["source"],
+            "sourceUrl": archive_context["sourceUrl"],
+            "code": code,
+            "method": explanation + " Hold both queues fixed. Count each accepted match as a negative declaration. Give every remaining blank either outcome. The numbers in parentheses count accepted matches.",
+            "boundary": "All 77 entries in each archived copy are negative. The uncertainty concerns which federal cases the archive covers. Times are assumptions. These ranges show possible outcomes.",
+        }
+
     core["answer"] = (
         f"With linked checks taking twice as long, score finds {d['disjoint']['Compare']['Score']['found']:.2f} high-impact cases per shift and influence finds {d['disjoint']['Compare']['Influence']['found']:.2f} in the original queues. "
         f"When unmatched checks take twice as long, influence wins {shares['influence']['share']:.1%} of comparisons across equally optimal queue pairs."
@@ -335,6 +436,9 @@ def main():
     )
     data["revisions"] = json.loads(
         (HERE / "source_audit" / "revisions" / "summary.json").read_bytes()
+    )
+    data["support"] = json.loads(
+        (HERE / "source_audit" / "support" / "support.json").read_bytes()
     )
     module = build(data)
     data["answer"] = module["answer"]

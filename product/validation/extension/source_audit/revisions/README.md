@@ -39,6 +39,8 @@ Among the 665 later matches, 662 agreed. Retaining the entire 674-row denominato
 
 The text-only joins hide IDs until after linkage. Each accepted match agrees with the reserved ID. The Education rule misses one revision while retaining two offsetting changes. A stable aggregate count can therefore conceal a change in which cases qualify. This result tests the rule on these agencies only.
 
+[Breaking down the 497 controls](../support/README.md) reveals a gap. Only two controls have a repeated title and neither repeats within the same office. The separate [Education comparison](https://claimtrace-audit.limingrui2.chatgpt.site/?test=14.0) tests whether the conclusion depends on that distinction.
+
 ## Can different queues still win?
 
 The [existing optimizer](../../experiment.py) gets one modeled 480-minute shift per rule over all 674 original cases. It uses the original score, historical link status, full-frame influence and key. We never replace a case whose later status is missing. Positive values are extra high-impact declarations found by score relative to influence.

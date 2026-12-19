@@ -191,11 +191,11 @@
     "public/demo-data/validation-baseline.csv": "cffe275c18c8bfcce743077d3207644783e8b95ebbd36fcbcf14081297eac962",
     "public/demo-data/validation-revision.csv": "59375b5fd83521f8042b0b1d8b5d6df6ed4a4f345c08a85445f21967e19a0965",
     "public/evidence.json": "9decb80dcb8d23b859221541bda55c38e9d35bda1cdcd84057bb272e4942004f",
-    "public/extension.js": "c07a5a2e51e61f2d432a89083ec60de027f49251f9d53e656367e383205527b8",
-    "public/extension.json": "aa46510df24aaab7050393a460e7d85822cb5bfd56e0c74cdcfaec296c812b3f",
+    "public/extension.js": "ebdf1fc0f4f0c3285c745660940eab7842490b30cdc5fa042f07afb0f5e8ca8c",
+    "public/extension.json": "2aa59357baa68123a44fbfa0811eead189ae92a6e84d9afa747ff1f05e3ee34e",
     "public/favicon.svg": "e6d2e59b7b5bbb0342e0fb496dfc262decbfe4426bbb7b047aec8d467d1dc6f7",
     "public/og.png": "b0a11c6efee75d3409137507a73422b2e707fe5ad39675005148dd6e2b1d223e",
-    "public/replication.js": "c7db89cbcbda46caa247aa83d096f7c14bce432f53d345ce31fe75d074576f0e",
+    "public/replication.js": "8f056bdf4fda03278ba1d58fac5ed2a23626a64d1aa48c83f043ca7a2bde1d67",
     "public/replication.json": "cf43fcfa409b911222f40f305e5d152a4d32142b92efd2f32f044c251d4225f9",
     "public/research/federal-oversight/agencies.csv": "e3aa88a6b2686cb5b2ade004e5be7744cc0d8235acdce8c5a7bb4bed422e9b70",
     "public/research/federal-oversight/classification-crosswalk.csv": "2bae5828b4a64f8db66b93f8e6b7dde209440d3a49cc93792a4b25993d3c5ace",
@@ -212,7 +212,7 @@
     "public/studies/capacity.csv": "50b27a8f8da8d49289915454dd5fe519ee3ca6bce3ff2be1113903f9c69ac2c4",
     "public/studies/orders.csv": "64207313f09552b171ff8c015ffdbee96c5cd6a32618ee6814fb6133205ee40b",
     "public/studies/verification-priority.csv": "72aa7579762484cf6d6f6e877c79bc01650da91b5232729f254f91fb8ee76b74",
-    "public/study.css": "974993aa0c4204cd6b32ce79befa45dd058c62c2b94ec9ab6b8149326c007fb4",
+    "public/study.css": "eb603994657861ba1b223585e70104a6ce6dc5966f78823850691f4912006c66",
     "public/study.js": "8b174cafc76d12d24946fd64208e1d59649fc075769ef84c2a7592f6e01d6c67"
   }
 }

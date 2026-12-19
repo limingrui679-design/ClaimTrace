@@ -1,10 +1,23 @@
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
 const study = JSON.parse(readFileSync(new URL("./results.json", import.meta.url), "utf8"));
 
 export default async function verifyExtension(page) {
   const open = page.locator('[data-new="open"]'),
     d = page.locator("#replica");
+  // Chrome throttles bursts of more than ten downloads per second. Leave room for
+  // the downloads from the two checks that run just before this one on the page.
+  let lastClick = Date.now();
+  async function save(action) {
+    await delay(Math.max(0, lastClick + 185 - Date.now()));
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      d.locator('[data-rp="' + action + '"]').click(),
+    ]);
+    lastClick = Date.now();
+    return file;
+  }
   await open.focus();
   await page.keyboard.press("Enter");
   await d.waitFor({ state: "visible" });
@@ -40,8 +53,8 @@ export default async function verifyExtension(page) {
   assert.equal(await menu.inputValue(), "0");
 
   const choices = await menu.locator("option").allTextContents();
-  assert.equal(await menu.locator("optgroup").count(), 4);
-  for (const [index, view] of [0, 6, 9, 11, 12, 13].entries()) {
+  assert.equal(await menu.locator("optgroup").count(), 5);
+  for (const [index, view] of [0, 6, 9, 11, 12, 13, 14, 15].entries()) {
     const link = d.locator("[data-jump]").nth(index);
     await link.focus();
     await page.keyboard.press("Enter");
@@ -49,7 +62,7 @@ export default async function verifyExtension(page) {
     assert.equal(await menu.inputValue(), String(view));
     assert.equal(new URL(page.url()).searchParams.get("test"), view + ".0");
   }
-  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases", "Timed flags", "Policy weight", "Single visits", "Archive bounds", "Label errors", "Agency revisions", "Fixed queues", "All optimal queues"]);
+  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases", "Timed flags", "Policy weight", "Single visits", "Archive bounds", "Label errors", "Agency revisions", "Fixed queues", "All optimal queues", "Repeated titles", "Match rules · Flat", "Match rules · Compare", "Match rules · Search"]);
   for (const [i, title] of choices.entries()) {
     await menu.selectOption(String(i));
     assert((await d.locator(".rp-key").innerText()).includes(title));
@@ -58,16 +71,63 @@ export default async function verifyExtension(page) {
     if (title === "Tied queues") {
       assert.match(await d.locator(".rp-key").innerText(), /all tied optima/);
       for (const action of ["csv", "image"]) {
-        const waiting = page.waitForEvent("download");
-        await d.locator('[data-rp="' + action + '"]').click();
-        const file = await waiting;
+        const file = await save(action);
         const contents = readFileSync(await file.path(), "utf8");
         assert(contents.includes("all tied optima") && !contents.includes("95%"));
         assert(contents.includes(action === "image" ? "9.09" : "18"));
         await file.delete();
       }
     }
-    if (i >= 11) {
+    if (i >= 14) {
+      const support = JSON.parse(readFileSync(new URL("./source_audit/support/support.json", import.meta.url), "utf8"));
+      const rules = ["none", "unique_title_only", "without_repeat_office", "all_matched"];
+      const clock = ["Flat", "Compare", "Search"][i - 15];
+      const cells = i === 14 ? [] : rules.map(k => support.bounds[k][clock]);
+      const expected = i === 14
+        ? Object.values(support.strata).flatMap(v => [+(100*v.education / 55).toFixed(1), +(100*v.controls / 497).toFixed(1)])
+        : cells.map(([lo, hi]) => hi - lo);
+      const footer = d.locator(".rp-context + .rp-links a");
+      assert.match(await footer.nth(1).getAttribute("href"), /source_audit\/support$/);
+      const source = i === 14 ? "ombegov" : "madialder";
+      assert((await footer.first().getAttribute("href")).includes(source));
+      assert.equal(await labels.count(), expected.length);
+      const graph = await plot.getAttribute("aria-label");
+      if (i === 14) {
+        assert.match(graph, /ED · same office 14.5%.*Panel · same office 0.0%/);
+        for (const [n, key] of ["SBA", "PBGC"].entries())
+          assert.equal(await d.locator(".rp-filings a").nth(n).getAttribute("href"), support.sources[key].url);
+      } else {
+        assert.equal(await d.locator(".rp-filings a").count(), 0);
+        assert((await d.locator("#rp-caption2").innerText()).startsWith("Width change from"));
+        for (const [lo,hi] of cells) assert(graph.includes("−" + -lo + " to +" + hi), graph);
+      }
+      const last = expected.length - 1;
+      await pick.selectOption(String(last));
+      assert.equal(new URL(page.url()).searchParams.get("test"), i + "." + last);
+      assert.equal(await d.locator(".rp-pair b").last().innerText(), "Reference");
+      for (const action of ["csv", "image"]) {
+        const file = await save(action);
+        const body = readFileSync(await file.path(), "utf8");
+        assert(body.includes(title) && !body.includes("95%") && !body.includes("3412048"));
+        if (action === "csv") {
+          assert(body.includes(source));
+          const rows = body.trim().split(/\r?\n/).slice(1).map(row => row.split('","'));
+          assert.deepEqual(rows.map(row => +row[3]), expected);
+          if (i > 14) {
+            assert(body.includes("Range width"));
+            assert.deepEqual(rows.map(row => [+row[4], +row[5]]), cells);
+            assert.deepEqual(rows.map(row => +row[7]), expected.map(v => v - expected[last]));
+          }
+        } else {
+          assert(body.includes("source_audit/support"));
+          assert(await page.evaluate((xml) => !new DOMParser().parseFromString(xml, "image/svg+xml").querySelector("parsererror"), body));
+          for (const [lo,hi] of cells) assert(body.includes("−" + -lo + " to +" + hi));
+        }
+        await file.delete();
+      }
+      await pick.selectOption("0");
+    }
+    if (i >= 11 && i < 14) {
       assert.equal(new URL(page.url()).searchParams.get("test"), i + ".0");
       assert.match(await d.locator(".rp-links a").first().getAttribute("href"), /dhs\.gov.*xlsx$/);
       assert.match(await d.locator(".rp-links a").nth(1).getAttribute("href"), /audit\/revisions$/);
@@ -77,9 +137,7 @@ export default async function verifyExtension(page) {
         : Object.values(revision.clocks).flatMap(v => i === 12 ? v.score_minus_influence.later : v.all_optimal_later);
       assert.deepEqual(await d.locator(".rp-pair strong").count(), picks.length);
       for (const action of ["csv", "image"]) {
-        const waiting = page.waitForEvent("download");
-        await d.locator('[data-rp="' + action + '"]').click();
-        const file = await waiting;
+        const file = await save(action);
         const body = readFileSync(await file.path(), "utf8");
         assert(body.includes(title) && !body.includes("95%"));
         if (action === "csv") {
@@ -106,9 +164,7 @@ export default async function verifyExtension(page) {
         }
       }
       for (const action of ["csv", "image"]) {
-        const waiting = page.waitForEvent("download");
-        await d.locator('[data-rp="' + action + '"]').click();
-        const file = await waiting;
+        const file = await save(action);
         const body = readFileSync(await file.path(), "utf8");
         assert(body.includes("madialder") && body.includes(title));
         assert(!body.includes("3412048") && !body.includes("95%"));
@@ -123,9 +179,7 @@ export default async function verifyExtension(page) {
       const display = ["10.61", "56.35%", "11.08"][i-6];
       assert((await plot.getAttribute("aria-label")).includes(display));
       for (const action of ["csv", "image"]) {
-        const waiting = page.waitForEvent("download");
-        await d.locator('[data-rp="' + action + '"]').click();
-        const file = await waiting;
+        const file = await save(action);
         const body = readFileSync(await file.path(), "utf8");
         assert(body.includes("3412048") && body.includes(title));
         assert(!body.includes("agency") && !body.includes("federal"));
@@ -150,4 +204,33 @@ export default async function verifyExtension(page) {
   await d.waitFor({ state: "detached" });
   assert(!new URL(page.url()).searchParams.has("test"));
   assert(await open.evaluate((e) => e === document.activeElement));
+}
+
+// Exercise a shared comparison at the smallest viewport in the product test.
+export async function verifyCompactSupport(page, base) {
+  await page.goto(base + "/?test=15.2", { waitUntil: "networkidle", timeout: 40000 });
+  const d = page.locator("#replica");
+  await page.getByRole("dialog", { name: "How much do repeated titles matter?" }).waitFor();
+  const menu = d.getByRole("combobox", { name: "Measure" });
+  const reference = d.getByRole("combobox", { name: "Compare against" });
+  assert.equal(await menu.inputValue(), "15");
+  assert.equal(await reference.inputValue(), "2");
+  assert.match(await d.getByRole("img").getAttribute("aria-label"), /Distinct offices \(47\) −13 to \+37/);
+  await d.getByRole("button", { name: "Repeated titles" }).press("Enter");
+  assert.equal(await menu.inputValue(), "14");
+  assert.equal(await reference.inputValue(), "0");
+  assert.match(await d.getByRole("img").getAttribute("aria-label"), /ED · unique title 16.4%/);
+  assert(await d.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  await d.getByRole("button", { name: "Match rules" }).press("Space");
+  await page.keyboard.press("Tab");
+  assert(await menu.evaluate(el => el === document.activeElement));
+  await page.keyboard.press("Tab");
+  assert(await reference.evaluate(el => el === document.activeElement));
+  assert(await d.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+  assert(await d.locator("[data-jump]").evaluateAll(buttons =>
+    buttons.every(b => b.getBoundingClientRect().height >= 44)));
+  await page.keyboard.press("Escape");
+  await d.waitFor({ state: "detached" });
+  assert(await page.locator('[data-new="open"]').evaluate(el => el === document.activeElement));
+  return true;
 }

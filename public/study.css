@@ -1295,6 +1295,18 @@ button[data-study-open]:focus-visible {
   max-width: 100%;
   text-overflow: ellipsis;
 }
+#replica[data-study-route="test"] .rp-jumps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#replica[data-study-route="test"] .rp-jumps strong {
+  grid-column: 1 / -1;
+}
+@media (max-width: 680px) {
+  #replica[data-study-route="test"] .rp-jumps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 #replica[data-study-route="test"] .rp-jumps button {
   font-size: 0.9rem;
   min-height: 44px;

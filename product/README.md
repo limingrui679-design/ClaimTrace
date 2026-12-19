@@ -90,6 +90,8 @@ The [archive analysis](validation/extension/source_audit/archive/README.md) test
 
 [Three agencies revised their declarations](validation/extension/source_audit/revisions/README.md). Among 665 unique matches, three DHS cases changed status. The lead for score survives those changes under a fixed queue order. [Varying the tie order](https://claimtrace-audit.limingrui2.chatgpt.site/?test=13.0) can reverse it in every cost schedule. This comparison uses 674 originally labeled cases.
 
-[Explore all 14 comparisons](https://claimtrace-audit.limingrui2.chatgpt.site/?test=0.0) · [Run the federal experiment](validation/extension/README.md) · [Replay recorded review times](validation/extension/timed/README.md) · [Inspect the federal results](validation/extension/results.json)
+[How well do the 497 controls cover Education?](https://claimtrace-audit.limingrui2.chatgpt.site/?test=14.0) Only two controls share a title with another record in their agency. None also share an office. We checked [four such records](validation/extension/source_audit/support/README.md) from SBA and PBGC using their reserved IDs. See how the range changes under [Flat](https://claimtrace-audit.limingrui2.chatgpt.site/?test=15.0), [Compare](https://claimtrace-audit.limingrui2.chatgpt.site/?test=16.0) and [Search](https://claimtrace-audit.limingrui2.chatgpt.site/?test=17.0) costs.
+
+[Explore all 18 comparisons](https://claimtrace-audit.limingrui2.chatgpt.site/?test=0.0) · [Run the federal experiment](validation/extension/README.md) · [Replay recorded review times](validation/extension/timed/README.md) · [Inspect the federal results](validation/extension/results.json)
 
 Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.

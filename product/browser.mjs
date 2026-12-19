@@ -1,4 +1,5 @@
 import checkStudy, { coldStart } from "./validation/browser.mjs";
+import { verifyCompactSupport } from "./validation/extension/browser.mjs";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -201,6 +202,7 @@ async function claim(p, w, m) {
             });
           }
           if (w === 1024) await files(p);
+          if (w === 320) m.linkageKeyboard = await verifyCompactSupport(p, base);
           if (w === 390 || w === 1440) {
             m.validation = await checkStudy(p, true);
             await p.evaluate(() => window.scrollTo(0, 0));
