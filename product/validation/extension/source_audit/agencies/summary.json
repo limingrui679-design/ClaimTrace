@@ -1,0 +1,29 @@
+{
+  "year": 2025,
+  "as_of": "2026-12-19",
+  "omb_rows": 3611,
+  "pending": 426,
+  "matched": 203,
+  "new_row_declarations": 0,
+  "status": {
+    "unavailable": 223,
+    "no_impact_column": 142,
+    "different_taxonomy": 59,
+    "blank_cell": 2
+  },
+  "agency": {
+    "CFTC": 3,
+    "DOC": 223,
+    "ED": 56,
+    "FCA": 1,
+    "GSA": 49,
+    "NSF": 17,
+    "OSC": 1,
+    "PBGC": 17,
+    "TVA": 59
+  },
+  "sha256": {
+    "sources.json": "8c9bad7bf163b2e3cfb7ce23a7b6a9933a9dd071bcb145c873bc2a949fa8bff5",
+    "rows.csv": "a9c03260105eb634eb35a8d102303591ddd890cc3790138143ba4d4d2d6ef683"
+  }
+}

@@ -40,7 +40,7 @@ export default async function verifyExtension(page) {
   assert.equal(await menu.inputValue(), "0");
 
   const choices = await menu.locator("option").allTextContents();
-  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases"]);
+  assert.deepEqual(choices.slice(3), ["Tied queues", "Search outcomes", "Unresolved cases", "Timed flags", "Policy weight", "Single visits"]);
   for (const [i, title] of choices.entries()) {
     await menu.selectOption(String(i));
     assert((await d.locator(".rp-key").innerText()).includes(title));
@@ -58,6 +58,23 @@ export default async function verifyExtension(page) {
         await file.delete();
       }
     }
+    if (i >= 6) {
+      assert.match(await d.locator("h2").innerText(), /second reader/);
+      assert.match(await d.locator(".rp-links a").first().getAttribute("href"), /3412048/);
+      assert.match(await d.locator(".rp-links a").nth(1).getAttribute("href"), /extension\/timed$/);
+      assert.equal(new URL(page.url()).searchParams.get("test"), i+".0");
+      const display = ["10.61", "56.35%", "11.08"][i-6];
+      assert((await plot.getAttribute("aria-label")).includes(display));
+      for (const action of ["csv", "image"]) {
+        const waiting = page.waitForEvent("download");
+        await d.locator('[data-rp="' + action + '"]').click();
+        const file = await waiting;
+        const body = readFileSync(await file.path(), "utf8");
+        assert(body.includes("3412048") && body.includes(title));
+        assert(!body.includes("agency") && !body.includes("federal"));
+        await file.delete();
+      }
+    }
     if (title === "Search outcomes") {
       const aria = await plot.getAttribute("aria-label");
       for (const pct of ["70.22%", "9.57%", "20.21%"]) assert(aria.includes(pct));
@@ -67,6 +84,11 @@ export default async function verifyExtension(page) {
     }
     assert(await d.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
   }
+  await pick.selectOption("2");
+  await menu.selectOption("0");
+  assert.equal(await pick.inputValue(), "0");
+  assert.equal(await d.locator("h2").innerText(), study.title);
+  assert.equal(await d.locator(".rp-links a").first().getAttribute("href"), study.sourceUrl);
   await page.keyboard.press("Escape");
   await d.waitFor({ state: "detached" });
   assert(!new URL(page.url()).searchParams.has("test"));

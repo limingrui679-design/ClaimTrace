@@ -1,4 +1,4 @@
-// Generated from results.json and robustness.json by views.py.
+// Generated from study, robustness and timed results by views.py.
 export default {
   "title": "What changes when reviews have the same time budget?",
   "answer": "With linked checks taking twice as long, score finds 8.25 high-impact cases per shift and influence finds 4.00 in the original queues. When unmatched checks take twice as long, influence wins 20.2% of comparisons across equally optimal queue pairs.",
@@ -11,7 +11,7 @@ export default {
   "sourceUrl": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
   "key": "claim",
   "tag": "32 agencies",
-  "teaser": "Does one review queue always find more high-impact cases? Change the time costs or see what happens when records tie.",
+  "teaser": "Compare federal oversight queues, then try a separate fact-checking study with recorded review times.",
   "action": "Compare shifts",
   "filter": "Measure",
   "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension",
@@ -244,6 +244,123 @@ export default {
       "metric": "Records chosen by exactly one queue",
       "unit": "",
       "digits": 0
+    },
+    {
+      "name": "Timed flags",
+      "note": "A hit requires both a held-out reader and the expert to rate a statement 0–2 on a 0–5 truthfulness scale. Score prioritizes low votes. Split votes prioritizes ties.",
+      "rows": [
+        [
+          "Score first",
+          10.61,
+          "18.38 reviews completed on average, 10.61 confirmed flags and 0.66 false alarms."
+        ],
+        [
+          "Influence first",
+          7.6035,
+          "17.40 reviews completed on average, 7.60 confirmed flags and 1.07 false alarms."
+        ],
+        [
+          "Split votes",
+          5.2415,
+          "16.07 reviews completed on average, 5.24 confirmed flags and 1.38 false alarms."
+        ],
+        [
+          "Random order",
+          4.693,
+          "16.39 reviews completed on average, 4.69 confirmed flags and 1.55 false alarms."
+        ]
+      ],
+      "metric": "Mean confirmed flags in 60 minutes",
+      "unit": "",
+      "digits": 2,
+      "context": {
+        "title": "What can a second reader flag in one hour?",
+        "tag": "60 statements · CIKM 2020",
+        "answer": "Score first finds 10.61 expert-confirmed low ratings per hour. Influence first finds 7.60, but reaches a larger share of the statements’ weight in the policy comparison.",
+        "source": "Roitero et al. · CIKM 2020 · doi:10.1145/3340531.3412048",
+        "sourceUrl": "https://doi.org/10.1145/3340531.3412048",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/timed",
+        "method": "Four readers screen each statement. A different reader supplies a rating and recorded time. In each of 2,000 replays all queues use the same held-out records. The first unfinished check stops the queue.",
+        "boundary": "The experiment reuses 60 fact-checking statements and 100 readers. The clock measures page time after screening. Federal review costs and missing declarations remain unknown."
+      }
+    },
+    {
+      "name": "Policy weight",
+      "note": "Compare taking the top 12 with taking six leaders plus six random draws from the rest. Influence ranks the absolute difference in selection chances. Reaching a statement does not settle its label.",
+      "rows": [
+        [
+          "Score first",
+          52.37693,
+          "18.38 reviews completed on average, 10.61 confirmed flags and 0.66 false alarms."
+        ],
+        [
+          "Influence first",
+          56.35383,
+          "17.40 reviews completed on average, 7.60 confirmed flags and 1.07 false alarms."
+        ],
+        [
+          "Split votes",
+          22.30212,
+          "16.07 reviews completed on average, 5.24 confirmed flags and 1.38 false alarms."
+        ],
+        [
+          "Random order",
+          27.53896,
+          "16.39 reviews completed on average, 4.69 confirmed flags and 1.55 false alarms."
+        ]
+      ],
+      "metric": "Share of total policy weight reached in 60 minutes",
+      "unit": "%",
+      "digits": 2,
+      "context": {
+        "title": "What can a second reader flag in one hour?",
+        "tag": "60 statements · CIKM 2020",
+        "answer": "Score first finds 10.61 expert-confirmed low ratings per hour. Influence first finds 7.60, but reaches a larger share of the statements’ weight in the policy comparison.",
+        "source": "Roitero et al. · CIKM 2020 · doi:10.1145/3340531.3412048",
+        "sourceUrl": "https://doi.org/10.1145/3340531.3412048",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/timed",
+        "method": "Four readers screen each statement. A different reader supplies a rating and recorded time. In each of 2,000 replays all queues use the same held-out records. The first unfinished check stops the queue.",
+        "boundary": "The experiment reuses 60 fact-checking statements and 100 readers. The clock measures page time after screening. Federal review costs and missing declarations remain unknown."
+      }
+    },
+    {
+      "name": "Single visits",
+      "note": "Restrict the timing pool from 598 to 502 judgments with one visit and consistent timestamps. Keep the same screening votes and tie order.",
+      "rows": [
+        [
+          "Score first",
+          11.0815,
+          "18.28 reviews completed on average, 11.08 confirmed flags and 0.70 false alarms."
+        ],
+        [
+          "Influence first",
+          7.9885,
+          "17.29 reviews completed on average, 7.99 confirmed flags and 1.10 false alarms."
+        ],
+        [
+          "Split votes",
+          5.584,
+          "15.85 reviews completed on average, 5.58 confirmed flags and 1.44 false alarms."
+        ],
+        [
+          "Random order",
+          4.875,
+          "16.15 reviews completed on average, 4.88 confirmed flags and 1.55 false alarms."
+        ]
+      ],
+      "metric": "Mean confirmed flags in 60 minutes",
+      "unit": "",
+      "digits": 2,
+      "context": {
+        "title": "What can a second reader flag in one hour?",
+        "tag": "60 statements · CIKM 2020",
+        "answer": "Score first finds 10.61 expert-confirmed low ratings per hour. Influence first finds 7.60, but reaches a larger share of the statements’ weight in the policy comparison.",
+        "source": "Roitero et al. · CIKM 2020 · doi:10.1145/3340531.3412048",
+        "sourceUrl": "https://doi.org/10.1145/3340531.3412048",
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/timed",
+        "method": "Four readers screen each statement. A different reader supplies a rating and recorded time. In each of 2,000 replays all queues use the same held-out records. The first unfinished check stops the queue.",
+        "boundary": "The experiment reuses 60 fact-checking statements and 100 readers. The clock measures page time after screening. Federal review costs and missing declarations remain unknown."
+      }
     }
   ]
 };

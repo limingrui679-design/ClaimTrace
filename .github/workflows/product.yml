@@ -29,7 +29,9 @@ jobs:
           python3 -B product/rebuild.py
           python3 -B product/validation/extension/experiment.py --root . --check
           python3 -B product/validation/extension/source_audit/verify.py
+          python3 -B product/validation/extension/source_audit/agencies/verify.py
           python3 -B product/validation/extension/test_robustness.py
+          python3 -B product/validation/extension/timed/test_replay.py
           python3 -B product/validation/extension/robustness.py --check
           python3 -B product/validation/extension/views.py --check
           python3 -B product/manifest.py

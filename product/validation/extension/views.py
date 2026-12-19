@@ -8,7 +8,11 @@ HERE = Path(__file__).resolve().parent
 
 
 def build(data):
-    core = {k: v for k, v in data.items() if k not in ("details", "rows", "robustness")}
+    core = {
+        k: v
+        for k, v in data.items()
+        if k not in ("details", "rows", "robustness", "timed")
+    }
     d = data["details"]
     views = []
 
@@ -32,7 +36,7 @@ def build(data):
 
     tag, teaser, button = (
         "32 agencies",
-        "Does one review queue always find more high-impact cases? Change the time costs or see what happens when records tie.",
+        "Compare federal oversight queues, then try a separate fact-checking study with recorded review times.",
         "Compare shifts",
     )
     add(
@@ -126,6 +130,66 @@ def build(data):
         "",
         0,
     )
+    # The external panel has its own task, labels, unit and clock.
+    timed = data["timed"]
+    hour = timed["results"]["all"]["60"]["means"]
+    strict = timed["results"]["single"]["60"]["means"]
+    labels = {
+        "score": "Score first",
+        "influence": "Influence first",
+        "split_vote": "Split votes",
+        "shuffle": "Random order",
+    }
+    context = {
+        "title": "What can a second reader flag in one hour?",
+        "tag": "60 statements · CIKM 2020",
+        "answer": (
+            f"Score first finds {hour['score']['hits']:.2f} expert-confirmed low ratings per hour. "
+            f"Influence first finds {hour['influence']['hits']:.2f}, but reaches a larger share of the statements’ weight in the policy comparison."
+        ),
+        "source": "Roitero et al. · CIKM 2020 · doi:10.1145/3340531.3412048",
+        "sourceUrl": timed["research"],
+        "code": "https://github.com/limingrui679-design/ClaimTrace/tree/main/product/validation/extension/timed",
+        "method": "Four readers screen each statement. A different reader supplies a rating and recorded time. In each of 2,000 replays all queues use the same held-out records. The first unfinished check stops the queue.",
+        "boundary": "The experiment reuses 60 fact-checking statements and 100 readers. The clock measures page time after screening. Federal review costs and missing declarations remain unknown.",
+    }
+    for title, note, table, field, metric, unit in [
+        (
+            "Timed flags",
+            "A hit requires both a held-out reader and the expert to rate a statement 0–2 on a 0–5 truthfulness scale. Score prioritizes low votes. Split votes prioritizes ties.",
+            hour,
+            "hits",
+            "Mean confirmed flags in 60 minutes",
+            "",
+        ),
+        (
+            "Policy weight",
+            "Compare taking the top 12 with taking six leaders plus six random draws from the rest. Influence ranks the absolute difference in selection chances. Reaching a statement does not settle its label.",
+            hour,
+            "mass_pct",
+            "Share of total policy weight reached in 60 minutes",
+            "%",
+        ),
+        (
+            "Single visits",
+            "Restrict the timing pool from 598 to 502 judgments with one visit and consistent timestamps. Keep the same screening votes and tie order.",
+            strict,
+            "hits",
+            "Mean confirmed flags in 60 minutes",
+            "",
+        ),
+    ]:
+        rows = [
+            [
+                label,
+                table[k][field],
+                f"{v['completed']:.2f} reviews completed on average, {v['hits']:.2f} confirmed flags and {v['false_flags']:.2f} false alarms.",
+            ]
+            for k, label in labels.items()
+            for v in (table[k],)
+        ]
+        add(title, note, rows, metric, unit, 2)
+        views[-1]["context"] = context
     core["answer"] = (
         f"With linked checks taking twice as long, score finds {d['disjoint']['Compare']['Score']['found']:.2f} high-impact cases per shift and influence finds {d['disjoint']['Compare']['Influence']['found']:.2f} in the original queues. "
         f"When unmatched checks take twice as long, influence wins {shares['influence']['share']:.1%} of comparisons across equally optimal queue pairs."
@@ -154,13 +218,14 @@ def main():
     src = HERE / "results.json"
     data = json.loads(src.read_bytes())
     data["robustness"] = json.loads((HERE / "robustness.json").read_bytes())
+    data["timed"] = json.loads((HERE / "timed" / "results.json").read_bytes())
     module = build(data)
     data["answer"] = module["answer"]
     public_data = (
         json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     ).encode()
     text = (
-        "// Generated from results.json and robustness.json by views.py.\nexport default "
+        "// Generated from study, robustness and timed results by views.py.\nexport default "
         + json.dumps(module, ensure_ascii=False, indent=2, allow_nan=False)
         + ";\n"
     )

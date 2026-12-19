@@ -1,0 +1,166 @@
+{
+  "as_of": "2026-12-19",
+  "commit": "06c7ebeef5b376524211042bd9673b2a7fefd3e3",
+  "files": {
+    "ombcsv.csv": {
+      "url": "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Data/2025_individually_reported_AI_use_cases.csv",
+      "sha256": "a62721202ca4b110ce3c53ffdb688d05ad27a35971a7afda4f1179b2493e31d0"
+    },
+    "summary.md": {
+      "url": "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Validation/data_sourcing_summary.md",
+      "sha256": "e77c9e7751626712abb6139cb704e1246751d57ce4814df6a2c47d965c2c62ea"
+    },
+    "OMBDict.md": {
+      "url": "https://raw.githubusercontent.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory/06c7ebeef5b376524211042bd9673b2a7fefd3e3/Validation/data_dictionary.md",
+      "sha256": "bdc711b7eaf46bb844cf0cdf88fb984b5244c56a8f60cce410727ba22ff86476"
+    },
+    "GSA.csv": {
+      "url": "https://www.gsa.gov/system/files/GSA-AI-use-case-inventory-2025.csv",
+      "sha256": "55347cfb16645d9a388003d08cc4845066066d5f3cf13a4414f9f47b11f4ebc9",
+      "selection": [
+        "use_case_name",
+        "problem_solved"
+      ],
+      "matched_including_controls": 49,
+      "pending_matched": 49,
+      "scope": "no_impact_column"
+    },
+    "ED.zip": {
+      "url": "https://www.ed.gov/sites/ed/files/2024-09/GenAI%20use%20cases%20for%20AI%20Inventory_0.zip",
+      "sha256": "13b12bd2004c8c35244654a6e63834e36adf5a4f4c731874e1c4951dfb904a6d",
+      "selection": [
+        "use_case_name",
+        "agency_bureau",
+        "problem_solved",
+        "benefits"
+      ],
+      "matched_including_controls": 56,
+      "pending_matched": 56,
+      "scope": "no_impact_column",
+      "zip_member_date": "2024-12-23",
+      "zip_member_sha256": "bd1840033ce1d9a4c099ecbf1af08efe53d512609c4141bae942cea25251aaeb"
+    },
+    "NSF.xlsx": {
+      "url": "https://nsf-gov-resources.nsf.gov/files/NSF-EO13960-AI-Use-Case-Inventory.xlsx",
+      "sha256": "958dfe93d0076a9388f30a73026ce7701d3b79f6ef05865eb2724933c3dbbcd1",
+      "selection": [
+        "use_case_name",
+        "id",
+        "agency_bureau",
+        "problem_solved"
+      ],
+      "matched_including_controls": 17,
+      "pending_matched": 17,
+      "scope": "no_impact_column"
+    },
+    "PBGC.csv": {
+      "url": "https://www.pbgc.gov/sites/default/files/documents/pbgc-individual-reported-ai-use-cases.csv",
+      "sha256": "131806e812e219ac23ce2994cdfd54d181309580e63c8bb1e6982c8991f49b90",
+      "selection": [
+        "use_case_name",
+        "id",
+        "agency_bureau",
+        "problem_solved",
+        "benefits"
+      ],
+      "matched_including_controls": 17,
+      "pending_matched": 17,
+      "scope": "no_impact_column"
+    },
+    "CFTC.csv": {
+      "url": "https://www.cftc.gov/sites/default/files/2026-01/CFTC2026-SIusecaseinventory.csv",
+      "sha256": "f3dde57cca97bbe74b488f3e7cf3896324d37a21f09c6849ed4a93a63c27ed64",
+      "selection": [
+        "use_case_name",
+        "id",
+        "agency_bureau",
+        "problem_solved"
+      ],
+      "matched_including_controls": 3,
+      "pending_matched": 3,
+      "scope": "no_impact_column"
+    },
+    "OSC.xlsx": {
+      "url": "https://www.osc.gov/~assets/docs/osc-2025-individual-ai-use-cases.xlsx",
+      "sha256": "9ebb252a26a096e480d93d83700fd4d65ffb0f208fa0d735055413e0515cb3b6",
+      "selection": [
+        "use_case_name",
+        "id",
+        "agency_bureau",
+        "problem_solved",
+        "benefits"
+      ],
+      "matched_including_controls": 1,
+      "pending_matched": 1,
+      "scope": "blank_cell"
+    },
+    "FCA.xlsx": {
+      "url": "https://www.fca.gov/template-fca/notices/FCA_detailed_use_case_inventory_OMB_2025.xlsx",
+      "sha256": "24f516f8a7b462ff286f99689509750b45a922be1ca73726dcb674c0e29527b5",
+      "selection": [
+        "use_case_name",
+        "id",
+        "agency_bureau",
+        "problem_solved",
+        "benefits"
+      ],
+      "matched_including_controls": 3,
+      "pending_matched": 1,
+      "scope": "blank_cell"
+    }
+  },
+  "tva": {
+    "url": "https://www.tva.com/information/tva-ai-use-case-inventory",
+    "source_detail": "59 public rendered rows in original order, starting at 1, header excluded. Digest of normalized DOM text, UTF-8 compact JSON of arrays. No raw HTML digest.",
+    "normalized_table_with_header_original_order_sha256": "8ffb8a77d0fcb6d404dcad2e55a2128db8a5e3bb0e0cbcf2abd81c9a40107d26",
+    "title_impact_original_order_sha256": "e21e420989c8e610ce288f93734a7c0637de7d403ad1f2d86a56df0410e6df1f",
+    "title_bureau_sorted_sha256": "05a0c703b71ea4c03f040341a1a45e4417af79c9d2e385d1aea463c8d553ffd1",
+    "title_impact_sorted_sha256": "352356d57379de96da2e437836fae2ac8ed5635764fe12b9f8279275a09b2996",
+    "pending_matched": 59,
+    "scope": "different_taxonomy"
+  },
+  "doc": {
+    "url": "https://www.commerce.gov/sites/default/files/2026-01/Artificial-Intelligence-Use-Case-Inventory-FY25.xlsx",
+    "pending_matched": 0,
+    "scope": "HTTP 403. OMB mapping alone lists no mapped field."
+  },
+  "context": {
+    "GSAplan.html": {
+      "url": "https://www.gsa.gov/super-intelligence/resources/ai-strategies-and-compliance-plan",
+      "sha256": "77f649e2321803dddb08ae39c7de6e835bb12583d1c72139fa9e7e99c4642a41",
+      "section": "1.3, Sep 30 2025",
+      "normalized_list_item_sha256": "c2bef2869d756d03bdb1f16157e2fcdd1ded4a18bb859236e15ed7ad986c810f",
+      "csv_record": 1714,
+      "source_scope": "Face matching explicitly high-impact. OMB row includes other capabilities, has no declaration."
+    },
+    "NSFplan.pdf": {
+      "url": "https://nsf-gov-resources.nsf.gov/files/nsf-ai-plan.pdf",
+      "sha256": "5d1789ce557ce1fe284aeb3d5c272a1f65eadf8449e0fd817a4dd5e1645166d8",
+      "pdf_page": 6
+    },
+    "OSCplan.pdf": {
+      "url": "https://www.osc.gov/~assets/docs/osc-compliance-plan-for-omb-m-25-21.pdf",
+      "sha256": "bcad7625c7d07a2ec76ac888e76c27d3d540dbcd2a159e844420feada79f2779",
+      "pdf_page": 3
+    },
+    "FCAplan.pdf": {
+      "url": "https://www.fca.gov/template-fca/notices/AICompliancePlanSept2025.pdf",
+      "sha256": "26c5dc882338cc10b644ee0d5f55791ee9d96edf6476b9356425ba8f727502b2",
+      "pdf_page": 5
+    },
+    "CFTCplan.pdf": {
+      "url": "https://www.cftc.gov/media/12726/CFTC-SIcomplianceplan/download",
+      "sha256": "6eb344fd27b2df345da9716fb967fcfc4aa3dad8b9e9d8e79fb25767ab4db23b",
+      "pdf_page": 2
+    },
+    "PBGCplan.pdf": {
+      "url": "https://www.pbgc.gov/sites/default/files/documents/pbgc-si-compliance-plan.pdf",
+      "sha256": "e6151417a196951a01e5b2a420074ad4c8ac1154caece5c161510d049c86525f",
+      "pdf_page": 6
+    },
+    "PBGCextra.pdf": {
+      "url": "https://www.pbgc.gov/sites/default/files/documents/pbgc-individual-and-consolidated-si-use-case-reporting.pdf",
+      "sha256": "e7b7ab88fa3e695d480ff0d46e8e86c0a0c1d543497de7aa554342113ccef723"
+    }
+  }
+}

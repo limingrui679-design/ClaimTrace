@@ -1,5 +1,7 @@
 # Can another release resolve the 426 blank declarations?
 
+The [follow-up at eight agencies](agencies/README.md) traces 203 of the 426 cases back to the original agency materials. The other 223 await a verified Commerce file.
+
 **All 426 stay open.** Every pending case has a unique five-field match in both OMB files for 2025. The high-impact cell is empty in both formats. These are two encodings of one release. Their agreement checks extraction and linkage. It provides no independent outcome.
 
 | What OMB recorded for the agency | Agencies | Pending |

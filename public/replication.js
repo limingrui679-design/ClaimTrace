@@ -113,6 +113,7 @@ const guide = {
 };
 
 function explorer(spec, guide, route) {
+  let context = spec;
   let digits = spec.digits;
   const enc = (s) =>
     String(s).replace(
@@ -160,7 +161,7 @@ function explorer(spec, guide, route) {
     ];
     if (standalone)
       pieces.push(
-        text(12, 32, spec.title, 23, 700),
+        text(12, 32, context.title, 23, 700),
         text(12, 63, metric + "   /   " + slice, 17, 600),
         text(
           12,
@@ -209,7 +210,7 @@ function explorer(spec, guide, route) {
     for (const [v, at, a] of ticks)
       pieces.push(text(at, lowEnd - 8, num(v, v === 0 ? 0 : digits), 12, 600, a, "#485866"));
     if (standalone)
-      pieces.push(text(12, lowEnd + 24, spec.source, 15), text(12, lowEnd + 49, spec.code, 14));
+      pieces.push(text(12, lowEnd + 24, context.source, 15), text(12, lowEnd + 49, context.code, 14));
     return pieces.join("") + "</svg>";
   }
   function download(name, type, data) {
@@ -316,6 +317,19 @@ function explorer(spec, guide, route) {
     function update(index, choice) {
       idx = index;
       cur = spec.views[idx];
+      context = cur.context ?? spec;
+      if (route === "test") {
+        dom(d, ".rp-head span").textContent = context.tag;
+        dom(d, "#replica-title").textContent = context.title;
+        dom(d, ".rp-find").textContent = context.answer;
+        const [method, boundary] = d.querySelectorAll(".rp-context p");
+        method.textContent = context.method;
+        boundary.textContent = context.boundary;
+        const [source, code] = d.querySelectorAll(".rp-links a");
+        source.textContent = context.source + " ↗";
+        source.href = context.sourceUrl;
+        code.href = context.code;
+      }
       digits = cur.digits ?? spec.digits;
       rows = cur.rows;
       metric = cur.metric || spec.metric;
@@ -385,7 +399,7 @@ function explorer(spec, guide, route) {
           +(v - rows[ref][1]).toFixed(9),
           unit === "%" ? "pp" : unit.trim(),
           detail,
-          spec.sourceUrl,
+          context.sourceUrl,
         ]),
       ];
       return (
@@ -400,7 +414,11 @@ function explorer(spec, guide, route) {
     update(idx, ref);
     const observer = new ResizeObserver(draw);
     observer.observe(plot);
-    select.onchange = () => update(Number(select.value), ref);
+    select.onchange = () => {
+      const next = Number(select.value);
+      const changed = Boolean(cur.context) !== Boolean(spec.views[next].context);
+      update(next, changed ? 0 : ref);
+    };
     pick.onchange = () => update(idx, Number(pick.value));
     el("reset").onclick = () => {
       update(0, 0);

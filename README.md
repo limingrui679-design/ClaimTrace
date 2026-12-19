@@ -24,6 +24,10 @@ With 50 checks and 50% exploration, a five-check agency limit fills 35 slots acr
 
 ## Which review queue finds more declarations?
 
+**[One hour with a second reader](https://claimtrace-audit.limingrui2.chatgpt.site/?test=6.0)** · A separate fact-checking study uses 598 timed judgments on 60 statements. Ranking by initial votes produced 10.61 confirmed flags per simulated hour versus 7.60 for influence. Influence reached 3.98 percentage points more of the weight in the policy comparison. [Replay both clocks](product/validation/extension/timed/README.md)
+
+**[Agency records](product/validation/extension/source_audit/agencies/README.md)** · We matched 203 of 426 pending declarations to eight agencies’ own materials. None provided a new case-level determination under the 2025 definition.
+
 **[Can a tie change which rule wins?](https://claimtrace-audit.limingrui2.chatgpt.site/?test=4.0)** For 3,158 labeled records across 32 agencies, we counted every queue that matched both the optimal objective and the number of checks. When finding an unmatched case takes twice as long, score finds more high-impact declarations in 70.22% of independently paired optimal selections. Influence leads in 20.21% and 9.57% are level. [Inspect the calculation and pending cases](product/validation/extension/).
 
 ## Reproduce
