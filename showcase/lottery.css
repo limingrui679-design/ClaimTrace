@@ -1,0 +1,31 @@
+nav {display:flex;gap:1.25rem;flex-wrap:wrap}
+header nav a:first-child {font-size:1rem;font-weight:400;text-decoration:underline;letter-spacing:normal}
+form {grid-template-columns:.87fr 1.15fr 1.15fr}
+.stripes {display:flex;overflow:hidden;margin:1.55rem 0 1rem;height:1.6rem;background:#eef1ee;border-radius:.18rem}
+#win {background:var(--teal)}
+#tie {background:repeating-linear-gradient(126deg,#839186 0 2px,#d9ded7 2px 7px)}
+#loss {background:var(--rust)}
+.outcomes {display:flex;gap:6%}
+.outcomes div {display:grid;line-height:1.25;gap:.24rem}
+.outcomes span {font-weight:570}
+.outcomes strong {font-size:clamp(1.45rem,3.3vw,2rem);letter-spacing:-.04em}
+#pwin {color:var(--teal)}
+#ploss {color:var(--rust)}
+#takeaway {margin:1.3rem 0 0;max-width:76ch}
+.slider {display:flex;gap:1rem;align-items:center;margin-top:.45rem}
+input {flex:1;min-width:0;height:2.3rem;accent-color:var(--teal)}
+output {font-size:1.15rem;font-weight:680;text-align:right;min-width:5rem}
+#tail {font-weight:630;margin-top:.25rem}
+.scroll {max-height:15rem;overflow:auto}
+thead {background:#f9f7ef;position:sticky;top:0}
+button {color:white;background:var(--teal);border:none;font:600 .95rem/1.4 system-ui;padding:.8rem 1rem;cursor:pointer;border-radius:.3rem}
+button:hover {background:#174038}
+.guide {max-width:78ch;border-top:1px solid var(--rule);padding-top:1.5rem;margin-top:2rem}
+@media(max-width:850px) {form {grid-template-columns:1fr;gap:.65rem}}
+@media(max-width:560px) {
+  .outcomes {display:grid;gap:.5rem}
+  .outcomes div {display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+  .outcomes strong {font-size:1.18rem}
+  header,nav {gap:.65rem 1rem}
+  #summary {padding:1rem}
+}

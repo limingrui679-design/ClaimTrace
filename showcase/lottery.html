@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When reviewers break ties · ClaimTrace</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shift.css">
+  <link rel="stylesheet" href="lottery.css">
+  <script defer src="lottery.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">ClaimTrace</a>
+  <nav aria-label="Study"><a href="shift.html">Plan a shift</a><a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/comparisons/LOTTERY.md">Methods and checks</a></nav>
+</header>
+<main>
+  <h1>Who gets the last review slot?</h1>
+  <p class="lead">A review team has eight hours. Several records tie for the last few places. See how the order of those records changes which queue finds more high-impact declarations.</p>
+  <form aria-label="Compare queues">
+    <label>Federal AI records
+      <select id="sample">
+        <option value="0">Group 1 · 818</option>
+        <option value="1">Group 2 · 795</option>
+        <option value="2">Group 3 · 746</option>
+        <option value="3">Group 4 · 799</option>
+        <option value="total">All four · 3,158</option>
+        <option value="earlier">Three agencies · 674</option>
+      </select>
+    </label>
+    <label>Time budget
+      <select id="plan"><option value="Shared">Fit all three schedules</option><option value="Reserve">Also reserve ambiguous links</option></select>
+    </label>
+    <label>How ties are settled
+      <select id="order"><option value="common">One order for both queues</option><option value="separate">Shuffle each queue separately</option></select>
+    </label>
+  </form>
+  <article id="summary" aria-live="polite">
+    <h2 id="headline">Loading the comparison…</h2>
+    <p id="mix"></p>
+    <div class="stripes" aria-hidden="true"><div id="win"></div><div id="tie"></div><div id="loss"></div></div>
+    <div class="outcomes">
+      <div><span>Score leads</span><strong id="pwin"></strong></div>
+      <div><span>Same count</span><strong id="ptie"></strong></div>
+      <div><span>Influence leads</span><strong id="ploss"></strong></div>
+    </div>
+    <p id="takeaway"></p>
+  </article>
+  <div class="notes">
+    <section>
+      <h2>How large is the difference?</h2>
+      <p>Count high-impact records found by Score, then subtract the count for Influence. A negative gap favors Influence.</p>
+      <label for="gap">Minimum lead for Score</label>
+      <div class="slider"><input id="gap" type="range" min="1" max="10" value="1"><output for="gap" id="distance"></output></div>
+      <p id="tail" aria-live="polite"></p>
+      <details><summary>Every possible gap</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Probabilities by gap">
+          <table><thead><tr><th scope="col">Gap</th><th scope="col">Probability</th></tr></thead><tbody></tbody></table>
+        </div>
+      </details>
+    </section>
+    <section>
+      <h2>What changed in later files?</h2>
+      <p>DHS, EPA and NASA released updates for the same reporting year. We kept all 674 records in the comparison. Three of the 665 linked records changed status.</p>
+      <p id="panel"></p>
+      <button id="view" type="button">Compare the three agencies</button>
+    </section>
+  </div>
+  <section class="guide"><h2>Reading this comparison</h2>
+    <p>Score prioritizes the prescreening score. Influence favors answers that narrow uncertainty in a separate policy comparison. The bar measures only high-impact discoveries. Each group has eight agencies and gets its own shift. The three-agency panel reuses records from the four groups.</p>
+    <p>Every order of tied records is equally likely in this exercise. Actual review times are unknown. The probabilities describe these fixed records under that assumption. The 426 cases with missing federal declarations stay outside the comparison.</p>
+  </section>
+  <noscript><p>Open the methods link to read the results without JavaScript.</p></noscript>
+</main>
+<footer>
+  <a href="lottery.json">Download distributions</a>
+  <a href="revisions.html">Explore agency revisions</a>
+  <a href="https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory">Federal inventory</a>
+</footer>
+</body>
+</html>

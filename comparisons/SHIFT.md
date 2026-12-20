@@ -32,7 +32,7 @@ Retain the four disjoint groups of eight agencies in the prior release. Hide the
 | Also reserve a share | Score | 34.25 | 7.25 | 5.50–16.75 | 13.889 |
 | Also reserve a share | Influence | 38.50 | 3.50 | 3.25–12.50 | 10.481 |
 
-With the frozen key order, the common score plan found 1, 7, 17 and 5 high-impact declarations. The influence plan found 1, 2, 10 and 0. Changing which equally valuable records get a slot can change the apparent lead. The ranges allow any optimal subset for each priority separately. They describe tie sensitivity. A common tie order across rules can couple these choices.
+With the frozen key order, the common score plan found 1, 7, 17 and 5 high-impact declarations. The influence plan found 1, 2, 10 and 0. Changing which equally valuable records get a slot can change the apparent lead. The ranges allow any optimal subset for each priority separately. They describe tie sensitivity. A common tie order across rules can couple these choices. [Check the exact paired probabilities](LOTTERY.md) under one shared order or two independent shuffles.
 
 Review score is a prescreening priority. Influence is the absolute difference in a record's selection probabilities under the two original oversight policies. Adding the influence of unchecked records gives the remaining width of the policy contrast in expected cases. Maximizing influence narrows that range. It can leave more high-impact cases undiscovered.
 

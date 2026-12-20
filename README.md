@@ -14,6 +14,8 @@ Follow a published claim from the source data to a decision, then rerun it when 
 
 [Choose a plan and download its records](https://limingrui679-design.github.io/ClaimTrace/shift.html). A 48-record queue designed for an eight-hour shift could take 968 minutes under a different cost assumption. One fixed queue fits all three schedules with **40 checks**. Requiring a proportional share of ambiguous links leaves room for **35 checks, including four ambiguous records**. [Compare label yields and tied choices on 32 agencies](comparisons/SHIFT.md).
 
+[What if two records tie for the last slot?](https://limingrui679-design.github.io/ClaimTrace/lottery.html) Across four shifts, the score queue finds 30 high-impact declarations and the influence queue finds 13 with a fixed tie order. But in the first group the queues tie at one each. Under a common random order, Influence leads in 43.98% of orderings and Score in 20.94%. [Reproduce the paired comparison and later agency checks](comparisons/LOTTERY.md).
+
 ## Which revisions would a review queue catch?
 
 [Compare four rules in the inventory replay](https://limingrui679-design.github.io/ClaimTrace/revisions.html). Across six agencies, the first and last archived files share 1,446 matched cases. Comparing by row would raise 310 alerts, including 306 false alarms. Matching on case ID, title and office reveals six high-impact status changes.

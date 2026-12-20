@@ -26,6 +26,8 @@ jobs:
         run: python -B tools/federal_inventory/release_order.py --check
       - name: Check all schedules and certify queues under uncertain costs
         run: python -B tools/federal_inventory/shift.py --check
+      - name: Check paired tie orders and later workbook bounds
+        run: python -B tools/federal_inventory/lottery.py --check
       - name: Verify optimal missing-declaration follow-up
         run: |
           python -m unittest discover -s tools/federal_inventory -p 'test_verification_priority.py'
