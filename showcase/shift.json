@@ -1,0 +1,3895 @@
+{
+  "frame_sha256": "854623b7c6198e32dc783732009caab5c8518b155c90ffb483f66986da956835",
+  "limit": 480,
+  "tiers": [
+    "unmatched",
+    "linked",
+    "ambiguous"
+  ],
+  "prices": {
+    "Flat": [
+      10,
+      10,
+      10
+    ],
+    "Compare": [
+      8,
+      16,
+      24
+    ],
+    "Search": [
+      16,
+      8,
+      24
+    ]
+  },
+  "groups": [
+    {
+      "rows": 818,
+      "ambiguous": 9,
+      "agencies": 8,
+      "rules": {
+        "Influence": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.66401792,
+            "utility": 14171586037688,
+            "optimal_mixes": 1,
+            "selection_sha256": "d64c163bf93a929794920b964cca30860c76af74424ed7eba05e5a8844c885b3",
+            "found": 1,
+            "range": [
+              0,
+              18
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              19,
+              19,
+              1
+            ],
+            "checked": 39,
+            "minutes": {
+              "Flat": 390,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.67814507,
+            "utility": 14157458893389,
+            "optimal_mixes": 1,
+            "selection_sha256": "a0c3c3d53d7426fbd5fba499024e78ee0c1f9fc5c8a632fcc367542748057eda",
+            "found": 1,
+            "range": [
+              0,
+              17
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              4,
+              16,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 288,
+              "Search": 192
+            },
+            "width": 10.94656081,
+            "utility": 13889043151708,
+            "optimal_mixes": 28,
+            "selection_sha256": "857445c4421d697784085462fc208144c2dc175f200888114ae7c305a4f54111",
+            "found": 0,
+            "range": [
+              0,
+              6
+            ]
+          },
+          "Flat": {
+            "counts": [
+              23,
+              25,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 584,
+              "Search": 568
+            },
+            "width": 10.55100077,
+            "utility": 14284603192080,
+            "optimal_mixes": 252,
+            "selection_sha256": "1e892d7a6ed74b12420a374fb38061ab1ef07f94748bdea557c7744340d4afbd",
+            "found": 1,
+            "range": [
+              0,
+              21
+            ]
+          },
+          "Compare": {
+            "counts": [
+              32,
+              14,
+              0
+            ],
+            "checked": 46,
+            "minutes": {
+              "Flat": 460,
+              "Compare": 480,
+              "Search": 624
+            },
+            "width": 10.57925506,
+            "utility": 14256348903482,
+            "optimal_mixes": 1,
+            "selection_sha256": "1903d19f47ef808752bb77d2cc03526e5c2f3516ae2d38674dcdad7ade4450e3",
+            "found": 1,
+            "range": [
+              0,
+              12
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 10.38147504,
+            "utility": 14454128923668,
+            "optimal_mixes": 1,
+            "selection_sha256": "19c500443591c7df4fdeecec03c9869d544d673608e3a9aade21a48345036f17",
+            "found": 4,
+            "range": [
+              0,
+              9
+            ]
+          }
+        },
+        "Score": {
+          "Shared": {
+            "counts": [
+              0,
+              30,
+              0
+            ],
+            "checked": 30,
+            "minutes": {
+              "Flat": 300,
+              "Compare": 480,
+              "Search": 240
+            },
+            "width": 12.01719653,
+            "utility": 175,
+            "optimal_mixes": 1,
+            "selection_sha256": "f518e9f10a3943396e28663b38842bacda8362717f77764e166ac77443fa4802",
+            "found": 1,
+            "range": [
+              1,
+              1
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              1,
+              28,
+              1
+            ],
+            "checked": 30,
+            "minutes": {
+              "Flat": 300,
+              "Compare": 480,
+              "Search": 264
+            },
+            "width": 13.96151208,
+            "utility": 168,
+            "optimal_mixes": 1,
+            "selection_sha256": "305a66de8ea74a7a72fc45b9df26d81434371dc1e7d389345106949f2493a53d",
+            "found": 1,
+            "range": [
+              1,
+              2
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              0,
+              20,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 320,
+              "Search": 160
+            },
+            "width": 21.87757333,
+            "utility": 120,
+            "optimal_mixes": 1,
+            "selection_sha256": "c794c84ed11e22a5de6c522175e3e464527126fbadae99a136f7807e7b982378",
+            "found": 1,
+            "range": [
+              0,
+              1
+            ]
+          },
+          "Flat": {
+            "counts": [
+              0,
+              48,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 768,
+              "Search": 384
+            },
+            "width": 10.79342856,
+            "utility": 236,
+            "optimal_mixes": 1,
+            "selection_sha256": "2bbb8357fc69284e31957350891313394d47b49c243a06561b623efc96ed786e",
+            "found": 1,
+            "range": [
+              1,
+              2
+            ]
+          },
+          "Compare": {
+            "counts": [
+              0,
+              30,
+              0
+            ],
+            "checked": 30,
+            "minutes": {
+              "Flat": 300,
+              "Compare": 480,
+              "Search": 240
+            },
+            "width": 12.01719653,
+            "utility": 175,
+            "optimal_mixes": 1,
+            "selection_sha256": "f518e9f10a3943396e28663b38842bacda8362717f77764e166ac77443fa4802",
+            "found": 1,
+            "range": [
+              1,
+              1
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 10.62493298,
+            "utility": 272,
+            "optimal_mixes": 1,
+            "selection_sha256": "97e7b32cacb9a41e87ec9429b532d9c9542626bb6d8b7928b50a302196347280",
+            "found": 1,
+            "range": [
+              1,
+              2
+            ]
+          }
+        }
+      },
+      "Shared": {
+        "overlap": 13
+      },
+      "Reserve": {
+        "overlap": 11
+      }
+    },
+    {
+      "rows": 795,
+      "ambiguous": 2,
+      "agencies": 8,
+      "rules": {
+        "Influence": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.5086249,
+            "utility": 9339251756908,
+            "optimal_mixes": 1,
+            "selection_sha256": "abe3d18bc26ea9356a1f2bebd523fae1e8660eb5eb28f5cd97b6e1ae7f19d854",
+            "found": 2,
+            "range": [
+              2,
+              3
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              19,
+              19,
+              1
+            ],
+            "checked": 39,
+            "minutes": {
+              "Flat": 390,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.52518132,
+            "utility": 9322695328633,
+            "optimal_mixes": 1,
+            "selection_sha256": "cc6087d309a4f3a263256e58960f43f93f730aef4c7c01edbf8ce5946f2b83bc",
+            "found": 3,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              11,
+              9,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 232,
+              "Search": 248
+            },
+            "width": 10.80130782,
+            "utility": 9046568830088,
+            "optimal_mixes": 12,
+            "selection_sha256": "6380e42dc3145fb731dd03e92fcf12e7d621d58f1ea46946307da3ff0cb1d55b",
+            "found": 2,
+            "range": [
+              2,
+              3
+            ]
+          },
+          "Flat": {
+            "counts": [
+              38,
+              10,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 464,
+              "Search": 688
+            },
+            "width": 10.39155172,
+            "utility": 9456324927636,
+            "optimal_mixes": 18,
+            "selection_sha256": "298d5a244cc3106864c274a2d2afcb368ee37c3139043dbc011e268bc44d6780",
+            "found": 2,
+            "range": [
+              2,
+              3
+            ]
+          },
+          "Compare": {
+            "counts": [
+              42,
+              9,
+              0
+            ],
+            "checked": 51,
+            "minutes": {
+              "Flat": 510,
+              "Compare": 480,
+              "Search": 744
+            },
+            "width": 10.34764929,
+            "utility": 9500227366659,
+            "optimal_mixes": 1,
+            "selection_sha256": "b9fbd0becc2b1c99816e81354cc8bb6e2d1ef7ff36e5f7aa3e9b0b226a74fe4c",
+            "found": 2,
+            "range": [
+              2,
+              3
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 10.23318004,
+            "utility": 9614696614300,
+            "optimal_mixes": 1,
+            "selection_sha256": "23243a778ab1f19846877d0cfdec39d158e3db447c3e3d116bfa727a5b352ba7",
+            "found": 2,
+            "range": [
+              2,
+              2
+            ]
+          }
+        },
+        "Score": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.58696424,
+            "utility": 135,
+            "optimal_mixes": 1,
+            "selection_sha256": "dfec7859a2d6b9396a689aaa6f0ae3db535025d82eb8418219dc04fdbf2037d2",
+            "found": 7,
+            "range": [
+              3,
+              24
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              19,
+              19,
+              1
+            ],
+            "checked": 39,
+            "minutes": {
+              "Flat": 390,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.60159839,
+            "utility": 131,
+            "optimal_mixes": 1,
+            "selection_sha256": "0a4ef227c375d01bf7d6ac547264b2ea12a2927875048c592ecf25bdeba2142f",
+            "found": 7,
+            "range": [
+              3,
+              24
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              0,
+              20,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 320,
+              "Search": 160
+            },
+            "width": 10.84646137,
+            "utility": 95,
+            "optimal_mixes": 1,
+            "selection_sha256": "e01284ef6ea54a75aca3f4f0e6d8b654bb819ba5a72cb5d9cae0222856987917",
+            "found": 4,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "Flat": {
+            "counts": [
+              9,
+              39,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 696,
+              "Search": 456
+            },
+            "width": 10.47384136,
+            "utility": 169,
+            "optimal_mixes": 33,
+            "selection_sha256": "bc55fe531715b804bcc6fe3ce74586eebba975892da9504db2f72f3fd60e25f2",
+            "found": 10,
+            "range": [
+              8,
+              19
+            ]
+          },
+          "Compare": {
+            "counts": [
+              42,
+              9,
+              0
+            ],
+            "checked": 51,
+            "minutes": {
+              "Flat": 510,
+              "Compare": 480,
+              "Search": 744
+            },
+            "width": 12.39062516,
+            "utility": 135,
+            "optimal_mixes": 1,
+            "selection_sha256": "19230bcb9fde28f5d33866c0cdf9ead52c4b394eadce2a86bd7656625b07ae6d",
+            "found": 10,
+            "range": [
+              1,
+              21
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 10.30663919,
+            "utility": 185,
+            "optimal_mixes": 1,
+            "selection_sha256": "fa6f5a5e87f1b322e726c9f067145d6eadc3eafb72c7f30d1e86bd196060bc92",
+            "found": 11,
+            "range": [
+              8,
+              16
+            ]
+          }
+        }
+      },
+      "Shared": {
+        "overlap": 9
+      },
+      "Reserve": {
+        "overlap": 10
+      }
+    },
+    {
+      "rows": 746,
+      "ambiguous": 1,
+      "agencies": 8,
+      "rules": {
+        "Influence": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.227312,
+            "utility": 20041189744096,
+            "optimal_mixes": 1,
+            "selection_sha256": "2fde49a46a9828c9b77d5f5d8511c2a60d2e785eb32d6eed23d089b5cb62d47b",
+            "found": 10,
+            "range": [
+              10,
+              10
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              17,
+              20,
+              1
+            ],
+            "checked": 38,
+            "minutes": {
+              "Flat": 380,
+              "Compare": 480,
+              "Search": 456
+            },
+            "width": 10.26196534,
+            "utility": 20006536400589,
+            "optimal_mixes": 1,
+            "selection_sha256": "c57c90fd9ffafd271e4bfe06b7ab5c8e3c15c72ce8fd3e7a840683127b4f795f",
+            "found": 10,
+            "range": [
+              10,
+              10
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              0,
+              20,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 320,
+              "Search": 160
+            },
+            "width": 10.55251525,
+            "utility": 19715986492056,
+            "optimal_mixes": 1,
+            "selection_sha256": "3c6b2bfe4b494a9e030d90dc977fb950b970e6267dca487db153c96e1323b32c",
+            "found": 10,
+            "range": [
+              10,
+              10
+            ]
+          },
+          "Flat": {
+            "counts": [
+              28,
+              20,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 544,
+              "Search": 608
+            },
+            "width": 10.0972307,
+            "utility": 20171271044912,
+            "optimal_mixes": 7,
+            "selection_sha256": "5df3f5dce909b40e82b8816297c81e37f8756159f7c5189b8a06370639f7118d",
+            "found": 10,
+            "range": [
+              10,
+              10
+            ]
+          },
+          "Compare": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.227312,
+            "utility": 20041189744096,
+            "optimal_mixes": 1,
+            "selection_sha256": "2fde49a46a9828c9b77d5f5d8511c2a60d2e785eb32d6eed23d089b5cb62d47b",
+            "found": 10,
+            "range": [
+              10,
+              10
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 9.97199973,
+            "utility": 20296502013138,
+            "optimal_mixes": 1,
+            "selection_sha256": "f3b608881d2eb3d019a35bdaa5a7ee8744ca8ec9da8c9ed234d131f1e146e64a",
+            "found": 33,
+            "range": [
+              10,
+              44
+            ]
+          }
+        },
+        "Score": {
+          "Shared": {
+            "counts": [
+              0,
+              30,
+              0
+            ],
+            "checked": 30,
+            "minutes": {
+              "Flat": 300,
+              "Compare": 480,
+              "Search": 240
+            },
+            "width": 18.43887889,
+            "utility": 188,
+            "optimal_mixes": 1,
+            "selection_sha256": "45c882374954d9b75090a29d0c69e3d2de004a0ed5fa85ec158677a2b0a65a8d",
+            "found": 17,
+            "range": [
+              16,
+              18
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              1,
+              28,
+              1
+            ],
+            "checked": 30,
+            "minutes": {
+              "Flat": 300,
+              "Compare": 480,
+              "Search": 264
+            },
+            "width": 20.38008249,
+            "utility": 181,
+            "optimal_mixes": 1,
+            "selection_sha256": "751c97525b44c356d2ee75f088664112ee022d9e79acd7d156d89ca838452943",
+            "found": 16,
+            "range": [
+              16,
+              17
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              0,
+              20,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 320,
+              "Search": 160
+            },
+            "width": 28.29691083,
+            "utility": 130,
+            "optimal_mixes": 1,
+            "selection_sha256": "7aec1829261a6adf6b01cedc0243f1949d0a98c17dfc289e99fffb2bc5fb0713",
+            "found": 11,
+            "range": [
+              8,
+              16
+            ]
+          },
+          "Flat": {
+            "counts": [
+              0,
+              48,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 768,
+              "Search": 384
+            },
+            "width": 10.41116641,
+            "utility": 268,
+            "optimal_mixes": 1,
+            "selection_sha256": "6a4f5bcb9bb752e0570396d6e9a5cce88562983e15b1ed8960fd1e3fe8d5fe79",
+            "found": 19,
+            "range": [
+              19,
+              20
+            ]
+          },
+          "Compare": {
+            "counts": [
+              0,
+              30,
+              0
+            ],
+            "checked": 30,
+            "minutes": {
+              "Flat": 300,
+              "Compare": 480,
+              "Search": 240
+            },
+            "width": 18.43887889,
+            "utility": 188,
+            "optimal_mixes": 1,
+            "selection_sha256": "45c882374954d9b75090a29d0c69e3d2de004a0ed5fa85ec158677a2b0a65a8d",
+            "found": 17,
+            "range": [
+              16,
+              18
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 10.24109887,
+            "utility": 311,
+            "optimal_mixes": 1,
+            "selection_sha256": "9436162ba6db8d3dd001e3f025b68f1c429578d1a2664b1f75acaeb719e4f6ef",
+            "found": 23,
+            "range": [
+              20,
+              25
+            ]
+          }
+        }
+      },
+      "Shared": {
+        "overlap": 12
+      },
+      "Reserve": {
+        "overlap": 12
+      }
+    },
+    {
+      "rows": 799,
+      "ambiguous": 41,
+      "agencies": 8,
+      "rules": {
+        "Influence": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.42954843,
+            "utility": 6418268870868,
+            "optimal_mixes": 1,
+            "selection_sha256": "5a74e93168edb6fbbef0a5e2ce0512912b7bd003a9fc6b8bc9f1b2e059211e9f",
+            "found": 0,
+            "range": [
+              0,
+              20
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              18,
+              18,
+              2
+            ],
+            "checked": 38,
+            "minutes": {
+              "Flat": 380,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.45922202,
+            "utility": 6388595280364,
+            "optimal_mixes": 1,
+            "selection_sha256": "d9ff1cd8cd3aaecb037ed37237102478683884adf6cee4558e8dac15d5808c31",
+            "found": 0,
+            "range": [
+              0,
+              19
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              13,
+              7,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 216,
+              "Search": 264
+            },
+            "width": 10.72628433,
+            "utility": 6121532965828,
+            "optimal_mixes": 120,
+            "selection_sha256": "0bbe1d13ba88b9abbbd8c498cdec17ac000f3e70f85dc78713fb5dff8d9a72d6",
+            "found": 0,
+            "range": [
+              0,
+              14
+            ]
+          },
+          "Flat": {
+            "counts": [
+              32,
+              10,
+              6
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 560,
+              "Search": 736
+            },
+            "width": 10.31085407,
+            "utility": 6536963232884,
+            "optimal_mixes": 540,
+            "selection_sha256": "b88fb110434da6d0ff907168d3927c155e57f7fd40a79445013a079d9ce8b97f",
+            "found": 1,
+            "range": [
+              0,
+              29
+            ]
+          },
+          "Compare": {
+            "counts": [
+              48,
+              6,
+              0
+            ],
+            "checked": 54,
+            "minutes": {
+              "Flat": 540,
+              "Compare": 480,
+              "Search": 816
+            },
+            "width": 10.22183329,
+            "utility": 6625984004396,
+            "optimal_mixes": 1,
+            "selection_sha256": "77acdb5447d319bfe049b462084d69adbebe775c2f41ee9eb52af9d5be3d72fa",
+            "found": 3,
+            "range": [
+              0,
+              28
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 10.13281252,
+            "utility": 6715004775908,
+            "optimal_mixes": 1,
+            "selection_sha256": "377f3f5d0bf4b8dcbc95227060e9a3755afa93d6db9430f33e45ee58611de084",
+            "found": 0,
+            "range": [
+              0,
+              0
+            ]
+          }
+        },
+        "Score": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.58332031,
+            "utility": 147,
+            "optimal_mixes": 1,
+            "selection_sha256": "ca47d372045a0408c7c38b1aefb839a2a9bb84083930c2074b1439ce0ae8e307",
+            "found": 5,
+            "range": [
+              2,
+              24
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              18,
+              18,
+              2
+            ],
+            "checked": 38,
+            "minutes": {
+              "Flat": 380,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 10.61228425,
+            "utility": 139,
+            "optimal_mixes": 1,
+            "selection_sha256": "fbec7882b3c561ac3f2a0e40d380ab5ad2b34646d56f3084e0a0314a94353259",
+            "found": 5,
+            "range": [
+              2,
+              24
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              0,
+              20,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 320,
+              "Search": 160
+            },
+            "width": 10.86632585,
+            "utility": 107,
+            "optimal_mixes": 1,
+            "selection_sha256": "90efe4731f5bc7ccaa9e0a7b53acc0000427ae4bdd23163fb89ba85ee072a2e5",
+            "found": 3,
+            "range": [
+              2,
+              4
+            ]
+          },
+          "Flat": {
+            "counts": [
+              0,
+              48,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 768,
+              "Search": 384
+            },
+            "width": 10.46849309,
+            "utility": 219,
+            "optimal_mixes": 1,
+            "selection_sha256": "bd2ad7023192cbe8a575e624dc73b06a4a46826da1eb1ed148ad3ea3602e33b9",
+            "found": 4,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "Compare": {
+            "counts": [
+              30,
+              15,
+              0
+            ],
+            "checked": 45,
+            "minutes": {
+              "Flat": 450,
+              "Compare": 480,
+              "Search": 600
+            },
+            "width": 10.51513243,
+            "utility": 147,
+            "optimal_mixes": 1,
+            "selection_sha256": "ea2c603cb2889fae3ffb1c56989698e2ffaf3ca96faaf7a17458f3ca8e1f1b8f",
+            "found": 5,
+            "range": [
+              2,
+              32
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 10.30927298,
+            "utility": 256,
+            "optimal_mixes": 1,
+            "selection_sha256": "cf65e87248f125f33cb58fe941820041e2365842f1a7b6015bcb138a32c3a614",
+            "found": 9,
+            "range": [
+              4,
+              13
+            ]
+          }
+        }
+      },
+      "Shared": {
+        "overlap": 15
+      },
+      "Reserve": {
+        "overlap": 15
+      }
+    },
+    {
+      "rows": 426,
+      "ambiguous": 48,
+      "agencies": 9,
+      "rules": {
+        "Influence": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 5.24621594,
+            "utility": 1536831483362,
+            "optimal_mixes": 1,
+            "selection_sha256": "5b0da5a641265fb1bac1664133264d0f0f107394b5211674f11b1c32c0d9678e",
+            "selection": [
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04b607bd504cf9bd768a68ff",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0b7d2852e89662f64906a5f5",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0bb08b63ac6342fbd1f4ac84",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "112b4cc931ead8a3589a1fca",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1678956f1102cd76902d84be",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "16cae28fe5880464486054a6",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "19d1ab949791434df86896cc",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1b67b1ff3cc4cf6b01407ae0",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f233dfad6d33cdb9dbdf281",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f267b5bb7465ba37da9fcfc",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "233d7ec40cf3545c7d765a5a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "2445da926ef4d6249f49d047",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "24e24e19e1cb3acbe9c31603",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "250c02b67df6489524f95c33",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "2609701b95cf240b57d15ecd",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "266720d274d017aef6752a5e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "266e4c09eacf9e3db29b2ea9",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "2a4874ad3475b59e851bf1b0",
+                "agency": "CFTC",
+                "link": "linked"
+              },
+              {
+                "key": "3c78bf76f2c3c6d5a4e0c0e8",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "3e9b42610c79fb8fc3551f24",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "3ffa784b1a5a33bf8df24913",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "502c97dd6ff036e735c714a3",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "55c21e10f8a529472c15517b",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "599c7791a3393de7c1079053",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "5ea66e9bf881880992547492",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "61794ee3777019245cb8ab87",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "65a9b61ff7010fb7f352f8d4",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "6886492a9353ada4dad5a95c",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "6d4c67e3d0d05d82e75c9309",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              }
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              17,
+              14,
+              4
+            ],
+            "checked": 35,
+            "minutes": {
+              "Flat": 350,
+              "Compare": 456,
+              "Search": 480
+            },
+            "width": 5.31685166,
+            "utility": 1466195761867,
+            "optimal_mixes": 5,
+            "selection_sha256": "23d8afa168c4a63643bdbf1eab134aa8c917760cb2fce475b90d7ccad9f79097",
+            "selection": [
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04b607bd504cf9bd768a68ff",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0b7d2852e89662f64906a5f5",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0bb08b63ac6342fbd1f4ac84",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "112b4cc931ead8a3589a1fca",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1678956f1102cd76902d84be",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "16cae28fe5880464486054a6",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "19d1ab949791434df86896cc",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1b67b1ff3cc4cf6b01407ae0",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f233dfad6d33cdb9dbdf281",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f267b5bb7465ba37da9fcfc",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "2025-1481-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1484-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1485-671d41d52d555e13e3c07663",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1486-2adc89f8ae6b19cbab576c79",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "233d7ec40cf3545c7d765a5a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "2445da926ef4d6249f49d047",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "250c02b67df6489524f95c33",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "266e4c09eacf9e3db29b2ea9",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "2a4874ad3475b59e851bf1b0",
+                "agency": "CFTC",
+                "link": "linked"
+              },
+              {
+                "key": "3c78bf76f2c3c6d5a4e0c0e8",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "3e9b42610c79fb8fc3551f24",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "3ffa784b1a5a33bf8df24913",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "502c97dd6ff036e735c714a3",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "55c21e10f8a529472c15517b",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              }
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              15,
+              4,
+              1
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 208,
+              "Search": 296
+            },
+            "width": 5.52875883,
+            "utility": 1254288597382,
+            "optimal_mixes": 210,
+            "selection_sha256": "c7c2560dd297a0fc4da9851d87197d2cac7fbc798d1bc088b43bfeb36e4b0577",
+            "selection": [
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04b607bd504cf9bd768a68ff",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0b7d2852e89662f64906a5f5",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0bb08b63ac6342fbd1f4ac84",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "112b4cc931ead8a3589a1fca",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1678956f1102cd76902d84be",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "16cae28fe5880464486054a6",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "19d1ab949791434df86896cc",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1b67b1ff3cc4cf6b01407ae0",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f233dfad6d33cdb9dbdf281",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f267b5bb7465ba37da9fcfc",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "2025-1481-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              }
+            ]
+          },
+          "Flat": {
+            "counts": [
+              15,
+              4,
+              29
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 880,
+              "Search": 968
+            },
+            "width": 5.13319879,
+            "utility": 1649848637754,
+            "optimal_mixes": 1155,
+            "selection_sha256": "a4eb3fcd451e3dd5ee009dd9c95488f0c0eb921d2ae2fa534185feaeeef18276",
+            "selection": [
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04b607bd504cf9bd768a68ff",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0b7d2852e89662f64906a5f5",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0bb08b63ac6342fbd1f4ac84",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "112b4cc931ead8a3589a1fca",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1678956f1102cd76902d84be",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "16cae28fe5880464486054a6",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "19d1ab949791434df86896cc",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1b67b1ff3cc4cf6b01407ae0",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f233dfad6d33cdb9dbdf281",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f267b5bb7465ba37da9fcfc",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "2025-1481-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1484-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1485-671d41d52d555e13e3c07663",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1486-2adc89f8ae6b19cbab576c79",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1487-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1488-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1490-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1491-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1492-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1493-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1494-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1495-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1496-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1497-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1498-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1499-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1500-2adc89f8ae6b19cbab576c79",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1501-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1504-9187b35c6fe2d414e2438dea",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1505-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1506-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1507-9187b35c6fe2d414e2438dea",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1508-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1509-671d41d52d555e13e3c07663",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1510-2adc89f8ae6b19cbab576c79",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1511-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1512-9187b35c6fe2d414e2438dea",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1514-2adc89f8ae6b19cbab576c79",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1515-2adc89f8ae6b19cbab576c79",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              }
+            ]
+          },
+          "Compare": {
+            "counts": [
+              58,
+              1,
+              0
+            ],
+            "checked": 59,
+            "minutes": {
+              "Flat": 590,
+              "Compare": 480,
+              "Search": 936
+            },
+            "width": 4.9778002,
+            "utility": 1805247225043,
+            "optimal_mixes": 1,
+            "selection_sha256": "9529da678896b9b7134134f5358238ed9cb4cef7882019301afe2a9648a34791",
+            "selection": [
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0b7d2852e89662f64906a5f5",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0bb08b63ac6342fbd1f4ac84",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "112b4cc931ead8a3589a1fca",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1678956f1102cd76902d84be",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "16cae28fe5880464486054a6",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "19d1ab949791434df86896cc",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1b67b1ff3cc4cf6b01407ae0",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f233dfad6d33cdb9dbdf281",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "233d7ec40cf3545c7d765a5a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "2445da926ef4d6249f49d047",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "24e24e19e1cb3acbe9c31603",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "2609701b95cf240b57d15ecd",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "266720d274d017aef6752a5e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "2832c8afbfe7654ee55192a3",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "2bd675478c62472d9a0f4f8a",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "32d4bcd8cf2405d36cb2c3f3",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "33fda58d568fb88c83760699",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3b172a6895696a584265a0f5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fb160042a20828c28b25c3f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fea340e561d6399a9877271",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "41a4039cba62ce3ae03761ad",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "46a07f5d7d93fa2cd4e3043b",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "4a660ca7238b09808f6c131d",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "4ad0137b124dc9a7af39b6a9",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "4ff6a2668e7e6ac9ce0e46f9",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "5328f40126642164e476a5e9",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "5400b4534fb541438f39fec5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "5441547dbd7831df0e8f529f",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "567b39488bc221b442c88fa8",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "56b6bb7f6a69a75780ccec9a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "56fb4afff03a7e54a4793b25",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "5947d13546040636372a6a5b",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "63d0a43fb8bb99ca26e4f55f",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "64d90a1e9445b49e381f0912",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "650b35452bd3a2097bbe9492",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "67381d5caafdc07b015d4e55",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "674c4a35a17c33d0b6a008f3",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "6a81eb4fa6b36da27e0468f6",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "6a85186ef974c278993ff878",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "73e59dac61b8293b1765d16d",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "7e3c39d7411294c83a556b19",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "7e49ea8e634bac512ed88003",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "804aa0fe7efd8d92ce12de7e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "836bfc6df68596566bad3ffc",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "87ca1977bef6e7d1c966943f",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "8c8eb16a3466f325c0ba386e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "8d25ef02bc8a458f873c1560",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "8d90417aad8451803be75fd5",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "92cdecd0d3bdd66563c587d9",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "967d5272d007033c42187521",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "9ae5f18f214ea2c60925636c",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              }
+            ]
+          },
+          "Search": {
+            "counts": [
+              0,
+              60,
+              0
+            ],
+            "checked": 60,
+            "minutes": {
+              "Flat": 600,
+              "Compare": 960,
+              "Search": 480
+            },
+            "width": 4.97580919,
+            "utility": 1807238238324,
+            "optimal_mixes": 1,
+            "selection_sha256": "34ad61505449d23d42f38cd803a62d2a3e602bebc46eede595d21ec0c4f82f94",
+            "selection": [
+              {
+                "key": "04b607bd504cf9bd768a68ff",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "05ac70330a12497823df2701",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "05e85b2c63d17bbf8793d526",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "072f762f42cbcf9429879f8e",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "09cfe2d34061e7ddcf956a53",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "1f267b5bb7465ba37da9fcfc",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "1ff78a35012e8579718112c5",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "250c02b67df6489524f95c33",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "266e4c09eacf9e3db29b2ea9",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "2a4874ad3475b59e851bf1b0",
+                "agency": "CFTC",
+                "link": "linked"
+              },
+              {
+                "key": "33c8886342dbcec5ff104cf2",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "3c78bf76f2c3c6d5a4e0c0e8",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "3e97fce5297831e4e54909af",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "3e9b42610c79fb8fc3551f24",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "3fb255d229a1f1827f7bb6eb",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "3ffa784b1a5a33bf8df24913",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "4803d716c4189464c2259fdf",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "502c97dd6ff036e735c714a3",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "55c21e10f8a529472c15517b",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "599c7791a3393de7c1079053",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "5c022b446b057afac43f762a",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "5ea66e9bf881880992547492",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "61794ee3777019245cb8ab87",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "64f13bc2dc06b48edfbac482",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "65a9b61ff7010fb7f352f8d4",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "6886492a9353ada4dad5a95c",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "694c5f791ef813aafb60b4c2",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "6d4c67e3d0d05d82e75c9309",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "6ff603540559f5d303359192",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "72b6e832329db818223a7e00",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "7346814b334246aeee9e73fc",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "7425a08137f211dd15ce0945",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "873ba1909682b72b252a5ade",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "8c814737e3f5cd302251b1e4",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "90358b18edad415fc80a69af",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "93388eecea224d5e76d0973e",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "9896af459cf3eaf61e631f37",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "9b95319852a3f4f4434a7893",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "a3a53b8d779812bdda70aca8",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "a66fe60c0346ad06ad9d6412",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "a6a112ccc3902014aa690e33",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a80b1f41a3f5dc312d362f82",
+                "agency": "ED",
+                "link": "linked"
+              },
+              {
+                "key": "af218fbf3caf89adfd9851d8",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "b6d87f4f3e2c9dc5c0e4607a",
+                "agency": "CFTC",
+                "link": "linked"
+              },
+              {
+                "key": "be27296acece4efe321f6911",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "bf53493ad540c1c079fd3256",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "c8b71e637034a4f721f13cd9",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "cc2af0c3522a3c1a40f238f2",
+                "agency": "CFTC",
+                "link": "linked"
+              },
+              {
+                "key": "d625824cee1615645f4a8a3d",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "d81c35f8bcb8528da301d519",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "d9e103e1de7cded6a2eb8092",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "da10e2d215f00b6377b0de14",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "e90736892363b33adcd2f889",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "ea8d7fcd7c6cdb084b95b645",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "fe456e3ea43aa69057ad348e",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "ff582d618063621973bc1a8a",
+                "agency": "NSF",
+                "link": "linked"
+              }
+            ]
+          }
+        },
+        "Score": {
+          "Shared": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 5.30542144,
+            "utility": 96,
+            "optimal_mixes": 1,
+            "selection_sha256": "1622663a3ccab9ef4703f6d452ecd8f3b18eb2985c2d7385eebe6938d4593ad7",
+            "selection": [
+              {
+                "key": "002d6d88467134ea59c6274a",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0354b4c3e306d3fef512a45e",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "06c9074f9bc57ca89e5dcc8c",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "20d9b0a9cdfef1c9b4ae0f75",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "2d1523f6fea57625f72937f5",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "33fda58d568fb88c83760699",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fb160042a20828c28b25c3f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "4fed06d563d5fc81401aa8ff",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "5947d13546040636372a6a5b",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "599c7791a3393de7c1079053",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "61794ee3777019245cb8ab87",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "694c5f791ef813aafb60b4c2",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "73e59dac61b8293b1765d16d",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "804aa0fe7efd8d92ce12de7e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "8c814737e3f5cd302251b1e4",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "9aa9b1c7626d7a328d80800c",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a3a53b8d779812bdda70aca8",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "a6a112ccc3902014aa690e33",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a99b1007274ea2f4d8bd2ef4",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "b6d87f4f3e2c9dc5c0e4607a",
+                "agency": "CFTC",
+                "link": "linked"
+              },
+              {
+                "key": "bdd96138e7880e6314a77f11",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "be27296acece4efe321f6911",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "c4bdc33b0308b08ec2a33f4a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "c76f0641d480049eb97bb818",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d0aac646f6b2561f75a38061",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d81c35f8bcb8528da301d519",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "da10e2d215f00b6377b0de14",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "e90736892363b33adcd2f889",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "ff582d618063621973bc1a8a",
+                "agency": "NSF",
+                "link": "linked"
+              }
+            ]
+          },
+          "Reserve": {
+            "counts": [
+              14,
+              17,
+              4
+            ],
+            "checked": 35,
+            "minutes": {
+              "Flat": 350,
+              "Compare": 480,
+              "Search": 456
+            },
+            "width": 5.37403447,
+            "utility": 89,
+            "optimal_mixes": 1,
+            "selection_sha256": "ca7ffff5d0527fa4dbf48029b067166111355a9baf76ac27972b03d5d399e5f8",
+            "selection": [
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "2025-1481-091548488f2125b8795fded3",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1484-45b47d240cd51991f30f1f15",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1485-671d41d52d555e13e3c07663",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "2025-1486-2adc89f8ae6b19cbab576c79",
+                "agency": "ED",
+                "link": "ambiguous"
+              },
+              {
+                "key": "20d9b0a9cdfef1c9b4ae0f75",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "2d1523f6fea57625f72937f5",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "33fda58d568fb88c83760699",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fb160042a20828c28b25c3f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "4fed06d563d5fc81401aa8ff",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "5947d13546040636372a6a5b",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "599c7791a3393de7c1079053",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "61794ee3777019245cb8ab87",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "694c5f791ef813aafb60b4c2",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "73e59dac61b8293b1765d16d",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "804aa0fe7efd8d92ce12de7e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "8c814737e3f5cd302251b1e4",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "9aa9b1c7626d7a328d80800c",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a3a53b8d779812bdda70aca8",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "a6a112ccc3902014aa690e33",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a99b1007274ea2f4d8bd2ef4",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "bdd96138e7880e6314a77f11",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "be27296acece4efe321f6911",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "c4bdc33b0308b08ec2a33f4a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "c76f0641d480049eb97bb818",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d0aac646f6b2561f75a38061",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d81c35f8bcb8528da301d519",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "da10e2d215f00b6377b0de14",
+                "agency": "NSF",
+                "link": "linked"
+              }
+            ]
+          },
+          "Blanket": {
+            "counts": [
+              8,
+              12,
+              0
+            ],
+            "checked": 20,
+            "minutes": {
+              "Flat": 200,
+              "Compare": 256,
+              "Search": 224
+            },
+            "width": 5.58594164,
+            "utility": 63,
+            "optimal_mixes": 13,
+            "selection_sha256": "205e054568c9da152ea5e62e7b2eafad526e1f904f4a4a467addcfd25be8fa81",
+            "selection": [
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "20d9b0a9cdfef1c9b4ae0f75",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "2d1523f6fea57625f72937f5",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "33fda58d568fb88c83760699",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fb160042a20828c28b25c3f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "4fed06d563d5fc81401aa8ff",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "5947d13546040636372a6a5b",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "599c7791a3393de7c1079053",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "61794ee3777019245cb8ab87",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "694c5f791ef813aafb60b4c2",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "73e59dac61b8293b1765d16d",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "9aa9b1c7626d7a328d80800c",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a3a53b8d779812bdda70aca8",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              }
+            ]
+          },
+          "Flat": {
+            "counts": [
+              29,
+              19,
+              0
+            ],
+            "checked": 48,
+            "minutes": {
+              "Flat": 480,
+              "Compare": 536,
+              "Search": 616
+            },
+            "width": 5.19712389,
+            "utility": 104,
+            "optimal_mixes": 31,
+            "selection_sha256": "d1ef626fcc860e44a13c6cf598fc846224b724bb0ff2dc06f47940f10ef095fa",
+            "selection": [
+              {
+                "key": "002d6d88467134ea59c6274a",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0354b4c3e306d3fef512a45e",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "06c9074f9bc57ca89e5dcc8c",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "09c3646f7d046f038a7eb550",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0a517408551be809aa92d0db",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0a7c1b0b584239a2692d2c38",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0a81a50184cc60c361d6750b",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0b7d2852e89662f64906a5f5",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0bb08b63ac6342fbd1f4ac84",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "0cd27e8496998b43e4a894c1",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0e7ed7d4cc1f7ba712a899a1",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "112a0a53830ae13d9b1a5944",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "20d9b0a9cdfef1c9b4ae0f75",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "2d1523f6fea57625f72937f5",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "33fda58d568fb88c83760699",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fb160042a20828c28b25c3f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "4fed06d563d5fc81401aa8ff",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "5947d13546040636372a6a5b",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "599c7791a3393de7c1079053",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "61794ee3777019245cb8ab87",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "694c5f791ef813aafb60b4c2",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "73e59dac61b8293b1765d16d",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "804aa0fe7efd8d92ce12de7e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "8c814737e3f5cd302251b1e4",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "9aa9b1c7626d7a328d80800c",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a3a53b8d779812bdda70aca8",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "a6a112ccc3902014aa690e33",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a99b1007274ea2f4d8bd2ef4",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "bdd96138e7880e6314a77f11",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "be27296acece4efe321f6911",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "c4bdc33b0308b08ec2a33f4a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "c76f0641d480049eb97bb818",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d0aac646f6b2561f75a38061",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d81c35f8bcb8528da301d519",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "da10e2d215f00b6377b0de14",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "e90736892363b33adcd2f889",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "ff582d618063621973bc1a8a",
+                "agency": "NSF",
+                "link": "linked"
+              }
+            ]
+          },
+          "Compare": {
+            "counts": [
+              46,
+              7,
+              0
+            ],
+            "checked": 53,
+            "minutes": {
+              "Flat": 530,
+              "Compare": 480,
+              "Search": 792
+            },
+            "width": 5.13323046,
+            "utility": 97,
+            "optimal_mixes": 1,
+            "selection_sha256": "8c3ec8ee5ac5fabed2f7af8f1c940d8943d6744129cd6ed5d00548d84c50fc61",
+            "selection": [
+              {
+                "key": "002d6d88467134ea59c6274a",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0354b4c3e306d3fef512a45e",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "06c9074f9bc57ca89e5dcc8c",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "09c3646f7d046f038a7eb550",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0a517408551be809aa92d0db",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0a7c1b0b584239a2692d2c38",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0a81a50184cc60c361d6750b",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0b7d2852e89662f64906a5f5",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0bb08b63ac6342fbd1f4ac84",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "0cd27e8496998b43e4a894c1",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0e7ed7d4cc1f7ba712a899a1",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "112a0a53830ae13d9b1a5944",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "112b4cc931ead8a3589a1fca",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "122e4b284337f65d177901f6",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "12c6e7f12879ef190aff69d9",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "13ea4675ccf52d969c510276",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "14290c57f5343d4a6ba3f7df",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "1678956f1102cd76902d84be",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "16cae28fe5880464486054a6",
+                "agency": "ED",
+                "link": "unmatched"
+              },
+              {
+                "key": "17848ce9ab80920e6c3a92b1",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "183aa77b6e3117fe9c236147",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "189a45c70e7da026bbd09bf3",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "19d1ab949791434df86896cc",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "1a9e91b80c8c5d41dc3dbada",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "1ac439b590c38e5ffcaf494b",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "1b67b1ff3cc4cf6b01407ae0",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "1b9a6528884cc5c11a257875",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "1ce8fbdf0945695e2df42488",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "1f233dfad6d33cdb9dbdf281",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "20d9b0a9cdfef1c9b4ae0f75",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "2d1523f6fea57625f72937f5",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "33fda58d568fb88c83760699",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fb160042a20828c28b25c3f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "4fed06d563d5fc81401aa8ff",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "5947d13546040636372a6a5b",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "73e59dac61b8293b1765d16d",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "804aa0fe7efd8d92ce12de7e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "9aa9b1c7626d7a328d80800c",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a3a53b8d779812bdda70aca8",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "a99b1007274ea2f4d8bd2ef4",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "bdd96138e7880e6314a77f11",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "c4bdc33b0308b08ec2a33f4a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "c76f0641d480049eb97bb818",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d0aac646f6b2561f75a38061",
+                "agency": "GSA",
+                "link": "unmatched"
+              }
+            ]
+          },
+          "Search": {
+            "counts": [
+              20,
+              20,
+              0
+            ],
+            "checked": 40,
+            "minutes": {
+              "Flat": 400,
+              "Compare": 480,
+              "Search": 480
+            },
+            "width": 5.30542144,
+            "utility": 96,
+            "optimal_mixes": 1,
+            "selection_sha256": "1622663a3ccab9ef4703f6d452ecd8f3b18eb2985c2d7385eebe6938d4593ad7",
+            "selection": [
+              {
+                "key": "002d6d88467134ea59c6274a",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0173d5c2c25e8a5b63127e9e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "034d41721d033cfc217bf7bb",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0354b4c3e306d3fef512a45e",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0432fcf8f456761b3fa6932d",
+                "agency": "TVA",
+                "link": "unmatched"
+              },
+              {
+                "key": "04c24ba4b9bc4f98b63525c5",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "06c9074f9bc57ca89e5dcc8c",
+                "agency": "DOC",
+                "link": "unmatched"
+              },
+              {
+                "key": "0ad758f91e72c3ede6f21e1f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6713ea7809d12a2930a7f3",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "0c6889457a9baf1ba4609c6f",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "117e33c1af48876c5af875ef",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "20d9b0a9cdfef1c9b4ae0f75",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "2d1523f6fea57625f72937f5",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "33fda58d568fb88c83760699",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "3fb160042a20828c28b25c3f",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "492330e312127937d9b3d741",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "4b4b5ec92df9c63d32d71ea1",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "4fed06d563d5fc81401aa8ff",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "5947d13546040636372a6a5b",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "599c7791a3393de7c1079053",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "61794ee3777019245cb8ab87",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "694c5f791ef813aafb60b4c2",
+                "agency": "DOC",
+                "link": "linked"
+              },
+              {
+                "key": "73e59dac61b8293b1765d16d",
+                "agency": "NSF",
+                "link": "unmatched"
+              },
+              {
+                "key": "804aa0fe7efd8d92ce12de7e",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "8c814737e3f5cd302251b1e4",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "9aa9b1c7626d7a328d80800c",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a3a53b8d779812bdda70aca8",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "a53f04f86843e979963a27f2",
+                "agency": "GSA",
+                "link": "linked"
+              },
+              {
+                "key": "a6a112ccc3902014aa690e33",
+                "agency": "PBGC",
+                "link": "linked"
+              },
+              {
+                "key": "a99b1007274ea2f4d8bd2ef4",
+                "agency": "PBGC",
+                "link": "unmatched"
+              },
+              {
+                "key": "b6d87f4f3e2c9dc5c0e4607a",
+                "agency": "CFTC",
+                "link": "linked"
+              },
+              {
+                "key": "bdd96138e7880e6314a77f11",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "be27296acece4efe321f6911",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "c4bdc33b0308b08ec2a33f4a",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "c76f0641d480049eb97bb818",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d0aac646f6b2561f75a38061",
+                "agency": "GSA",
+                "link": "unmatched"
+              },
+              {
+                "key": "d81c35f8bcb8528da301d519",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "da10e2d215f00b6377b0de14",
+                "agency": "NSF",
+                "link": "linked"
+              },
+              {
+                "key": "e90736892363b33adcd2f889",
+                "agency": "TVA",
+                "link": "linked"
+              },
+              {
+                "key": "ff582d618063621973bc1a8a",
+                "agency": "NSF",
+                "link": "linked"
+              }
+            ]
+          }
+        }
+      },
+      "Shared": {
+        "overlap": 13,
+        "possible_score_minus_influence": [
+          -27,
+          27
+        ]
+      },
+      "Reserve": {
+        "overlap": 12,
+        "possible_score_minus_influence": [
+          -23,
+          23
+        ]
+      }
+    }
+  ]
+}

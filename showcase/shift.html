@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One shift, three clocks · ClaimTrace</title><link rel="icon" href="data:,"><link rel="stylesheet" href="shift.css">
+<script defer src="shift.js"></script></head>
+<body>
+<header><a href="index.html">ClaimTrace</a><a href="https://github.com/limingrui679-design/ClaimTrace/blob/main/comparisons/SHIFT.md">Methods and checks</a></header>
+<main>
+<h1>Will the queue fit an eight-hour shift?</h1>
+<p class="lead">Pick the records before you know how long each check will take. Try three assumptions about review time on the same federal AI inventory.</p>
+<form>
+<label>Records<select id="group"><option value="4">426 unresolved</option>
+<option value="0">Group 1 · 818</option><option value="1">Group 2 · 795</option><option value="2">Group 3 · 746</option><option value="3">Group 4 · 799</option></select></label>
+<label>Priority<select id="rule"><option value="Influence">Influence on the comparison</option><option value="Score">Review score</option></select></label>
+<label>Planning assumption<select id="plan"><option value="Shared">Fit all three clocks</option><option value="Reserve">Fit all + reserve a share</option><option value="Blanket">24 min for every check</option><option value="Flat">Plan for flat costs</option><option value="Compare">Plan for comparison work</option><option value="Search">Plan for search work</option></select></label>
+</form>
+<article id="summary" aria-live="polite">
+<h2 id="headline">Loading the inventory…</h2>
+<p id="mix"></p>
+<div class="ledger">
+<div class="axis"><span>Clock</span><span class="limit">480 min</span><span>Time</span></div>
+<div id="rows"></div>
+</div>
+<p id="diagnosis"></p>
+</article>
+<div class="notes"><section><h2>What changes if you plan differently?</h2>
+<p>Compare the longest time across the three clocks and the remaining range of possible differences between two oversight policies. A narrower range leaves fewer expected cases in dispute.</p>
+<table><thead><tr><th scope="col">Plan</th><th scope="col">Checks</th><th scope="col">Max min</th><th scope="col">Range<br>width</th></tr></thead><tbody id="compare"></tbody></table>
+</section>
+<section><h2 id="reveal">What can we verify?</h2>
+<p id="evidence"></p><p id="outcome"></p>
+<a id="csv" hidden download>Download selected records</a>
+<details><summary>How the three clocks work</summary>
+<p>Each clock assigns minutes to an unmatched, linked or ambiguous record, in that order.</p>
+<ul><li>Flat · 10, 10, 10</li><li>Compare · 8, 16, 24</li><li>Search · 16, 8, 24</li></ul>
+<p>These are modeled times. Reserve requires the share of ambiguous links in the queue to reach their share in the current group. The score rewards review priority. Influence rewards how much one answer can narrow the policy comparison.</p>
+</details>
+</section></div>
+</main>
+<footer><a href="shift.json">All 60 plans</a><a href="revisions.html">Check later revisions</a><a href="https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory">Source inventory</a></footer>
+</body></html>

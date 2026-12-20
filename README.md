@@ -10,6 +10,10 @@ Follow a published claim from the source data to a decision, then rerun it when 
 
 ![Targeted versus uniform follow-up for unresolved federal AI use-case declarations](showcase/comparison.png)
 
+## Can one review queue fit three cost schedules?
+
+[Choose a plan and download its records](https://limingrui679-design.github.io/ClaimTrace/shift.html). A 48-record queue designed for an eight-hour shift could take 968 minutes under a different cost assumption. One fixed queue fits all three schedules with **40 checks**. Requiring a proportional share of ambiguous links leaves room for **35 checks, including four ambiguous records**. [Compare label yields and tied choices on 32 agencies](comparisons/SHIFT.md).
+
 ## Which revisions would a review queue catch?
 
 [Compare four rules in the inventory replay](https://limingrui679-design.github.io/ClaimTrace/revisions.html). Across six agencies, the first and last archived files share 1,446 matched cases. Comparing by row would raise 310 alerts, including 306 false alarms. Matching on case ID, title and office reveals six high-impact status changes.
