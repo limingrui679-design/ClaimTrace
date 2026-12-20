@@ -1,0 +1,459 @@
+{
+  "fixed_budget_optima": [
+    [
+      74,
+      61,
+      47,
+      30,
+      12,
+      5,
+      2,
+      0
+    ],
+    [
+      74,
+      74,
+      63,
+      50,
+      41,
+      33,
+      30,
+      30
+    ]
+  ],
+  "plans": {
+    "complete": {
+      "order": [
+        "DOC",
+        "ED",
+        "GSA",
+        "TVA",
+        "NSF",
+        "PBGC",
+        "CFTC"
+      ],
+      "worst_extra": 2,
+      "sum_extra": 2,
+      "minimax_orders": 1,
+      "prefixes": [
+        {
+          "requests": 0,
+          "pending": 0,
+          "complete": 74,
+          "one_missing": 74,
+          "missing_witness": null,
+          "widths_for_witness": [
+            74,
+            70,
+            68
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 1,
+          "pending": 223,
+          "complete": 63,
+          "one_missing": 74,
+          "missing_witness": "DOC",
+          "widths_for_witness": [
+            74,
+            70,
+            68
+          ],
+          "extra": [
+            2,
+            0
+          ]
+        },
+        {
+          "requests": 2,
+          "pending": 279,
+          "complete": 47,
+          "one_missing": 67,
+          "missing_witness": "DOC",
+          "widths_for_witness": [
+            44,
+            67,
+            67
+          ],
+          "extra": [
+            0,
+            4
+          ]
+        },
+        {
+          "requests": 3,
+          "pending": 328,
+          "complete": 30,
+          "one_missing": 50,
+          "missing_witness": "DOC",
+          "widths_for_witness": [
+            31,
+            44,
+            50
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 4,
+          "pending": 387,
+          "complete": 12,
+          "one_missing": 41,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            41,
+            15,
+            8
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 5,
+          "pending": 404,
+          "complete": 5,
+          "one_missing": 33,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            33,
+            8,
+            5
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 6,
+          "pending": 421,
+          "complete": 2,
+          "one_missing": 30,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            30,
+            3,
+            3
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 7,
+          "pending": 424,
+          "complete": 0,
+          "one_missing": 30,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            30,
+            3,
+            1
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "one_missing": {
+      "order": [
+        "GSA",
+        "DOC",
+        "ED",
+        "TVA",
+        "NSF",
+        "PBGC",
+        "CFTC"
+      ],
+      "worst_extra": 0,
+      "sum_extra": 0,
+      "minimax_orders": 2,
+      "prefixes": [
+        {
+          "requests": 0,
+          "pending": 0,
+          "complete": 74,
+          "one_missing": 74,
+          "missing_witness": null,
+          "widths_for_witness": [
+            74,
+            70,
+            68
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 1,
+          "pending": 49,
+          "complete": 61,
+          "one_missing": 74,
+          "missing_witness": "GSA",
+          "widths_for_witness": [
+            74,
+            70,
+            68
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 2,
+          "pending": 272,
+          "complete": 50,
+          "one_missing": 63,
+          "missing_witness": "GSA",
+          "widths_for_witness": [
+            63,
+            49,
+            48
+          ],
+          "extra": [
+            3,
+            0
+          ]
+        },
+        {
+          "requests": 3,
+          "pending": 328,
+          "complete": 30,
+          "one_missing": 50,
+          "missing_witness": "DOC",
+          "widths_for_witness": [
+            31,
+            44,
+            50
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 4,
+          "pending": 387,
+          "complete": 12,
+          "one_missing": 41,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            41,
+            15,
+            8
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 5,
+          "pending": 404,
+          "complete": 5,
+          "one_missing": 33,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            33,
+            8,
+            5
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 6,
+          "pending": 421,
+          "complete": 2,
+          "one_missing": 30,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            30,
+            3,
+            3
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 7,
+          "pending": 424,
+          "complete": 0,
+          "one_missing": 30,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            30,
+            3,
+            1
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "both": {
+      "order": [
+        "GSA",
+        "DOC",
+        "ED",
+        "TVA",
+        "NSF",
+        "PBGC",
+        "CFTC"
+      ],
+      "worst_extra": 3,
+      "sum_extra": 3,
+      "minimax_orders": 4,
+      "prefixes": [
+        {
+          "requests": 0,
+          "pending": 0,
+          "complete": 74,
+          "one_missing": 74,
+          "missing_witness": null,
+          "widths_for_witness": [
+            74,
+            70,
+            68
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 1,
+          "pending": 49,
+          "complete": 61,
+          "one_missing": 74,
+          "missing_witness": "GSA",
+          "widths_for_witness": [
+            74,
+            70,
+            68
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 2,
+          "pending": 272,
+          "complete": 50,
+          "one_missing": 63,
+          "missing_witness": "GSA",
+          "widths_for_witness": [
+            63,
+            49,
+            48
+          ],
+          "extra": [
+            3,
+            0
+          ]
+        },
+        {
+          "requests": 3,
+          "pending": 328,
+          "complete": 30,
+          "one_missing": 50,
+          "missing_witness": "DOC",
+          "widths_for_witness": [
+            31,
+            44,
+            50
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 4,
+          "pending": 387,
+          "complete": 12,
+          "one_missing": 41,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            41,
+            15,
+            8
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 5,
+          "pending": 404,
+          "complete": 5,
+          "one_missing": 33,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            33,
+            8,
+            5
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 6,
+          "pending": 421,
+          "complete": 2,
+          "one_missing": 30,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            30,
+            3,
+            3
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        },
+        {
+          "requests": 7,
+          "pending": 424,
+          "complete": 0,
+          "one_missing": 30,
+          "missing_witness": "ED",
+          "widths_for_witness": [
+            30,
+            3,
+            1
+          ],
+          "extra": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "orders": 5040
+}
