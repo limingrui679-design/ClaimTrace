@@ -10,6 +10,12 @@ Follow a published claim from the source data to a decision, then rerun it when 
 
 ![Targeted versus uniform follow-up for unresolved federal AI use-case declarations](showcase/comparison.png)
 
+## Which revisions would a review queue catch?
+
+[Compare four rules in the inventory replay](https://limingrui679-design.github.io/ClaimTrace/revisions.html). Across six agencies, the first and last archived files share 1,446 matched cases. Comparing by row would raise 310 alerts, including 306 false alarms. Matching on case ID, title and office reveals six high-impact status changes.
+
+With 147 reviews, combining prior status and field edits catches **4.40 of six changes** on average. Checking edits first catches fewer changes overall (2.26), but always finds the only new high-impact case in this comparison. [How the replay works](comparisons/REVISION_REPLAY.md) · [Download the comparison](showcase/revision-review.csv)
+
 ## Where does one more verification matter most?
 
 The federal inventory study compares two ways to assign limited oversight slots across 3,586 published use cases. There are 426 unresolved high-impact declarations. A declaration creates the most uncertainty where the two policies differ most in the probability of selecting that record.

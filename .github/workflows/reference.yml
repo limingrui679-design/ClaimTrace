@@ -20,6 +20,8 @@ jobs:
           diff -u comparisons/unknown-sensitivity.csv "$RUNNER_TEMP/comparison.csv"
           python tools/federal_inventory/tipping_counts.py > "$RUNNER_TEMP/tipping.csv"
           diff -u comparisons/tipping-counts.csv "$RUNNER_TEMP/tipping.csv"
+      - name: Reconcile archived revision counts and review strategies
+        run: python -B tools/federal_inventory/revision_replay.py
       - name: Reproduce all agency sequences and early stops
         run: python -B tools/federal_inventory/release_order.py --check
       - name: Verify optimal missing-declaration follow-up

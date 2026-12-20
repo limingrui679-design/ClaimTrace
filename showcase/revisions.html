@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare four review policies across dated copies of six federal agencies' AI inventories. Track additions and removals separately."
+    />
+    <link rel="icon" href="data:," />
+    <title>Which changes would you catch? · ClaimTrace</title>
+    <link rel="stylesheet" href="revisions.css" />
+    <script defer src="revision-data.js"></script>
+    <script defer src="revisions.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"
+        ><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+          <path d="M1 5H22V30H1Z" fill="#9ac0ae" />
+          <path d="M7 1H28V25H7Z" fill="#086956" />
+          <path
+            d="M11 7H24M11 12H24M11 17H18"
+            stroke="white"
+            stroke-width="2"
+          /></svg
+        >ClaimTrace</a
+      ><a href="index.html">Federal inventory explorer</a>
+    </header>
+    <main>
+      <h1>Which changes would you catch?</h1>
+      <p class="intro">
+        An agency updates its AI inventory. Before seeing the new high-impact
+        declarations, choose which cases to check. Here’s how four review
+        strategies would have fared on the 2025 inventories.
+      </p>
+      <noscript
+        >JavaScript is off.
+        <a href="revision-review.csv" download
+          >Download the complete comparison as CSV.</a
+        ></noscript
+      >
+      <div class="controls">
+        <label
+          >Agency<select id="agency">
+            <option value="All">All six agencies</option>
+            <option value="DHS">Homeland Security</option>
+            <option value="DOE">Energy</option>
+            <option value="ED">Education</option>
+            <option value="EPA">Environmental Protection</option>
+            <option value="NASA">NASA</option>
+            <option value="VA">Veterans Affairs</option>
+          </select></label
+        >
+        <label
+          >Compare snapshots<select id="horizon">
+            <option value="endpoint">First and last</option>
+            <option value="adjacent">Consecutive pairs</option>
+          </select></label
+        >
+        <label
+          >Review share<select id="budget">
+            <option>1%</option>
+            <option>5%</option>
+            <option selected>10%</option>
+            <option>20%</option>
+            <option>50%</option>
+            <option>100%</option>
+          </select></label
+        >
+      </div>
+      <section class="chart" aria-labelledby="question">
+        <h2 id="question">Expected changes found</h2>
+        <p id="scope" role="status"></p>
+        <div class="key">
+          <span><i></i>Newly high-impact</span
+          ><span><i></i>No longer high-impact</span>
+        </div>
+        <div id="bars"></div>
+        <p class="conclusion" id="finding"></p>
+        <details id="odds">
+          <summary>How much do ties matter?</summary>
+          <p>
+            Reviewers draw equally ranked cases at random. The range covers all
+            possible draws. The last column gives the chance of catching every
+            change, including changes in both directions. The two segments and
+            the total are rounded separately.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Range</th>
+                <th>All found</th>
+              </tr>
+            </thead>
+            <tbody id="bounds"></tbody>
+          </table>
+        </details>
+      </section>
+      <section class="read" aria-labelledby="linkage">
+        <div>
+          <h2 id="linkage">How reliable is row order?</h2>
+          <p id="identity"></p>
+          <p id="alerts"></p>
+          <p id="silence"></p>
+        </div>
+        <div>
+          <h2>What each rule sees</h2>
+          <p>
+            The first rule samples at random. The second checks previously
+            high-impact cases first. The third checks for edits to the stage,
+            problem or expected benefits. Combined gives each signal one point
+            and checks higher scores first.
+          </p>
+          <p id="period"></p>
+        </div>
+      </section>
+      <p class="note">
+        These archival files record agency declarations. Review outcomes are
+        calculated from the matched cases. The 426 declarations missing from the
+        separate federal inventory remain unresolved.
+      </p>
+    </main>
+    <footer>
+      <a href="revision-review.csv" download>Download 336 comparisons (CSV)</a
+      ><a
+        href="https://github.com/limingrui679-design/ClaimTrace/blob/main/comparisons/REVISION_REPLAY.md"
+        >Methods and tests</a
+      ><a
+        href="https://github.com/madialder/2025-federal-AI-use-case-inventory-log/tree/3d6767c54da02a05f8b705becf0a84ea01105e83"
+        >Archive by Madison Alder</a
+      >
+    </footer>
+  </body>
+</html>

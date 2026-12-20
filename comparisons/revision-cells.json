@@ -1,0 +1,1244 @@
+{
+  "excluded": {
+    "DOL": "Earlier file has no comparable declaration.",
+    "DOT": "Earlier file uses rights/safety categories and has no ID.",
+    "NSF": "No comparable high-impact field.",
+    "OPM": "Low/medium risk classification is a different scale."
+  },
+  "pairs": [
+    {
+      "adjacent": true,
+      "agency": "DHS",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 55,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "same",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 4,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 127,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 49,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "same",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 237,
+      "end": "2026-01-30",
+      "endpoint": false,
+      "id_only_changes": 0,
+      "new": 237,
+      "old": 238,
+      "position_only_alerts": 0,
+      "start": "2026-01-28"
+    },
+    {
+      "adjacent": false,
+      "agency": "DHS",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 47,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 5,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 53,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 58,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 17,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 19,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 27,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "same",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 235,
+      "end": "2026-07-15",
+      "endpoint": true,
+      "id_only_changes": 3,
+      "new": 235,
+      "old": 238,
+      "position_only_alerts": 109,
+      "start": "2026-01-28"
+    },
+    {
+      "adjacent": true,
+      "agency": "DHS",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 37,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 16,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "same",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 62,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 66,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 25,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 21,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "same",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 236,
+      "end": "2026-02-06",
+      "endpoint": false,
+      "id_only_changes": 0,
+      "new": 236,
+      "old": 237,
+      "position_only_alerts": 4,
+      "start": "2026-01-30"
+    },
+    {
+      "adjacent": true,
+      "agency": "DHS",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 47,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 5,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 53,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 57,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 18,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 19,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 28,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": true,
+          "stage": false
+        }
+      ],
+      "common_ids": 235,
+      "end": "2026-07-15",
+      "endpoint": false,
+      "id_only_changes": 3,
+      "new": 235,
+      "old": 236,
+      "position_only_alerts": 109,
+      "start": "2026-02-06"
+    },
+    {
+      "adjacent": true,
+      "agency": "DOE",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 27,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "same",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "H",
+          "position": "same",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 306,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 5,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "same",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 340,
+      "end": "2026-04-13",
+      "endpoint": true,
+      "id_only_changes": 2,
+      "new": 340,
+      "old": 340,
+      "position_only_alerts": 2,
+      "start": "2026-01-30"
+    },
+    {
+      "adjacent": true,
+      "agency": "ED",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 77,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 77,
+      "end": "2026-02-09",
+      "endpoint": true,
+      "id_only_changes": 0,
+      "new": 77,
+      "old": 77,
+      "position_only_alerts": 0,
+      "start": "2026-02-08"
+    },
+    {
+      "adjacent": true,
+      "agency": "EPA",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 12,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 5,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        }
+      ],
+      "common_ids": 26,
+      "end": "2026-04-13",
+      "endpoint": false,
+      "id_only_changes": 1,
+      "new": 29,
+      "old": 26,
+      "position_only_alerts": 4,
+      "start": "2026-02-10"
+    },
+    {
+      "adjacent": false,
+      "agency": "EPA",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "H",
+          "position": "same",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 19,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        }
+      ],
+      "common_ids": 26,
+      "end": "2026-05-11",
+      "endpoint": true,
+      "id_only_changes": 1,
+      "new": 26,
+      "old": 26,
+      "position_only_alerts": 1,
+      "start": "2026-02-10"
+    },
+    {
+      "adjacent": true,
+      "agency": "EPA",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 16,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 6,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 26,
+      "end": "2026-05-11",
+      "endpoint": false,
+      "id_only_changes": 0,
+      "new": 26,
+      "old": 29,
+      "position_only_alerts": 3,
+      "start": "2026-04-13"
+    },
+    {
+      "adjacent": true,
+      "agency": "NASA",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 388,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 4,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 3,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 410,
+      "end": "2026-04-02",
+      "endpoint": false,
+      "id_only_changes": 0,
+      "new": 414,
+      "old": 425,
+      "position_only_alerts": 2,
+      "start": "2026-01-30"
+    },
+    {
+      "adjacent": false,
+      "agency": "NASA",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 262,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 27,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 98,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 7,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 3,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 408,
+      "end": "2026-05-20",
+      "endpoint": true,
+      "id_only_changes": 0,
+      "new": 412,
+      "old": 425,
+      "position_only_alerts": 2,
+      "start": "2026-01-30"
+    },
+    {
+      "adjacent": true,
+      "agency": "NASA",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 276,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 22,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 97,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": true,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 3,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "P",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 4,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 3,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "same",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 2,
+          "new_status": "P",
+          "old_status": "P",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 412,
+      "end": "2026-05-20",
+      "endpoint": false,
+      "id_only_changes": 0,
+      "new": 412,
+      "old": 414,
+      "position_only_alerts": 2,
+      "start": "2026-04-02"
+    },
+    {
+      "adjacent": true,
+      "agency": "VA",
+      "cells": [
+        {
+          "benefits": false,
+          "n": 114,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": true,
+          "n": 2,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": true,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 96,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": true,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 1,
+          "new_status": "H",
+          "old_status": "H",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": true
+        },
+        {
+          "benefits": false,
+          "n": 98,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "H",
+          "problem": false,
+          "stage": false
+        },
+        {
+          "benefits": false,
+          "n": 54,
+          "new_status": "N",
+          "old_status": "N",
+          "position": "other",
+          "previous_at_position": "N",
+          "problem": false,
+          "stage": false
+        }
+      ],
+      "common_ids": 367,
+      "end": "2026-04-13",
+      "endpoint": true,
+      "id_only_changes": 0,
+      "new": 367,
+      "old": 367,
+      "position_only_alerts": 196,
+      "start": "2026-01-30"
+    }
+  ],
+  "revision": "3d6767c54da02a05f8b705becf0a84ea01105e83",
+  "source_pin": "0fbdee82ca9f65a2989c54f9c1ed73e2e21a1686b27ab94fc09b50cdefacaad5"
+}
